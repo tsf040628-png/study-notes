@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BindingDefinition xmlns="http://www.br-automation.com/iat2014/binding/runtime/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:br="http://www.br-automation.com/iat2015/bindingList/runtime/v2">
+  
+
+
+
+
+
+
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.DerivativeTime" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput6" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.DerivativeTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput6" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.IntegrationTime" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput5" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.IntegrationTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput5" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.Gain" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput4" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID1.Gain" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput4" attribute="editable::value" />
+</Binding></Content>
+
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericOutput2" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput2" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput2" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericOutput3" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_D_ProgressBar2" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput3" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput3" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericOutput4" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_D_ProgressBar1" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericOutput1" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLevelSettingC" attribute="value" />
+<Target xsi:type="brease" refId="content_D_NumericInput1" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rLevelSettingC" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_NumericInput1" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_D"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:feedforward" attribute="value" />
+<Target xsi:type="brease" refId="content_D_ToggleButton2" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:feedforward" attribute="editable" />
+<Target xsi:type="brease" refId="content_D_ToggleButton2" attribute="editable::value" />
+</Binding></Content>
+
+
+
+
+</BindingDefinition>

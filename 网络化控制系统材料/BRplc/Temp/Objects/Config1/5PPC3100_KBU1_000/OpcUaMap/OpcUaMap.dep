@@ -1,0 +1,7 @@
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/Program/Variables.var
+$(AS_PROJECT_PATH)/Physical/Config1/5PPC3100_KBU1_000/Cpu.sw
+$(AS_PROJECT_PATH)/Logical/MTTypes/MTTypes.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/MpData/MpData.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/MpData/MpData.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/MpBase/MpBase.typ

@@ -1,0 +1,788 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         IRRemote.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        红外遥控实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          #include <stdio.h>
+  14          
+  15          #define ON 1     //使能LED
+  16          #define OFF 0    //禁止LED
+  17          
+  18          //红外引脚定义
+  19          sbit IR=P3^2;
+  20          
+  21          //定义电机引脚
+  22          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  23          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  24          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  25          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  26          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  27          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  28          
+  29          unsigned char pwm_val_left  =0;//变量定义
+  30          unsigned char pwm_val_right =0;
+  31          
+  32          //速度调节变量 0-200,0最小,200最大
+  33          unsigned char push_val_left =100; //左电机占空比push_val_left/200
+  34          unsigned char push_val_right=100; //右电机占空比push_val_right/200 
+  35          
+  36          bit Right_PWM_ON=1;                   //右电机PWM开关
+  37          bit Left_PWM_ON =1;                           //左电机PWM开关
+  38          
+  39          /*小车初始速度控制*/
+  40          unsigned char CarSpeedControl = 100;
+  41          
+  42          unsigned char irtime;//红外用的全局变量，用于脉冲计时
+  43          
+  44          //RGB三色灯引脚定义
+  45          sbit LED_B= P4^4;
+  46          sbit LED_G= P4^5;
+  47          sbit LED_R= P4^6;
+  48          
+  49          //led计数变量
+  50          unsigned char g_lednum = 0;
+  51          
+  52          //蜂鸣器引脚定义
+  53          sbit buzzer = P2^7;
+  54          
+  55          //定义舵机引脚
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 2   
+
+  56          sbit ServoPin=P0^5;
+  57          int myangle = 90;
+  58          
+  59          //舵机计数值
+  60          unsigned int servocount;
+  61          
+  62          //红外接收标志位
+  63          bit irpro_ok,irok;
+  64          
+  65          //红外接收的码值：
+  66          //如0x00ff      (用户码)00ff（电源按键值+电源按键的反码）
+  67          //我们只需要识别IRcord[2]按键值即可。
+  68          unsigned char IRcord[4];
+  69          //记录两个下降沿之间的持续的时间的数组,
+  70          //引导码（1）+客户码（8）+客户反码（8）+操作码（8）+操作反码（8）
+  71          unsigned char irdata[33];
+  72          
+  73          //函数声明
+  74          void Ir_work(void);
+  75          void Ircordpro(void);
+  76          
+  77          /**
+  78          * Function       delay
+  79          * @author        Danny
+  80          * @date          2017.08.16
+  81          * @brief         延时函数
+  82          * @param         xms：延时时间（ms）
+  83          * @retval        void
+  84          * @par History   无
+  85          */      
+  86          void delay(unsigned int xms)                            
+  87          {
+  88   1              unsigned int i,j;
+  89   1              for(i=xms;i>0;i--)                    
+  90   1          for(j=900;j>0;j--);
+  91   1      }
+  92          
+  93          /**
+  94          * Function       pwm_out_left_motor
+  95          * @author        Danny
+  96          * @date          2017.08.16
+  97          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+  98          * @param         void
+  99          * @retval        void
+ 100          * @par History   无
+ 101          */                                        
+ 102          void pwm_out_left_motor(void)
+ 103          {  
+ 104   1           if(Left_PWM_ON)
+ 105   1           {
+ 106   2                if(pwm_val_left<=push_val_left)
+ 107   2                    {
+ 108   3                        Left_motor_pwm =1; 
+ 109   3                    }
+ 110   2                    else 
+ 111   2                    {
+ 112   3                         Left_motor_pwm=0;
+ 113   3                }
+ 114   2                if(pwm_val_left>=200) //这里的200代表的是pwm为20ms即50hz
+ 115   2                    pwm_val_left=0;
+ 116   2           }
+ 117   1           else    
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 3   
+
+ 118   1           {
+ 119   2                Left_motor_pwm=0;    //若未开启PWM则PWMA=0 左电机停止
+ 120   2           }
+ 121   1      }
+ 122          
+ 123          /**
+ 124          * Function       pwm_out_right_motor
+ 125          * @author        Danny
+ 126          * @date          2017.08.16
+ 127          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 128          * @param         void
+ 129          * @retval        void
+ 130          * @par History   无
+ 131          */  
+ 132          void pwm_out_right_motor(void)
+ 133          { 
+ 134   1          if(Right_PWM_ON)
+ 135   1          { 
+ 136   2              if(pwm_val_right<=push_val_right)       
+ 137   2                  {
+ 138   3                      Right_motor_pwm=1;                                                      
+ 139   3              }
+ 140   2                  else 
+ 141   2                  {
+ 142   3                      Right_motor_pwm=0;
+ 143   3              }
+ 144   2                  if(pwm_val_right>=200) //这里的200代表的是pwm为20ms即50hz
+ 145   2                  pwm_val_right=0;
+ 146   2          }
+ 147   1          else    
+ 148   1          {
+ 149   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 150   2          }
+ 151   1      }
+ 152          
+ 153          /**
+ 154          * Function       servo_appointed_detection
+ 155          * @author        Danny
+ 156          * @date          2017.08.16
+ 157          * @brief         舵机旋转到指定角度
+ 158          * @param[in]     pos：指定的角度
+ 159          * @param[out]    void
+ 160          * @retval        void
+ 161          * @par History   无
+ 162          */
+ 163          void servo_appointed_detection(int pos)
+ 164          {
+ 165   1              int i = 0;
+ 166   1              for (i = 0; i <= 15; i++)    //产生PWM个数，等效延时以保证能转到响应角度
+ 167   1              {
+ 168   2              myangle= pos;              //模拟产生PWM
+ 169   2                      delay(20);
+ 170   2              }
+ 171   1      }
+ 172          
+ 173          /**
+ 174          * Function       run
+ 175          * @author        Danny
+ 176          * @date          2017.08.16
+ 177          * @brief         小车前进
+ 178          * @param[in]     void
+ 179          * @param[out]    void
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 4   
+
+ 180          * @retval        void
+ 181          * @par History   无
+ 182          */
+ 183          void run()
+ 184          {
+ 185   1              //左电机前进
+ 186   1              Left_motor_go = 1;     //左电机前进使能
+ 187   1              Left_motor_back = 0;   //左电机后退禁止
+ 188   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 189   1              push_val_left=CarSpeedControl;
+ 190   1               
+ 191   1              //右电机前进
+ 192   1              Right_motor_go=1;     //右电机前进使能
+ 193   1              Right_motor_back=0;   //右电机后退禁止
+ 194   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 195   1              push_val_right=CarSpeedControl;
+ 196   1        
+ 197   1              return;
+ 198   1      }
+ 199          
+ 200          /**
+ 201          * Function       left
+ 202          * @author        Danny
+ 203          * @date          2017.08.16
+ 204          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 205          * @param[in]     void
+ 206          * @param[out]    void
+ 207          * @retval        void
+ 208          * @par History   无
+ 209          */
+ 210          void left()
+ 211          {
+ 212   1              //左电机停止
+ 213   1              Left_motor_go = 0;     //左电机前进禁止
+ 214   1              Left_motor_back = 0;   //左电机后退禁止
+ 215   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 216   1              push_val_left=0;
+ 217   1               
+ 218   1              //右电机前进
+ 219   1              Right_motor_go=1;      //右电机前进使能
+ 220   1              Right_motor_back=0;    //右电机后退禁止
+ 221   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 222   1              push_val_right=CarSpeedControl;
+ 223   1        
+ 224   1              return;
+ 225   1      }
+ 226          
+ 227          /**
+ 228          * Function       right
+ 229          * @author        Danny
+ 230          * @date          2017.08.16
+ 231          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 232          * @param[in]     void
+ 233          * @param[out]    void
+ 234          * @retval        void
+ 235          * @par History   无
+ 236          */
+ 237          void right()
+ 238          {
+ 239   1              //左电机前进
+ 240   1              Left_motor_go = 1;     //左电机前进使能
+ 241   1              Left_motor_back = 0;   //左电机后退禁止
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 5   
+
+ 242   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 243   1              push_val_left=CarSpeedControl;
+ 244   1               
+ 245   1              //右电机停止
+ 246   1              Right_motor_go=0;     //右电机前进禁止
+ 247   1              Right_motor_back=0;   //右电机后退禁止
+ 248   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 249   1              push_val_right=0;
+ 250   1        
+ 251   1              return;
+ 252   1      }
+ 253          
+ 254          /**
+ 255          * Function       brake
+ 256          * @author        Danny
+ 257          * @date          2017.08.16
+ 258          * @brief         小车刹车
+ 259          * @param[in]     void
+ 260          * @param[out]    void
+ 261          * @retval        void
+ 262          * @par History   无
+ 263          */
+ 264          void brake()
+ 265          {
+ 266   1              //左电机停止
+ 267   1              Left_motor_go = 0;   //左电机前进禁止
+ 268   1              Left_motor_back = 0; //左电机后退禁止
+ 269   1               
+ 270   1              //右电机停止
+ 271   1              Right_motor_go=0;    //右电机前进禁止
+ 272   1              Right_motor_back=0;  //右电机后退禁止
+ 273   1       
+ 274   1              return;
+ 275   1      }
+ 276          
+ 277          /**
+ 278          * Function       spin_left
+ 279          * @author        Danny
+ 280          * @date          2017.08.16
+ 281          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 282          * @param[in]     void
+ 283          * @param[out]    void
+ 284          * @retval        void
+ 285          * @par History   无
+ 286          */
+ 287          void spin_left()
+ 288          {
+ 289   1              //左电机后退
+ 290   1              Left_motor_go = 0;     //左电机前进禁止
+ 291   1              Left_motor_back = 1;   //左电机后退使能
+ 292   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 293   1              push_val_left=CarSpeedControl;
+ 294   1               
+ 295   1              //右电机前进
+ 296   1              Right_motor_go=1;     //右电机前进使能
+ 297   1              Right_motor_back=0;   //右电机后退禁止
+ 298   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 299   1              push_val_right=CarSpeedControl;
+ 300   1        
+ 301   1              return;
+ 302   1      }
+ 303          
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 6   
+
+ 304          /**
+ 305          * Function       spin_right
+ 306          * @author        Danny
+ 307          * @date          2017.08.16
+ 308          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 309          * @param[in1]    void
+ 310          * @param[out]    void
+ 311          * @retval        void
+ 312          * @par History   无
+ 313          */
+ 314          void spin_right()
+ 315          {
+ 316   1              //左电机前进
+ 317   1              Left_motor_go = 1;    //左电机前进使能
+ 318   1              Left_motor_back = 0;  //左电机后退禁止
+ 319   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 320   1              push_val_left=CarSpeedControl;
+ 321   1               
+ 322   1              //右电机后退
+ 323   1              Right_motor_go=0;    //右电机前进禁止
+ 324   1              Right_motor_back=1;  //右电机后退使能
+ 325   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 326   1              push_val_right=CarSpeedControl;
+ 327   1        
+ 328   1              return;
+ 329   1      }
+ 330          
+ 331          /**
+ 332          * Function       back
+ 333          * @author        Danny
+ 334          * @date          2017.08.16
+ 335          * @brief         小车后退 
+ 336          * @param[in]     void
+ 337          * @param[out]    void
+ 338          * @retval        void
+ 339          * @par History   无
+ 340          */
+ 341          void back()
+ 342          {
+ 343   1              //左电机后退
+ 344   1              Left_motor_go = 0;   //左电机前进禁止
+ 345   1              Left_motor_back = 1; //左电机后退使能
+ 346   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 347   1              push_val_left=CarSpeedControl;
+ 348   1               
+ 349   1              //右电机后退
+ 350   1              Right_motor_go=0;   //右电机前进禁止
+ 351   1              Right_motor_back=1; //右电机后退使能
+ 352   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 353   1              push_val_right=CarSpeedControl;
+ 354   1        
+ 355   1              return;
+ 356   1      }
+ 357          
+ 358          /**
+ 359          * Function       whistle
+ 360          * @author        Danny
+ 361          * @date          2017.08.16
+ 362          * @brief         小车鸣笛
+ 363          * @param[in]     void
+ 364          * @param[out]    void
+ 365          * @retval        void
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 7   
+
+ 366          * @par History   无
+ 367          */
+ 368          void whistle()
+ 369          {
+ 370   1              buzzer=0;         //发声音
+ 371   1              delay(100);       //延时100ms
+ 372   1              buzzer=1;         //不发声音
+ 373   1              delay(1);         //延时1ms
+ 374   1      
+ 375   1              buzzer=0;
+ 376   1              delay(200);
+ 377   1              buzzer=1;
+ 378   1              delay(2);
+ 379   1              return;
+ 380   1      }
+ 381          
+ 382          /**
+ 383          * Function       time1
+ 384          * @author        Danny
+ 385          * @date          2017.08.16
+ 386          * @brief         定时器1,用于电机控速,舵机控制pwm
+ 387          * @param         void
+ 388          * @retval        void
+ 389          * @par History   无
+ 390          */
+ 391          void time1() interrupt 3
+ 392          {
+ 393   1              int PulseWidth;
+ 394   1          TH1=0XFF;         //100Us定时
+ 395   1              TL1=0XA4;
+ 396   1              servocount++;
+ 397   1                                        
+ 398   1          PulseWidth = ((myangle*11)+500)/240 ; //为了将0-180度转换为相应的脉宽值
+ 399   1          if(servocount == PulseWidth)
+ 400   1          {
+ 401   2                      ServoPin=0;               //将舵机接口电平置高
+ 402   2          }              
+ 403   1          if(servocount == 75)                  //75为最终调试获得的一个最佳值
+ 404   1          {
+ 405   2              servocount = 0;
+ 406   2              ServoPin=1;               //将舵机接口电平置低
+ 407   2          }
+ 408   1                               
+ 409   1              pwm_val_left++;
+ 410   1              pwm_val_right++;
+ 411   1              pwm_out_left_motor();
+ 412   1              pwm_out_right_motor();
+ 413   1      }
+ 414          
+ 415          /**
+ 416          * Function       time0
+ 417          * @author        Danny
+ 418          * @date          2017.08.16
+ 419          * @brief         定时器0中断T0,用于计数2个下降沿之间的时间
+ 420          * @param         void
+ 421          * @retval        void
+ 422          * @par History   无
+ 423          */
+ 424          void time0() interrupt 1   using 1
+ 425          {
+ 426   1              irtime++;  //用于计算两个下降沿之间的时间
+ 427   1      }
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 8   
+
+ 428          
+ 429          /**
+ 430          * Function       EX0_ISR
+ 431          * @author        Danny
+ 432          * @date          2017.08.16
+ 433          * @brief         外部中断0中断处理
+ 434          * @param         void
+ 435          * @retval        void
+ 436          * @par History   无
+ 437          */
+ 438          //当按下红外按键之后产生的下降沿会触发此中断处理函数
+ 439          //第一个下降沿时，会直接进入到else语句里面此时通过irtime计数值
+ 440          //归零，定时器开始计数第一个下降沿，（定时器从打开EA就一直在计时）
+ 441          //第二次下降沿时因为startflag=1，进入if里面，因为引导码的两个下降沿
+ 442          //是9+4.5ms,if程序会把第一个两个下降沿的时间保存在irdata[0]中，依次
+ 443          //保存后面的高低电平持续的时间值。
+ 444          void EX0_ISR(void) interrupt 0   
+ 445          { 
+ 446   1              static unsigned char i;  //接收红外信号处理
+ 447   1              static bit startflag;    //是否开始处理标志位
+ 448   1      
+ 449   1              if (startflag)
+ 450   1              {       
+ 451   2                  //33代表是0.278*33= 9.17ms
+ 452   2                      //63代表是0.278*63= 17.51ms 这里主要是处理我们的引导码持续的时间是
+ 453   2                      //9ms+4.5ms正好是介于两者之间的。       
+ 454   2                      if(irtime<63 && irtime>=33)       
+ 455   2                      {
+ 456   3                              i=0;
+ 457   3                      }
+ 458   2                      irdata[i]=irtime;   //存储每个电平的持续时间，用于以后判断是0还是1
+ 459   2                      irtime=0;
+ 460   2                      i++;
+ 461   2                      if(i==33)
+ 462   2                      {
+ 463   3                              irok=1;           //红外一组数据接收完成标志位，保存了每个高低电平持续时间
+ 464   3                              i=0;
+ 465   3                      }
+ 466   2              }
+ 467   1              else
+ 468   1              {
+ 469   2                      irtime=0;
+ 470   2                      startflag=1;
+ 471   2              }
+ 472   1      }
+ 473          
+ 474          /**
+ 475          * Function       color_led
+ 476          * @author        Danny
+ 477          * @date          2017.08.16
+ 478          * @brief         由R,G,B三色的不同组合形成7种不同的色彩
+ 479          * @param[in1]    Red开关
+ 480          * @param[in2]    Green开关
+ 481          * @param[in3]    Blue开关
+ 482          * @retval        void
+ 483          * @par History   无
+ 484          */
+ 485          void color_led(int v_iRed, int v_iGreen, int v_iBlue)
+ 486          {
+ 487   1              //红色LED
+ 488   1              v_iRed == ON ? (LED_R = 1): (LED_R = 0);
+ 489   1       
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 9   
+
+ 490   1              //绿色LED
+ 491   1              v_iGreen == ON ? (LED_G = 1): (LED_G = 0);
+ 492   1        
+ 493   1              //蓝色LED
+ 494   1              v_iBlue == ON ? (LED_B = 1): (LED_B = 0);
+ 495   1        
+ 496   1      }
+ 497          
+ 498          /**
+ 499          * Function       color_led_control
+ 500          * @author        Danny
+ 501          * @date          2017.08.16
+ 502          * @brief         控制颜色的函数
+ 503          * @param         void
+ 504          * @retval        void
+ 505          * @par History   无
+ 506          */
+ 507          void color_led_control()
+ 508          {
+ 509   1              g_lednum++;
+ 510   1          if(g_lednum == 1)
+ 511   1              {
+ 512   2                      color_led(ON, ON, ON);
+ 513   2              }
+ 514   1              else if(g_lednum == 2)
+ 515   1              {
+ 516   2                      color_led(ON,OFF,OFF);
+ 517   2              }
+ 518   1              else if(g_lednum == 3)
+ 519   1          {
+ 520   2                      color_led(OFF,ON,OFF);
+ 521   2              }
+ 522   1              else if(g_lednum == 4)
+ 523   1              {
+ 524   2                      color_led(OFF,OFF,ON);
+ 525   2              }
+ 526   1              else if(g_lednum == 5)
+ 527   1              {
+ 528   2                      color_led(ON,ON,OFF);
+ 529   2              }
+ 530   1              else if(g_lednum == 6)
+ 531   1              {
+ 532   2                      color_led(OFF,ON,ON);
+ 533   2              }
+ 534   1              else if(g_lednum == 7)
+ 535   1              {
+ 536   2                      color_led(ON,OFF,ON);
+ 537   2              }
+ 538   1              else
+ 539   1              {
+ 540   2                      color_led(OFF,OFF,OFF);
+ 541   2                      g_lednum=0;
+ 542   2              }
+ 543   1      }
+ 544          
+ 545          /**
+ 546          * Function       TIM0init
+ 547          * @author        Danny
+ 548          * @date          2017.08.16
+ 549          * @brief         定时器0初始化函数；这里初值一般是重新装载，用于红外计时
+ 550                           定时器0采用的工作方式2：
+ 551                                           最长定时时间：
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 10  
+
+ 552                                           （2的8次方-初值）* 振荡周期 * 12=（256-0）* (1/11.0592) * 12 us=        0.278ms
+ 553          * @param         void
+ 554          * @retval        void
+ 555          * @par History   无
+ 556          */
+ 557          void TIM0init(void)     
+ 558          {
+ 559   1              TMOD|=0x02;  //定时器T0工作方式，TH0是重装值，TL0是初值
+ 560   1          TH0=0X00;    //重载值
+ 561   1          TL0=0X00;    //初始化值
+ 562   1          ET0=1;          //T0的溢出中断允许位。 置1为允许T0中断
+ 563   1          TR0=1;          //定时器运行控制位
+ 564   1      }
+ 565          
+ 566          /**
+ 567          * Function       TIM1init
+ 568          * @author        Danny
+ 569          * @date          2017.08.16
+ 570          * @brief         定时器1初始化函数,用于电机的控速和舵机
+ 571          * @param         void
+ 572          * @retval        void
+ 573          * @par History   无
+ 574          */
+ 575          void TIM1init(void)
+ 576          {
+ 577   1              TMOD|=0X01;  //定时器0工作方式1
+ 578   1          TH1=0XFF;    //100us定时，装入初值
+ 579   1          TL1=0XA4;
+ 580   1          TR1=1;               //启动T1工作
+ 581   1          ET1=1;               //允许T1中断   
+ 582   1      }
+ 583          
+ 584          /**
+ 585          * Function       EX0init
+ 586          * @author        Danny
+ 587          * @date          2017.08.16
+ 588          * @brief         外部中断0初始化
+ 589          * @param         void
+ 590          * @retval        void
+ 591          * @par History   无
+ 592          */
+ 593          void EX0init(void)
+ 594          {
+ 595   1              IT0 = 1;        //指定外部中断0下降沿触发，INT0端口
+ 596   1              EX0 = 1;        //外部中断1中断允许位
+ 597   1              EA = 1; //开总中断，这里定时器就已经开始计时了
+ 598   1      }
+ 599          
+ 600          /**
+ 601          * Function       Ir_work
+ 602          * @author        Danny
+ 603          * @date          2017.08.16
+ 604          * @brief         红外接收后的处理函数
+ 605          * @param         void
+ 606          * @retval        void
+ 607          * @par History   无
+ 608          */
+ 609          void Ir_work(void)
+ 610          {
+ 611   1              switch(IRcord[2])
+ 612   1              {  
+ 613   2                      case  0x80:run();break;           //前进-----0X80----按键上
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 11  
+
+ 614   2                      case  0x90:back();break;          //后退-----0X90----按键下
+ 615   2                      case  0x20:left();break;          //左转-----0X20----按键左
+ 616   2                      case  0x60:right();break;         //右转-----0X60----按键右
+ 617   2                      case  0x10:spin_left();break; //原地左转-0X10----按键左旋
+ 618   2                      case  0x50:spin_right();break;//原地右转-0X50----按键右旋
+ 619   2                      case  0x00:brake();break;         //小车停止-0X00----电源按键
+ 620   2                      case  0xA0:whistle();break;       //蜂鸣器响-0XA0----按键中
+ 621   2                      case  0x30:
+ 622   2                      {                                 //加速
+ 623   3                              CarSpeedControl += 50;
+ 624   3                      if (CarSpeedControl > 200)
+ 625   3                      {
+ 626   4                              CarSpeedControl = 200;
+ 627   4                      }
+ 628   3                      };
+ 629   2                      break;
+ 630   2                      case 0x70:
+ 631   2                      {                                 //减速
+ 632   3                              CarSpeedControl -= 50;
+ 633   3                      if (CarSpeedControl < 50)
+ 634   3                      {
+ 635   4                              CarSpeedControl = 50;
+ 636   4                      }
+ 637   3                      };
+ 638   2                      break;
+ 639   2      
+ 640   2                      case 0x08: servo_appointed_detection(180);break;  //舵机左--0X08--按键1
+ 641   2                      case 0x88: servo_appointed_detection(90);break;   //舵机中--0X88--按键2
+ 642   2                      case 0x48: servo_appointed_detection(0);break;    //舵机右--0X48--按键3
+ 643   2                      case 0x40: color_led_control();break;                     //颜色控制--0X40-按键灯
+ 644   2                      default:break;
+ 645   2              }  
+ 646   1          irpro_ok=0;//处理完成标志
+ 647   1      }
+ 648          
+ 649          /**
+ 650          * Function       Ircordpro
+ 651          * @author        Danny
+ 652          * @date          2017.08.16
+ 653          * @brief         红外码值处理函数
+ 654          * @param         void
+ 655          * @retval        void
+ 656          * @par History   无
+ 657          */
+ 658          void Ircordpro(void) //红外码值处理函数
+ 659          {
+ 660   1              unsigned char i,j,k;
+ 661   1              unsigned char cord;
+ 662   1              unsigned char value=0;
+ 663   1              k=1;
+ 664   1              //这里我们主要是调取我们之前采集的每两个下降沿之间的持续的时间
+ 665   1              //逻辑0的时长为1.12ms  逻辑1的时长为2.245ms
+ 666   1              for(i=0;i<4;i++)
+ 667   1              {
+ 668   2                      for(j=1;j<=8;j++)
+ 669   2                      {
+ 670   3                      cord=irdata[k];
+ 671   3                              //这里的7正好是7*0.278= 1.946ms介于高低电平
+ 672   3                              //持续的时间之间，可以用来区分逻辑0和1
+ 673   3                              if(cord>7)     
+ 674   3                              {                 
+ 675   4                                      value|=0x01;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 12  
+
+ 676   4                              }
+ 677   3                              if(j<8)
+ 678   3                              {
+ 679   4                                      value <<=1;
+ 680   4                              }
+ 681   3                              k++;
+ 682   3                      }
+ 683   2                      IRcord[i]=value;
+ 684   2                      value=0;
+ 685   2              }
+ 686   1              irpro_ok=1;    //处理完成标志置1
+ 687   1      }
+ 688          
+ 689          /**
+ 690          * Function       main
+ 691          * @author        Danny
+ 692          * @date          2017.08.16
+ 693          * @brief         主函数
+ 694          * @param         void
+ 695          * @retval        void
+ 696          * @par History   无
+ 697          */
+ 698          void main(void)
+ 699          {
+ 700   1              EX0init(); //外部中断0初始化
+ 701   1              TIM0init();//定时器T0初始化
+ 702   1              TIM1init();//定时器T1初始化
+ 703   1      
+ 704   1              //设置P4口作为普通的IO口使用
+ 705   1              P4SW |= (1<<4);
+ 706   1              P4SW |= (1<<5);
+ 707   1              P4SW |= (1<<6);
+ 708   1      
+ 709   1              //设置P4口为强推挽输出模式
+ 710   1              P4M1 &= ~(1<<4); 
+ 711   1              P4M1 &= ~(1<<5);
+ 712   1              P4M1 &= ~(1<<6);
+ 713   1      
+ 714   1              P4M0 |= (1<<4);
+ 715   1              P4M0 |= (1<<5);
+ 716   1              P4M0 |= (1<<6);
+ 717   1      
+ 718   1              //RGBled灯初始化为灭
+ 719   1              LED_G = 0;
+ 720   1              LED_B = 0;
+ 721   1              LED_R = 0;
+ 722   1      
+ 723   1              //舵机引脚初始化为高电平
+ 724   1              ServoPin=1;
+ 725   1         
+ 726   1              //舵机归位
+ 727   1              servo_appointed_detection(90);
+ 728   1      
+ 729   1              while(1)
+ 730   1              {      
+ 731   2                      if(irok)         //如果接收好了，进行红外处理
+ 732   2                      {       
+ 733   3                              Ircordpro();
+ 734   3                      irok=0;
+ 735   3                      }
+ 736   2              if(irpro_ok)//如果处理好后，进行工作处理，如按对应的按键后，进行相应的动作
+ 737   2              {
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 18:23:16 PAGE 13  
+
+ 738   3                              Ir_work();
+ 739   3                      }
+ 740   2              }
+ 741   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    899    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     49    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      5    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,4 @@
+$(AS_PROJECT_PATH)/Logical/MTBasics/MTBasics.fun
+$(AS_PROJECT_PATH)/Logical/MTTypes/MTTypes.typ
+$(AS_PROJECT_PATH)/Logical/MTBasics/MTBasics.typ
+$(AS_PROJECT_PATH)/Logical/Program1/Variables.var

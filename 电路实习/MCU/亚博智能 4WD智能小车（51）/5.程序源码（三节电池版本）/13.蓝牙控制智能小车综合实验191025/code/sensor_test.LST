@@ -1,0 +1,137 @@
+C51 COMPILER V9.00   SENSOR_TEST                                                           06/06/2018 15:29:41 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE SENSOR_TEST
+OBJECT MODULE PLACED IN sensor_test.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE sensor_test.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "sensor_test.h"
+   2          #include "STC12C5A60S2.H"
+   3          
+   4          
+   5          //循迹红外引脚定义
+   6          //TrackSensorLeftPin1 TrackSensorLeftPin2 TrackSensorRightPin1 TrackSensorRightPin2
+   7          //      P1.1               P1.0                 P1.2                  P1.3
+   8          sbit TrackSensorLeftPin1  =  P1^1;   //定义左边第一个循迹红外传感器引脚为P1.1
+   9          sbit TrackSensorLeftPin2  =  P1^0;   //定义左边第二个循迹红外传感器引脚为P1.0
+  10          sbit TrackSensorRightPin1 =  P1^2;   //定义右边第一个循迹红外传感器引脚为P1.2
+  11          sbit TrackSensorRightPin2 =  P1^3;   //定义右边第二个循迹红外传感器引脚为P1.3
+  12          
+  13          //定义各个循迹红外引脚采集的数据的变量
+  14          unsigned char TrackSensorLeftValue1;
+  15          unsigned char TrackSensorLeftValue2;
+  16          unsigned char TrackSensorRightValue1;
+  17          unsigned char TrackSensorRightValue2;
+  18          char infrared_track_value[5] = {0};               
+  19          
+  20          //红外避障引脚定义
+  21          sbit AvoidSensorLeft =  P1^6; //定义左边避障的红外传感器引脚为IN7---P1.6
+  22          sbit AvoidSensorRight = P1^4; //定义右边避障的红外传感器引脚为IN5---P1.4
+  23          
+  24          unsigned char LeftSensorValue ;//定义变量来保存红外传感器采集的数据大小
+  25          unsigned char RightSensorValue ;
+  26          char infrared_avoid_value[3] = {0};
+  27          
+  28          //寻光引脚定义
+  29          sbit LdrSensorLeft =  P1^7; //定义左边光敏电阻引脚为IN8---P1.7
+  30          sbit LdrSensorRight = P1^5; //定义右边光敏电阻引脚为IN6---P1.5
+  31          
+  32          unsigned char LdrSersorLeftValue ;//定义变量来保存红外传感器采集的数据大小
+  33          unsigned char LdrSersorRightValue ;
+  34          char LDR_value[3] = {0};
+  35          
+  36          /**
+  37          * Function       track_test
+  38          * @author        Danny
+  39          * @date          2017.08.16
+  40          * @brief         循迹模式引脚测试
+  41          * @param[in]     void
+  42          * @param[out]    void
+  43          * @retval        void
+  44          * @par History   无
+  45          */
+  46          void track_test()
+  47          {
+  48   1              //检测到黑线时循迹模块相应的指示灯亮，端口电平为LOW
+  49   1              //未检测到黑线时循迹模块相应的指示灯灭，端口电平为HIGH
+  50   1              TrackSensorLeftValue1 = TrackSensorLeftPin1;
+  51   1              TrackSensorLeftValue2 = TrackSensorLeftPin2;
+  52   1              TrackSensorRightValue1 = TrackSensorRightPin1;
+  53   1              TrackSensorRightValue2 = TrackSensorRightPin2;
+  54   1       
+  55   1              //由于上位机上的逻辑是高电平亮，所以这里我们需要更换逻辑
+C51 COMPILER V9.00   SENSOR_TEST                                                           06/06/2018 15:29:41 PAGE 2   
+
+  56   1              infrared_track_value[0] = ((TrackSensorLeftValue1 == 0)? '1' : '0');
+  57   1              infrared_track_value[1] = ((TrackSensorLeftValue2 == 0)? '1' : '0');
+  58   1              infrared_track_value[2] = ((TrackSensorRightValue1 == 0)?'1': '0');
+  59   1              infrared_track_value[3] = ((TrackSensorRightValue2 == 0)? '1': '0');
+  60   1      
+  61   1              return;
+  62   1      }
+  63          
+  64          /**
+  65          * Function       infrared_avoid_test
+  66          * @author        Danny
+  67          * @date          2017.08.16
+  68          * @brief         避障红外引脚测试
+  69          * @param[in]     void
+  70          * @param[out]    void
+  71          * @retval        void
+  72          * @par History   无
+  73          */
+  74          void infrared_avoid_test()
+  75          { 
+  76   1              //遇到障碍物,红外避障模块的指示灯亮,端口电平为LOW
+  77   1              //未遇到障碍物,红外避障模块的指示灯灭,端口电平为HIGH
+  78   1              LeftSensorValue  = AvoidSensorLeft;
+  79   1              RightSensorValue = AvoidSensorRight;
+  80   1        
+  81   1              //由于上位机上的逻辑是高电平亮，所以这里我们需要更换逻辑
+  82   1              infrared_avoid_value[0]=((LeftSensorValue == 0) ?'1' : '0');
+  83   1              infrared_avoid_value[1]=((RightSensorValue == 0) ? '1' : '0');
+  84   1      
+  85   1              return;
+  86   1      }
+  87          
+  88          /**
+  89          * Function       follow_light_test
+  90          * @author        Danny
+  91          * @date          2017.08.16
+  92          * @brief         寻光引脚测试
+  93          * @param[in]     void
+  94          * @param[out]    void
+  95          * @retval        void
+  96          * @par History   无
+  97          */
+  98          void follow_light_test()
+  99          {
+ 100   1              //遇到光线,寻光模块的指示灯灭,端口电平为HIGH
+ 101   1              //未遇光线,寻光模块的指示灯亮,端口电平为LOW
+ 102   1              LdrSersorRightValue = LdrSensorRight;
+ 103   1              LdrSersorLeftValue  = LdrSensorLeft;
+ 104   1      
+ 105   1              //由于上位机上的逻辑是高电平亮，所以这里我们需要更换逻辑
+ 106   1              LDR_value[0]=((LdrSersorLeftValue == 0) ? '0' :  '1');
+ 107   1              LDR_value[1]=((LdrSersorRightValue == 0)? '0' :  '1');
+ 108   1      
+ 109   1              return;
+ 110   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    173    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =     19    ----
+C51 COMPILER V9.00   SENSOR_TEST                                                           06/06/2018 15:29:41 PAGE 3   
+
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

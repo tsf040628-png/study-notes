@@ -1,0 +1,485 @@
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MODE
+OBJECT MODULE PLACED IN mode.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE mode.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         mode.c
+   4          * @author       liusen
+   5          * @version      V1.0
+   6          * @date         2017.10.18
+   7          * @brief        模式选择界面
+   8          * @details      
+   9          * @par History  见如下说明
+  10          *                 
+  11          * version:      liusen_20170717
+  12          */
+  13          
+  14          #include "mode.h"
+  15          #include "STC12C5A60S2.H"
+  16          #include <intrins.h> // 包含nop等系统函数
+  17          #include "motor.h"
+  18          #include "colorled.h"
+  19          #include "csb.h"
+  20          #include <stdio.h>
+  21          #include "uart.h"
+  22          
+  23          
+  24          //超声波引脚定义
+  25          sbit EchoPin=P3^6;
+  26          sbit TrigPin=P3^7;
+  27          //红外避障引脚定义
+  28          sbit AvoidSensorLeft =  P1^6;    //定义左边避障的红外传感器引脚为IN7---P1.6
+  29          sbit AvoidSensorRight = P1^4;    //定义右边避障的红外传感器引脚为IN5---P1.4
+  30          //寻光引脚定义
+  31          sbit LdrSensorLeft =  P1^7;    //定义左边光敏电阻引脚为IN8---P1.7
+  32          sbit LdrSensorRight = P1^5;    //定义右边光敏电阻引脚为IN6---P1.5
+  33          //红外跟随引脚定义
+  34          sbit FollowSensorLeft =  P1^6; //定义左边跟随的红外传感器引脚为IN7---P1.6
+  35          sbit FollowSensorRight = P1^4; //定义右边跟随的红外传感器引脚为IN5---P1.4
+  36          
+  37          
+  38           //循迹红外引脚定义
+  39          //TrackSensorLeftPin1 TrackSensorLeftPin2 TrackSensorRightPin1 TrackSensorRightPin2
+  40          //      P1.1               P1.0                 P1.2                  P1.3
+  41          sbit TrackSensorLeftPin1  =  P1^1;   //定义左边第一个循迹红外传感器引脚为P1.1
+  42          sbit TrackSensorLeftPin2  =  P1^0;   //定义左边第二个循迹红外传感器引脚为P1.0
+  43          sbit TrackSensorRightPin1 =  P1^2;   //定义右边第一个循迹红外传感器引脚为P1.2
+  44          sbit TrackSensorRightPin2 =  P1^3;   //定义右边第二个循迹红外传感器引脚为P1.3
+  45          
+  46          //巡线模式
+  47          /**
+  48          * Function       app_LineWalking
+  49          * @author        Danny
+  50          * @date          2017.08.16
+  51          * @brief         小车会根据黑线的轨迹，往相应的方向前进
+  52          * @param[in]     void
+  53          * @param[out]    void
+  54          * @retval        void
+  55          * @par History   无
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 2   
+
+  56          */
+  57          void app_LineWalking()
+  58          {
+  59   1              //检测到黑线时循迹模块相应的指示灯亮，端口电平为0
+  60   1              //未检测到黑线时循迹模块相应的指示灯灭，端口电平为1
+  61   1              unsigned char TrackSensorLeftValue1  = TrackSensorLeftPin1;
+  62   1              unsigned char TrackSensorLeftValue2  = TrackSensorLeftPin2;
+  63   1              unsigned char TrackSensorRightValue1 = TrackSensorRightPin1;
+  64   1              unsigned char TrackSensorRightValue2 = TrackSensorRightPin2;
+  65   1      
+  66   1              //四路循迹引脚电平状态
+  67   1              // 0 0 X 0
+  68   1              // 1 0 X 0
+  69   1              // 0 1 X 0
+  70   1              //以上6种电平状态时小车原地右转，速度为20,延时80ms
+  71   1              //处理右锐角和右直角的转动
+  72   1              if ( (TrackSensorLeftValue1 == 0 || TrackSensorLeftValue2 == 0) &&  TrackSensorRightValue2 == 0)
+  73   1              {
+  74   2                      spin_right(150,150);
+  75   2                      delay(80);
+  76   2              }
+  77   1              //四路循迹引脚电平状态
+  78   1              // 0 X 0 0       
+  79   1              // 0 X 0 1 
+  80   1              // 0 X 1 0       
+  81   1              //处理左锐角和左直角的转动
+  82   1              else if ( TrackSensorLeftValue1 == 0 && (TrackSensorRightValue1 == 0 ||  TrackSensorRightValue2 == 0))
+  83   1              {
+  84   2                      spin_left(150,150);
+  85   2                      delay(80);
+  86   2              }
+  87   1              // 0 X X X
+  88   1              //最左边检测到
+  89   1              else if ( TrackSensorLeftValue1 == 0)
+  90   1              {
+  91   2                      spin_left(120, 120);
+  92   2                      //delay(10);
+  93   2              }
+  94   1              // X X X 0
+  95   1              //最右边检测到
+  96   1              else if ( TrackSensorRightValue2 == 0 )
+  97   1              {
+  98   2                      spin_right(110, 110);
+  99   2                      //delay(10);
+ 100   2              }
+ 101   1              //四路循迹引脚电平状态
+ 102   1              // X 0 1 X
+ 103   1              //处理左小弯
+ 104   1              else if ( TrackSensorLeftValue2 == 0 && TrackSensorRightValue1 == 1)
+ 105   1              {
+ 106   2                      left(120);
+ 107   2              }
+ 108   1              //四路循迹引脚电平状态
+ 109   1              // X 1 0 X  
+ 110   1              //处理右小弯
+ 111   1              else if (TrackSensorLeftValue2 == 1 && TrackSensorRightValue1 == 0)
+ 112   1              {
+ 113   2                      right(120);
+ 114   2              }
+ 115   1              //四路循迹引脚电平状态
+ 116   1              // X 0 0 X
+ 117   1              //处理直线
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 3   
+
+ 118   1              else if (TrackSensorLeftValue2 == 0 && TrackSensorRightValue1 == 0)
+ 119   1              {
+ 120   2                      run(130);
+ 121   2              }
+ 122   1              //当为1 1 1 1时小车保持上一个小车运行状态
+ 123   1      }
+ 124          
+ 125          
+ 126          //超声波避障模式
+ 127          /**
+ 128          * Function       servo_color_carstate
+ 129          * @author        Danny
+ 130          * @date          2017.08.16
+ 131          * @brief         舵机转向超声波测距避障行驶,led根据车的状态显示相应的颜色
+ 132          * @param[in]     void
+ 133          * @param[out]    void
+ 134          * @retval        void
+ 135          * @par History   无
+ 136          */
+ 137          void servo_color_carstate()
+ 138          {
+ 139   1              //定义舵机位置变量和小车前方,左侧,右侧距离
+ 140   1          unsigned char iServoPos = 0;
+ 141   1          unsigned int LeftDistance = 0;     //左方距离值变量LeftDistance
+ 142   1          unsigned int RightDistance = 0;    //右方距离值变量RightDistance
+ 143   1          unsigned int FrontDistance = 0;    //前方距离值变量FrontDistance
+ 144   1      
+ 145   1              //char str[10] = {0};
+ 146   1          color_led_pwm(255, 0, 0);          //开红灯
+ 147   1          brake();                                   //避免突然停止,刹不住车
+ 148   1        
+ 149   1          //舵机旋转到0度,即右侧,测距
+ 150   1          servo_appointed_detection(0);
+ 151   1          delay(500);
+ 152   1          RightDistance = get_average_distance();//所测的右侧距离赋给变量RightDistance
+ 153   1      
+ 154   1              //sprintf(str, "R:%d\n", RightDistance);
+ 155   1              //uart_send_string(str);
+ 156   1      
+ 157   1          //舵机旋转到180度,即左侧,测距
+ 158   1          servo_appointed_detection(180);
+ 159   1          delay(500);
+ 160   1          LeftDistance = get_average_distance();//所测的左侧距离赋给变量LeftDistance
+ 161   1              
+ 162   1              //sprintf(str, "L:%d\n", LeftDistance);
+ 163   1              //uart_send_string(str);
+ 164   1      
+ 165   1          //舵机旋转到90度,即中间,测距
+ 166   1          servo_appointed_detection(90);
+ 167   1          delay(500);
+ 168   1          FrontDistance = get_average_distance();//所测前侧距离付给变量FrontDistance
+ 169   1              
+ 170   1              //sprintf(str, "F:%d\n", FrontDistance);
+ 171   1              //uart_send_string(str);
+ 172   1      
+ 173   1          if (LeftDistance < 25 && RightDistance < 25 && FrontDistance < 25  )
+ 174   1          {
+ 175   2              //亮品红色,掉头
+ 176   2              color_led_pwm(255, 0, 255);
+ 177   2              spin_right(150,150);
+ 178   2                      delay(400);
+ 179   2          }
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 4   
+
+ 180   1          else if ( LeftDistance >= RightDistance) //当发现左侧距离大于右侧，原地左转
+ 181   1          {
+ 182   2              //亮蓝色
+ 183   2              color_led_pwm(0, 0, 255);
+ 184   2              spin_left(150,150);
+ 185   2                      delay(200);
+ 186   2              }
+ 187   1              else if (LeftDistance < RightDistance ) //当发现右侧距离大于左侧，原地右转
+ 188   1              {
+ 189   2              //亮青色,向右转
+ 190   2              color_led_pwm(0, 255, 255);
+ 191   2              spin_right(150,150);
+ 192   2                      delay(200);
+ 193   2              }
+ 194   1      }
+ 195          
+ 196          /**
+ 197          * Function       app_ultrasonic_mode
+ 198          * @author        Danny
+ 199          * @date          2017.08.16
+ 200          * @brief         小车会根据周围障碍物的远近，而相应地改变前进的速度以及方向
+ 201          * @param[in]     void
+ 202          * @param[out]    void
+ 203          * @retval        void
+ 204          * @par History   无
+ 205          */
+ 206          void app_ultrasonic_mode()
+ 207          {
+ 208   1              unsigned char LeftSensorValue;
+ 209   1              unsigned char RightSensorValue;
+ 210   1              //char str[10] = {0};
+ 211   1              unsigned int distance1 = get_average_distance();//测量前方距离
+ 212   1              int temp =      distance1;
+ 213   1      
+ 214   1              //sprintf(str, "F1:%d\n", temp);
+ 215   1              //uart_send_string(str);
+ 216   1      
+ 217   1              if (  distance1 < 25  )//当距离小于30时调用舵机颜色控制程序
+ 218   1              {
+ 219   2                      servo_color_carstate();
+ 220   2              }
+ 221   1              else if ((distance1 >= 25 && distance1 <= 35))
+ 222   1              {
+ 223   2              //遇到障碍物,红外避障模块的指示灯亮,端口电平为LOW
+ 224   2                      //未遇到障碍物,红外避障模块的指示灯灭,端口电平为HIGH
+ 225   2                      LeftSensorValue = AvoidSensorLeft;
+ 226   2                      RightSensorValue = AvoidSensorRight;
+ 227   2      
+ 228   2                      if (LeftSensorValue == 1 && RightSensorValue == 0)
+ 229   2                      {
+ 230   3                      spin_left(150,150); //右边探测到有障碍物，有信号返回，原地向左转
+ 231   3                      }
+ 232   2                      else if (RightSensorValue == 1 && LeftSensorValue == 0)
+ 233   2                      {
+ 234   3                      spin_right(150,150);//左边探测到有障碍物，有信号返回，原地向右转
+ 235   3                      }
+ 236   2                      else if (RightSensorValue == 0 && LeftSensorValue == 0)
+ 237   2                      {
+ 238   3                      spin_right(150,150);//当两侧均检测到障碍物时调用固定方向的避障(原地右转)
+ 239   3                      }
+ 240   2                      //距离在30-40之间时慢速前进
+ 241   2                      run(100);
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 5   
+
+ 242   2                      color_led_pwm(255, 255, 0);
+ 243   2              }
+ 244   1              else if (distance1 > 35  )   //障碍物距离大于40时，开启左右红外辅助避障
+ 245   1          {
+ 246   2                      //遇到障碍物,红外避障模块的指示灯亮,端口电平为0
+ 247   2                      //未遇到障碍物,红外避障模块的指示灯灭,端口电平为1
+ 248   2                      LeftSensorValue = AvoidSensorLeft;
+ 249   2                      RightSensorValue = AvoidSensorRight;
+ 250   2      
+ 251   2                      if (LeftSensorValue == 1 && RightSensorValue == 0)
+ 252   2                      {
+ 253   3                      spin_left(150,150); //右边探测到有障碍物，有信号返回，原地向左转
+ 254   3                              delay(100);
+ 255   3                      }
+ 256   2                      else if (RightSensorValue == 1 && LeftSensorValue == 0)
+ 257   2                      {
+ 258   3                      spin_right(150,150);//左边探测到有障碍物，有信号返回，原地向右转
+ 259   3                              delay(100);
+ 260   3                      }
+ 261   2                      else if (RightSensorValue == 0 && LeftSensorValue == 0)
+ 262   2                      {
+ 263   3                      spin_right(150,150);//当两侧均检测到障碍物时调用固定方向的避障(原地右转)
+ 264   3                              delay(200);
+ 265   3                      }
+ 266   2                      //距离大于40时前进,亮绿灯
+ 267   2                      run(180);
+ 268   2                      color_led_pwm(0, 255, 0);
+ 269   2              }
+ 270   1      }
+ 271          
+ 272          //七彩探照模式
+ 273          /**
+ 274          * Function       app_colorMode
+ 275          * @author        Danny
+ 276          * @date          2017.08.16
+ 277          * @brief         LED各种不同的颜色轮询
+ 278          * @param[in]     void
+ 279          * @param[out]    void
+ 280          * @retval        void
+ 281          * @par History   无
+ 282          */
+ 283          void app_colorMode()
+ 284          {
+ 285   1              static unsigned char position = 0;
+ 286   1              servo_appointed_detection(position); //舵机转到指定位置
+ 287   1      
+ 288   1               //当转动在0-10度时,点亮一种颜色
+ 289   1              if(position <= 10)
+ 290   1              {
+ 291   2                      color_led_pwm(255,0,0);
+ 292   2              }
+ 293   1              //当转动在10-20度时,点亮一种颜色
+ 294   1              else if(position <= 20)
+ 295   1              {
+ 296   2                      color_led_pwm(0,255,0); 
+ 297   2              }
+ 298   1              //当转动在20-30度时,点亮一种颜色
+ 299   1              else if(position <= 30)
+ 300   1              {
+ 301   2                      color_led_pwm(0,0,255); 
+ 302   2              }
+ 303   1              //当转动在30-40度时,点亮一种颜色
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 6   
+
+ 304   1              else if(position <= 40)
+ 305   1              {
+ 306   2                      color_led_pwm(255,255,0);       
+ 307   2              }
+ 308   1              //当转动在40-50度时,点亮一种颜色
+ 309   1              else if(position <= 50)
+ 310   1              {
+ 311   2                      color_led_pwm(0,255,255);       
+ 312   2              }
+ 313   1              //当转动在50-60度时,点亮一种颜色
+ 314   1              else if(position <= 60)
+ 315   1              {
+ 316   2                      color_led_pwm(255,0,255);       
+ 317   2              }
+ 318   1              //当转动在60-70度时,点亮一种颜色
+ 319   1              else if(position <= 70)
+ 320   1              {
+ 321   2                      color_led_pwm(255,255,255);     
+ 322   2              }
+ 323   1              //当转动在70-80度时,点亮一种颜色
+ 324   1              else if(position <= 80)
+ 325   1              {
+ 326   2                      color_led_pwm(125,255,0);       
+ 327   2              }
+ 328   1              //当转动在80-90度时,点亮一种颜色
+ 329   1              else if(position <= 90)
+ 330   1              {
+ 331   2                      color_led_pwm(125,255,0);       
+ 332   2              }
+ 333   1              //当转动在90-100度时,点亮一种颜色
+ 334   1              else if(position <= 100)
+ 335   1              {
+ 336   2                      color_led_pwm(15,255,0);        
+ 337   2              }
+ 338   1              //当转动在100-110度时,点亮一种颜色
+ 339   1              else if(position <= 110)
+ 340   1              {
+ 341   2                      color_led_pwm(58,255,58);       
+ 342   2              }
+ 343   1              //当转动在110-120度时,点亮一种颜色
+ 344   1              else if(position <= 120)
+ 345   1              {
+ 346   2                      color_led_pwm(125,12,255);      
+ 347   2              }
+ 348   1              //当转动在120-130度时,点亮一种颜色
+ 349   1              else if(position <= 130)
+ 350   1              {
+ 351   2                      color_led_pwm(10,255,0);        
+ 352   2              }
+ 353   1              //当转动在130-140度时,点亮一种颜色                                         
+ 354   1              else if(position <= 140)
+ 355   1              {
+ 356   2                      color_led_pwm(255,12,125);      
+ 357   2              }
+ 358   1              //当转动在140-150度时,点亮一种颜色
+ 359   1              else if(position <= 150)
+ 360   1              {
+ 361   2                      color_led_pwm(125,125,255);     
+ 362   2              }
+ 363   1              //当转动在150-160度时,点亮一种颜色
+ 364   1              else if(position <= 160)
+ 365   1              {
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 7   
+
+ 366   2                      color_led_pwm(190,15,210);      
+ 367   2              }
+ 368   1              position += 10;
+ 369   1      
+ 370   1              if(position > 180)
+ 371   1              {
+ 372   2                      position = 0;
+ 373   2              }
+ 374   1              delay(200);     
+ 375   1      }
+ 376          
+ 377          //寻光模式
+ 378          /**
+ 379          * Function       app_LightSeeking
+ 380          * @author        Danny
+ 381          * @date          2017.08.16
+ 382          * @brief         当两路光敏电阻均检测到有光时，前进；当左侧检测到有光时，向左转；
+ 383          *                当右侧检测到有光时，向右转；左右两侧均未检测到光线时，小车停止。
+ 384          * @param[in]     void
+ 385          * @param[out]    void
+ 386          * @retval        void
+ 387          * @par History   无
+ 388          */
+ 389          void app_LightSeeking()
+ 390          {
+ 391   1          //遇到光线,寻光模块的指示灯灭,端口电平为1
+ 392   1          //未遇光线,寻光模块的指示灯亮,端口电平为0
+ 393   1              unsigned char LdrSersorRightValue = LdrSensorRight;
+ 394   1              unsigned char LdrSersorLeftValue  = LdrSensorLeft;
+ 395   1      
+ 396   1              if (LdrSersorLeftValue == 1 && LdrSersorRightValue == 1)
+ 397   1              {
+ 398   2                      run(100);   //两侧均有光时信号为1，光敏电阻指示灯灭,小车前进                                   
+ 399   2              }
+ 400   1              else if (LdrSersorLeftValue == 1 && LdrSersorRightValue == 0)       
+ 401   1              {
+ 402   2                      left(100);  //左边探测到有光，有信号返回，向左转
+ 403   2              }
+ 404   1              else if (LdrSersorRightValue == 1 && LdrSersorLeftValue == 0)       
+ 405   1              {
+ 406   2                      right(100); //右边探测到有光，有信号返回，向右转
+ 407   2              }
+ 408   1              else       
+ 409   1              {
+ 410   2                      brake();    //均无光，停止                
+ 411   2              }
+ 412   1      }
+ 413          
+ 414          //红外跟随模式
+ 415          /**
+ 416          * Function       app_IRFollow.
+ 417          * @author        Danny
+ 418          * @date          2017.08.16
+ 419          * @brief         当左边传感器检测到障碍物时小车向右转，当右边传感器检测到时小车向左转。
+ 420          * @param[in]     void
+ 421          * @param[out]    void
+ 422          * @retval        void
+ 423          * @par History   无
+ 424          */
+ 425          void app_IRFollow()
+ 426          {
+ 427   1              //遇到跟随物,红外跟随模块的指示灯亮,端口电平为0
+C51 COMPILER V9.00   MODE                                                                  06/06/2018 15:29:41 PAGE 8   
+
+ 428   1              //未遇到跟随物,红外跟随模块的指示灯灭,端口电平为1
+ 429   1              unsigned char LeftSensorValue  = FollowSensorLeft;
+ 430   1              unsigned char RightSensorValue = FollowSensorRight;
+ 431   1      
+ 432   1              if (LeftSensorValue == 0 && RightSensorValue == 0)
+ 433   1              {
+ 434   2                      run(120);        //当两侧均检测到跟随物时调用前进函数
+ 435   2              }
+ 436   1              else if (LeftSensorValue == 0 && RightSensorValue == 1)
+ 437   1              {
+ 438   2                      spin_left(100, 100); //左边探测到有跟随物，有信号返回，原地向左转
+ 439   2              }
+ 440   1              else if (RightSensorValue == 0 && LeftSensorValue == 1)
+ 441   1              {
+ 442   2                      spin_right(100, 100);//右边探测到有跟随物，有信号返回，原地向右转
+ 443   2              }
+ 444   1              else
+ 445   1              {
+ 446   2                      brake();//当两侧均未检测到跟随物时停止
+ 447   2              }
+ 448   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1046    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      1      19
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

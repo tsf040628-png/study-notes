@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HMI>
+<gs oprd="OA0" useds="NO" name="历史数据服务器0000" id="0" ip1="172.26.201.31" ip2="0.0.0.0" ip3="0.0.0.0" ip4="0.0.0.0" dsip1="172.26.201.31" dsip2="0.0.0.0" dsip3="0.0.0.0" dsip4="0.0.0.0">
+<data ctrlnum="0" groupnum="0"/>
+</gs>
+</HMI>

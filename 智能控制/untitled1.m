@@ -1,0 +1,1 @@
+tipper.fis = readfis('shiluodeyi.fis');

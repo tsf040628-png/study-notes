@@ -1,0 +1,54 @@
+% % 初始PID参数
+% initial_params = [1, 1, 1];
+% 
+% % 设置优化约束
+% lb = [0, 0, 0];  % 参数下界
+% ub = [10, 10, 10];  % 参数上界
+% 
+% % 优化
+% optimal_params = fmincon(@(params) pidObjective(params, sys), initial_params, [], [], [], [], lb, ub);
+% 
+% % 最优参数
+% Kp = optimal_params(1)
+% Ki = optimal_params(2)
+% Kd = optimal_params(3)
+
+
+
+% % 选择Q和R矩阵
+% Q = diag([10, 10, 1, 1]);  % 状态加权矩阵，较大的Q值给状态更高的权重
+% R = 1;  % 控制输入加权矩阵
+% 
+% % 计算LQR控制器增益K
+% [K, S, E] = lqr(A, B, Q, R);
+% 
+% % 仿真LQR控制器效果
+% sys_openloop = ss(A, B, C, 0);  % 开环系统
+% sys_closedloop = ss(A - B*K, B, C, 0);  % 闭环系统
+% 
+% % % 仿真响应
+% % t = 0:0.01:10;  % 时间范围
+% % u = ones(size(t));  % 单位阶跃输入
+% % [y, t, x] = lsim(sys_closedloop, u, t);
+% % 
+% % % 绘制输出响应
+% % figure;
+% % plot(t, y);
+% % xlabel('Time (s)');
+% % ylabel('Output (y)');
+% % title('LQR Control Response');
+% % grid on;
+% 
+% 
+
+% 定义目标函数
+function J = pidObjective(params, sys)
+    Kp = params(1);
+    Ki = params(2);
+    Kd = params(3);
+    K = pid(Kp, Ki, Kd);
+    T = feedback(K*sys, 1);  % 闭环传递函数
+    [y, t] = step(T);        % 系统阶跃响应
+    e = 1 - y;               % 假设单位阶跃输入，计算误差
+    J = sum(e.^2);           % 计算误差平方和
+end

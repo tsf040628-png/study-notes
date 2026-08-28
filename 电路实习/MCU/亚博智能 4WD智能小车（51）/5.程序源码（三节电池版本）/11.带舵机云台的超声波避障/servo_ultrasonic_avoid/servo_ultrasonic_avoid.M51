@@ -1,0 +1,647 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        07/13/2024  10:48:25  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE main.obj TO servo_ultrasonic_avoid RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL WITH FLOATING POINT ARITHMETIC
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  C:\KEIL\C51\LIB\C51FPS.LIB (?C?FPMUL)
+  C:\KEIL\C51\LIB\C51FPS.LIB (?C?FCAST)
+  C:\KEIL\C51\LIB\C51FPS.LIB (?C?CASTF)
+  C:\KEIL\C51\LIB\C51FPS.LIB (?C?FPGETOPN)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?IMUL)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?SIDIV)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?LNEG)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  servo_ultrasonic_avoid (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000FH     UNIT         ?DT?MAIN
+            DATA    0017H     0007H     UNIT         _DATA_GROUP_
+                    001EH     0002H                  *** GAP ***
+            BIT     0020H.0   0000H.2   UNIT         ?BI?MAIN
+                    0020H.2   0000H.6                *** GAP ***
+            IDATA   0021H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+                    000EH     000DH                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+                    001EH     07E2H                  *** GAP ***
+            CODE    0800H     0270H     UNIT         ?C?LIB_CODE
+            CODE    0A70H     0122H     UNIT         ?PR?MAIN?MAIN
+            CODE    0B92H     0095H     UNIT         ?PR?SERVO_COLOR_CARSTATE?MAIN
+            CODE    0C27H     008CH     UNIT         ?C_C51STARTUP
+            CODE    0CB3H     006CH     UNIT         ?PR?TIMER0?MAIN
+            CODE    0D1FH     0065H     UNIT         ?PR?MEASURE_DISTANCE?MAIN
+            CODE    0D84H     002EH     UNIT         ?PR?_COLOR_LED?MAIN
+            CODE    0DB2H     0025H     UNIT         ?PR?TIMER1?MAIN
+            CODE    0DD7H     001EH     UNIT         ?PR?_DELAY?MAIN
+            CODE    0DF5H     001EH     UNIT         ?PR?_SERVO_APPOINTED_DETECTION?MAIN
+            CODE    0E13H     001EH     UNIT         ?PR?PWM_OUT_LEFT_MOTOR?MAIN
+            CODE    0E31H     001EH     UNIT         ?PR?PWM_OUT_RIGHT_MOTOR?MAIN
+            CODE    0E4FH     001DH     UNIT         ?PR?KEY_SCAN?MAIN
+            CODE    0E6CH     001AH     UNIT         ?C_INITSEG
+            CODE    0E86H     0013H     UNIT         ?PR?_BRAKE?MAIN
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 2
+
+
+            CODE    0E99H     0012H     UNIT         ?PR?_SPIN_LEFT?MAIN
+            CODE    0EABH     0012H     UNIT         ?PR?_SPIN_RIGHT?MAIN
+            CODE    0EBDH     0012H     UNIT         ?PR?DELAY10US?MAIN
+            CODE    0ECFH     000DH     UNIT         ?PR?_RUN?MAIN
+            CODE    0EDCH     000AH     UNIT         ?PR?ULTRASONIC_TRIGGER?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   servo_ultrasonic_avoid (MAIN)
+
+
+SEGMENT                                       DATA_GROUP 
+  +--> CALLED SEGMENT                       START    LENGTH
+-----------------------------------------------------------
+?PR?TIMER0?MAIN                             -----    -----
+  +--> ?PR?PWM_OUT_LEFT_MOTOR?MAIN
+  +--> ?PR?PWM_OUT_RIGHT_MOTOR?MAIN
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP                               -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                               0017H    0002H
+  +--> ?PR?_SERVO_APPOINTED_DETECTION?MAIN
+  +--> ?PR?KEY_SCAN?MAIN
+  +--> ?PR?_DELAY?MAIN
+  +--> ?PR?MEASURE_DISTANCE?MAIN
+  +--> ?PR?_SPIN_LEFT?MAIN
+  +--> ?PR?_SPIN_RIGHT?MAIN
+  +--> ?PR?_RUN?MAIN
+  +--> ?PR?_COLOR_LED?MAIN
+  +--> ?PR?SERVO_COLOR_CARSTATE?MAIN
+
+?PR?_SERVO_APPOINTED_DETECTION?MAIN         -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+?PR?KEY_SCAN?MAIN                           -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+?PR?MEASURE_DISTANCE?MAIN                   -----    -----
+  +--> ?PR?_SERVO_APPOINTED_DETECTION?MAIN
+  +--> ?PR?_DELAY?MAIN
+  +--> ?PR?ULTRASONIC_TRIGGER?MAIN
+
+?PR?ULTRASONIC_TRIGGER?MAIN                 -----    -----
+  +--> ?PR?DELAY10US?MAIN
+
+?PR?_SPIN_LEFT?MAIN                         -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+?PR?_SPIN_RIGHT?MAIN                        -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+?PR?SERVO_COLOR_CARSTATE?MAIN               0019H    0005H
+  +--> ?PR?_COLOR_LED?MAIN
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 3
+
+
+  +--> ?PR?_BRAKE?MAIN
+  +--> ?PR?MEASURE_DISTANCE?MAIN
+  +--> ?PR?_DELAY?MAIN
+  +--> ?PR?_SPIN_LEFT?MAIN
+  +--> ?PR?_SPIN_RIGHT?MAIN
+
+?PR?_BRAKE?MAIN                             -----    -----
+  +--> ?PR?_DELAY?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  servo_ultrasonic_avoid (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0008H         PUBLIC        RightSensorValue
+  D:0090H         PUBLIC        P1
+  D:00B4H         PUBLIC        P4M0
+  D:00A0H         PUBLIC        P2
+  B:0090H.6       PUBLIC        AvoidSensorLeft
+  D:00B3H         PUBLIC        P4M1
+  D:00B0H         PUBLIC        P3
+  C:0DF5H         PUBLIC        _servo_appointed_detection
+  D:00C0H         PUBLIC        P4
+  B:00A8H.7       PUBLIC        EA
+  C:0D2BH         PUBLIC        measure_Distance
+  C:0E86H         PUBLIC        _brake
+  B:00C0H.6       PUBLIC        LED_R
+  D:0009H         PUBLIC        pwm_val_left
+  B:00A0H.3       PUBLIC        Right_motor_back
+  B:0080H.0       PUBLIC        OutfirePin
+  D:000AH         PUBLIC        LeftSensorValue
+  D:00A8H         PUBLIC        IE
+  C:0DD7H         PUBLIC        _delay
+  B:00A0H.2       PUBLIC        Left_motor_back
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  C:0EDCH         PUBLIC        ultrasonic_trigger
+  B:00A0H.7       PUBLIC        buzzer
+  C:0A70H         PUBLIC        main
+  C:0E31H         PUBLIC        pwm_out_right_motor
+  B:00B0H.6       PUBLIC        EchoPin
+  D:000BH         PUBLIC        count
+  D:00BBH         PUBLIC        P4SW
+  C:0E13H         PUBLIC        pwm_out_left_motor
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:0D8EH         PUBLIC        _color_led
+  B:0080H.5       PUBLIC        ServoPin
+  C:0EBDH         PUBLIC        Delay10us
+  C:0EABH         PUBLIC        _spin_right
+  B:00B0H.7       PUBLIC        TrigPin
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 4
+
+
+  D:000DH         PUBLIC        infrared_avoid_value
+  B:00A8H.1       PUBLIC        ET0
+  C:0E99H         PUBLIC        _spin_left
+  B:00A0H.7       PUBLIC        key
+  B:00A8H.3       PUBLIC        ET1
+  B:00A0H.5       PUBLIC        Right_motor_pwm
+  D:008CH         PUBLIC        TH0
+  B:00A0H.4       PUBLIC        Right_motor_go
+  D:008DH         PUBLIC        TH1
+  D:008AH         PUBLIC        TL0
+  D:008BH         PUBLIC        TL1
+  C:0E4FH         PUBLIC        key_scan
+  C:0CB3H         PUBLIC        timer0
+  B:0020H.0       PUBLIC        Right_PWM_ON
+  C:0DB2H         PUBLIC        timer1
+  C:0ECFH         PUBLIC        _run
+  B:0088H.4       PUBLIC        TR0
+  B:0088H.6       PUBLIC        TR1
+  B:00A0H.0       PUBLIC        Left_motor_pwm
+  B:00A0H.1       PUBLIC        Left_motor_go
+  D:0010H         PUBLIC        servocount
+  B:0020H.1       PUBLIC        Left_PWM_ON
+  D:0012H         PUBLIC        push_val_right
+  D:0013H         PUBLIC        myangle
+  C:0B92H         PUBLIC        servo_color_carstate
+  D:0015H         PUBLIC        push_val_left
+  B:0090H.4       PUBLIC        AvoidSensorRight
+  B:00C0H.4       PUBLIC        LED_B
+  D:00D0H         PUBLIC        PSW
+  D:0016H         PUBLIC        pwm_val_right
+  B:00C0H.5       PUBLIC        LED_G
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0006H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0DD7H         LINE#         86
+  C:0DD7H         LINE#         87
+  C:0DD7H         LINE#         89
+  C:0DE0H         LINE#         90
+  C:0DF4H         LINE#         91
+  -------         ENDPROC       _DELAY
+  -------         PROC          _SERVO_APPOINTED_DETECTION
+  D:0002H         SYMBOL        pos
+  -------         DO            
+  D:0082H         SYMBOL        i
+  -------         ENDDO         
+  C:0DF5H         LINE#         103
+  C:0DF9H         LINE#         104
+  C:0DF9H         LINE#         105
+  C:0DF9H         LINE#         106
+  C:0DFEH         LINE#         107
+  C:0DFEH         LINE#         108
+  C:0E02H         LINE#         109
+  C:0E09H         LINE#         110
+  C:0E12H         LINE#         111
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 5
+
+
+  -------         ENDPROC       _SERVO_APPOINTED_DETECTION
+  C:0D89H         SYMBOL        L?0093
+  -------         PROC          L?0092
+  -------         ENDPROC       L?0092
+  C:0D89H         SYMBOL        L?0093
+  -------         PROC          _COLOR_LED
+  D:0006H         SYMBOL        v_iRed
+  D:0004H         SYMBOL        v_iGreen
+  D:0002H         SYMBOL        v_iBlue
+  C:0D8EH         LINE#         124
+  C:0D8EH         LINE#         125
+  C:0D8EH         LINE#         127
+  C:0D9AH         LINE#         130
+  C:0DA6H         LINE#         133
+  C:0DB1H         LINE#         134
+  -------         ENDPROC       _COLOR_LED
+  -------         PROC          PWM_OUT_LEFT_MOTOR
+  C:0E13H         LINE#         145
+  C:0E13H         LINE#         146
+  C:0E13H         LINE#         147
+  C:0E16H         LINE#         148
+  C:0E16H         LINE#         149
+  C:0E1DH         LINE#         150
+  C:0E1DH         LINE#         151
+  C:0E1FH         LINE#         152
+  C:0E21H         LINE#         154
+  C:0E21H         LINE#         155
+  C:0E23H         LINE#         156
+  C:0E23H         LINE#         157
+  C:0E2AH         LINE#         158
+  C:0E2DH         LINE#         159
+  C:0E2EH         LINE#         161
+  C:0E2EH         LINE#         162
+  C:0E30H         LINE#         163
+  C:0E30H         LINE#         164
+  -------         ENDPROC       PWM_OUT_LEFT_MOTOR
+  -------         PROC          PWM_OUT_RIGHT_MOTOR
+  C:0E31H         LINE#         175
+  C:0E31H         LINE#         176
+  C:0E31H         LINE#         177
+  C:0E34H         LINE#         178
+  C:0E34H         LINE#         179
+  C:0E3BH         LINE#         180
+  C:0E3BH         LINE#         181
+  C:0E3DH         LINE#         182
+  C:0E3FH         LINE#         184
+  C:0E3FH         LINE#         185
+  C:0E41H         LINE#         186
+  C:0E41H         LINE#         187
+  C:0E48H         LINE#         188
+  C:0E4BH         LINE#         189
+  C:0E4CH         LINE#         191
+  C:0E4CH         LINE#         192
+  C:0E4EH         LINE#         193
+  C:0E4EH         LINE#         194
+  -------         ENDPROC       PWM_OUT_RIGHT_MOTOR
+  -------         PROC          _RUN
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 6
+
+
+  D:0007H         SYMBOL        left_speed
+  D:0005H         SYMBOL        right_speed
+  C:0ECFH         LINE#         207
+  C:0ECFH         LINE#         208
+  C:0ECFH         LINE#         210
+  C:0ED1H         LINE#         211
+  C:0ED3H         LINE#         213
+  C:0ED5H         LINE#         216
+  C:0ED7H         LINE#         217
+  C:0ED9H         LINE#         219
+  C:0EDBH         LINE#         222
+  -------         ENDPROC       _RUN
+  -------         PROC          _BRAKE
+  D:0006H         SYMBOL        time
+  C:0E86H         LINE#         234
+  C:0E86H         LINE#         235
+  C:0E86H         LINE#         237
+  C:0E88H         LINE#         238
+  C:0E8AH         LINE#         241
+  C:0E8CH         LINE#         242
+  C:0E8EH         LINE#         245
+  C:0E98H         LINE#         247
+  -------         ENDPROC       _BRAKE
+  -------         PROC          _SPIN_LEFT
+  D:0006H         SYMBOL        time
+  C:0E99H         LINE#         259
+  C:0E99H         LINE#         260
+  C:0E99H         LINE#         262
+  C:0E9BH         LINE#         263
+  C:0E9DH         LINE#         265
+  C:0EA0H         LINE#         268
+  C:0EA2H         LINE#         269
+  C:0EA4H         LINE#         271
+  C:0EA7H         LINE#         273
+  C:0EAAH         LINE#         275
+  -------         ENDPROC       _SPIN_LEFT
+  -------         PROC          _SPIN_RIGHT
+  D:0006H         SYMBOL        time
+  C:0EABH         LINE#         287
+  C:0EABH         LINE#         288
+  C:0EABH         LINE#         290
+  C:0EADH         LINE#         291
+  C:0EAFH         LINE#         293
+  C:0EB2H         LINE#         296
+  C:0EB4H         LINE#         297
+  C:0EB6H         LINE#         299
+  C:0EB9H         LINE#         301
+  C:0EBCH         LINE#         303
+  -------         ENDPROC       _SPIN_RIGHT
+  -------         PROC          KEY_SCAN
+  C:0E4FH         LINE#         315
+  C:0E4FH         LINE#         316
+  C:0E4FH         LINE#         317
+  C:0E52H         LINE#         318
+  C:0E55H         LINE#         319
+  C:0E55H         LINE#         320
+  C:0E5CH         LINE#         321
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 7
+
+
+  C:0E5FH         LINE#         322
+  C:0E5FH         LINE#         323
+  C:0E66H         LINE#         324
+  C:0E6BH         LINE#         327
+  -------         ENDPROC       KEY_SCAN
+  -------         PROC          TIMER0
+  -------         DO            
+  D:0006H         SYMBOL        PulseWidth
+  -------         ENDDO         
+  C:0CB3H         LINE#         339
+  C:0CC6H         LINE#         342
+  C:0CC9H         LINE#         343
+  C:0CCCH         LINE#         344
+  C:0CD4H         LINE#         346
+  C:0CECH         LINE#         347
+  C:0CF4H         LINE#         348
+  C:0CF4H         LINE#         349
+  C:0CF6H         LINE#         350
+  C:0CF6H         LINE#         351
+  C:0CFEH         LINE#         352
+  C:0CFEH         LINE#         353
+  C:0D02H         LINE#         354
+  C:0D04H         LINE#         355
+  C:0D04H         LINE#         357
+  C:0D06H         LINE#         358
+  C:0D08H         LINE#         359
+  C:0D0BH         LINE#         360
+  C:0D0EH         LINE#         361
+  -------         ENDPROC       TIMER0
+  -------         PROC          TIMER1
+  C:0DB2H         LINE#         374
+  C:0DB4H         LINE#         376
+  C:0DB7H         LINE#         377
+  C:0DBAH         LINE#         378
+  C:0DC2H         LINE#         380
+  C:0DC8H         LINE#         381
+  C:0DC8H         LINE#         382
+  C:0DCAH         LINE#         383
+  C:0DCDH         LINE#         384
+  C:0DD0H         LINE#         385
+  C:0DD4H         LINE#         386
+  C:0DD4H         LINE#         387
+  -------         ENDPROC       TIMER1
+  -------         PROC          DELAY10US
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:0EBDH         LINE#         398
+  C:0EBDH         LINE#         399
+  C:0EBDH         LINE#         400
+  C:0EBFH         LINE#         401
+  C:0EC5H         LINE#         402
+  C:0EC5H         LINE#         403
+  C:0EC6H         LINE#         404
+  C:0EC7H         LINE#         405
+  C:0EC8H         LINE#         406
+  C:0EC9H         LINE#         407
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 8
+
+
+  C:0ECAH         LINE#         408
+  C:0ECBH         LINE#         409
+  C:0ECCH         LINE#         410
+  C:0ECEH         LINE#         411
+  -------         ENDPROC       DELAY10US
+  -------         PROC          ULTRASONIC_TRIGGER
+  C:0EDCH         LINE#         422
+  C:0EDCH         LINE#         423
+  C:0EDCH         LINE#         424
+  C:0EDEH         LINE#         425
+  C:0EE1H         LINE#         426
+  C:0EE3H         LINE#         427
+  -------         ENDPROC       ULTRASONIC_TRIGGER
+  C:0D21H         SYMBOL        L?0090
+  C:0D24H         SYMBOL        L?0091
+  -------         PROC          L?0089
+  -------         ENDPROC       L?0089
+  C:0D21H         SYMBOL        L?0090
+  C:0D24H         SYMBOL        L?0091
+  -------         PROC          MEASURE_DISTANCE
+  -------         DO            
+  D:0006H         SYMBOL        distance
+  D:0005H         SYMBOL        l
+  D:0006H         SYMBOL        h
+  D:0002H         SYMBOL        y
+  -------         ENDDO         
+  C:0D2BH         LINE#         439
+  C:0D2BH         LINE#         440
+  C:0D2BH         LINE#         445
+  C:0D2EH         LINE#         446
+  C:0D31H         LINE#         447
+  C:0D33H         LINE#         448
+  C:0D36H         LINE#         449
+  C:0D38H         LINE#         450
+  C:0D3AH         LINE#         451
+  C:0D3CH         LINE#         452
+  C:0D48H         LINE#         453
+  C:0D50H         LINE#         454
+  C:0D61H         LINE#         455
+  C:0D64H         LINE#         456
+  C:0D67H         LINE#         457
+  C:0D7CH         LINE#         458
+  C:0D7EH         LINE#         459
+  C:0D83H         LINE#         463
+  C:0D83H         LINE#         464
+  -------         ENDPROC       MEASURE_DISTANCE
+  -------         PROC          SERVO_COLOR_CARSTATE
+  -------         DO            
+  D:0019H         SYMBOL        iServoPos
+  D:001AH         SYMBOL        LeftDistance
+  D:001CH         SYMBOL        RightDistance
+  D:0002H         SYMBOL        FrontDistance
+  -------         ENDDO         
+  C:0B92H         LINE#         476
+  C:0B92H         LINE#         477
+  C:0B92H         LINE#         479
+  C:0B95H         LINE#         480
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 9
+
+
+  C:0B99H         LINE#         481
+  C:0B9DH         LINE#         482
+  C:0B9FH         LINE#         483
+  C:0BA2H         LINE#         484
+  C:0BA6H         LINE#         487
+  C:0BA9H         LINE#         488
+  C:0BA9H         LINE#         489
+  C:0BB0H         LINE#         494
+  C:0BB2H         LINE#         495
+  C:0BB2H         LINE#         496
+  C:0BB9H         LINE#         501
+  C:0BBBH         LINE#         502
+  C:0BBBH         LINE#         503
+  C:0BC2H         LINE#         506
+  C:0BC4H         LINE#         507
+  C:0BC6H         LINE#         508
+  C:0BCDH         LINE#         509
+  C:0BCFH         LINE#         510
+  C:0BD1H         LINE#         512
+  C:0BF0H         LINE#         513
+  C:0BF0H         LINE#         515
+  C:0BF3H         LINE#         516
+  C:0BF5H         LINE#         517
+  C:0BF7H         LINE#         518
+  C:0C02H         LINE#         519
+  C:0C02H         LINE#         521
+  C:0C0EH         LINE#         522
+  C:0C13H         LINE#         523
+  C:0C13H         LINE#         524
+  C:0C1EH         LINE#         525
+  C:0C1EH         LINE#         527
+  C:0C21H         LINE#         528
+  C:0C26H         LINE#         529
+  C:0C26H         LINE#         530
+  -------         ENDPROC       SERVO_COLOR_CARSTATE
+  -------         PROC          MAIN
+  -------         DO            
+  D:0017H         SYMBOL        distance1
+  -------         ENDDO         
+  C:0A70H         LINE#         542
+  C:0A70H         LINE#         543
+  C:0A70H         LINE#         546
+  C:0A73H         LINE#         547
+  C:0A76H         LINE#         548
+  C:0A79H         LINE#         549
+  C:0A7BH         LINE#         550
+  C:0A7DH         LINE#         551
+  C:0A7FH         LINE#         554
+  C:0A82H         LINE#         555
+  C:0A85H         LINE#         556
+  C:0A88H         LINE#         557
+  C:0A8AH         LINE#         560
+  C:0A8CH         LINE#         563
+  C:0A8EH         LINE#         564
+  C:0A90H         LINE#         565
+  C:0A92H         LINE#         568
+  C:0A99H         LINE#         571
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 10
+
+
+  C:0A9CH         LINE#         572
+  C:0A9FH         LINE#         573
+  C:0AA2H         LINE#         576
+  C:0AA5H         LINE#         577
+  C:0AA8H         LINE#         578
+  C:0AABH         LINE#         580
+  C:0AAEH         LINE#         581
+  C:0AB1H         LINE#         582
+  C:0AB4H         LINE#         584
+  C:0AB6H         LINE#         585
+  C:0AB8H         LINE#         586
+  C:0ABAH         LINE#         589
+  C:0ABDH         LINE#         590
+  C:0ABFH         LINE#         591
+  C:0AC6H         LINE#         592
+  C:0AC8H         LINE#         594
+  C:0AC8H         LINE#         595
+  C:0AC8H         LINE#         596
+  C:0AC8H         LINE#         597
+  C:0ACFH         LINE#         598
+  C:0ADAH         LINE#         599
+  C:0ADAH         LINE#         602
+  C:0AE0H         LINE#         603
+  C:0AE6H         LINE#         605
+  C:0AEFH         LINE#         606
+  C:0AEFH         LINE#         607
+  C:0AF5H         LINE#         608
+  C:0AF7H         LINE#         609
+  C:0B00H         LINE#         610
+  C:0B00H         LINE#         611
+  C:0B02H         LINE#         612
+  C:0B04H         LINE#         613
+  C:0B0CH         LINE#         614
+  C:0B0CH         LINE#         615
+  C:0B12H         LINE#         616
+  C:0B12H         LINE#         618
+  C:0B19H         LINE#         619
+  C:0B24H         LINE#         620
+  C:0B26H         LINE#         621
+  C:0B3CH         LINE#         622
+  C:0B3CH         LINE#         625
+  C:0B42H         LINE#         626
+  C:0B48H         LINE#         628
+  C:0B51H         LINE#         629
+  C:0B51H         LINE#         630
+  C:0B57H         LINE#         631
+  C:0B59H         LINE#         632
+  C:0B62H         LINE#         633
+  C:0B62H         LINE#         634
+  C:0B64H         LINE#         635
+  C:0B66H         LINE#         636
+  C:0B6EH         LINE#         637
+  C:0B6EH         LINE#         638
+  C:0B74H         LINE#         639
+  C:0B74H         LINE#         641
+  C:0B7BH         LINE#         642
+  C:0B7EH         LINE#         643
+BL51 BANKED LINKER/LOCATER V6.22                                                      07/13/2024  10:48:25  PAGE 11
+
+
+  C:0B8CH         LINE#         644
+  C:0B8CH         LINE#         645
+  C:0B8FH         LINE#         646
+  C:0B8FH         LINE#         647
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        ?C?FPMUL
+  C:0800H         PUBLIC        ?C?FPMUL
+  -------         ENDMOD        ?C?FPMUL
+
+  -------         MODULE        ?C?FCAST
+  C:0910H         PUBLIC        ?C?FCASTC
+  C:090BH         PUBLIC        ?C?FCASTI
+  C:0906H         PUBLIC        ?C?FCASTL
+  -------         ENDMOD        ?C?FCAST
+
+  -------         MODULE        ?C?CASTF
+  C:0944H         PUBLIC        ?C?CASTF
+  -------         ENDMOD        ?C?CASTF
+
+  -------         MODULE        ?C?IMUL
+  C:09C5H         PUBLIC        ?C?IMUL
+  -------         ENDMOD        ?C?IMUL
+
+  -------         MODULE        ?C?SIDIV
+  C:09D7H         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        ?C?LNEG
+  C:0A0DH         PUBLIC        ?C?LNEG
+  -------         ENDMOD        ?C?LNEG
+
+  -------         MODULE        ?C?UIDIV
+  C:0A1BH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 03EFH BYTE (49%) *
+******************************************************************************
+
+Program Size: data=31.2 xdata=0 code=1775
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

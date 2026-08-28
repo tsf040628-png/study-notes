@@ -1,0 +1,894 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9" WorkingVersion="4.12"?>
+<RuleSetOptions UsesUTCTime="True">
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\asnxdb1.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1.dtm" LastWriteTime="2024-10-13 07:23:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1_if1\x20if10e3_1_if1.dtmdra" LastWriteTime="2024-10-13 07:23:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1_if1\x20if10e3_1_if1.dtmdre" LastWriteTime="2024-10-13 07:23:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1_if1\x20if10e3_1_if1.dtmdri" LastWriteTime="2024-10-13 07:23:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1_if1\x20if10e3_1_if1.dtmtre" LastWriteTime="2024-10-13 07:23:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\arconfig.br" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\ashwd.br" LastWriteTime="2025-06-09 09:07:22" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1.dtm&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\asnxdb1.br&quot; -H &quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot; -c Config1 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; " />
+  </Rule>
+  <Rule ID=".mappView_Build">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\type_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\transformations\eventbinding\parametertypemapping.xml" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\image\meta\image_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\label\meta\label_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\progressbar\meta\progressbar_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericoutput\meta\numericoutput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericinput\meta\numericinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\togglebutton\meta\togglebutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\button\meta\button_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\navigationbutton\meta\navigationbutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistory\meta\alarmhistory_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidget\meta\tablewidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datahandlerwidget\meta\datahandlerwidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\textinput\meta\textinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\checkbox\meta\checkbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimeinput\meta\datetimeinput_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimepicker\meta\datetimepicker_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\window\meta\window_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\rectangle\meta\rectangle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dropdownbox\meta\dropdownbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\genericdialog\meta\genericdialog_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\busyindicator\meta\busyindicator_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistorystyle\meta\alarmhistorystyle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidgetstyle\meta\tablewidgetstyle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistoryitem\meta\alarmhistoryitem_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablecolumnwidget\meta\tablecolumnwidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmline\meta\alarmline_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlist\meta\alarmlist_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmliststyle\meta\alarmliststyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlinestyle\meta\alarmlinestyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\onlinecharthda\meta\onlinecharthda_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\messagebox\meta\messagebox_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dialogwindow\meta\dialogwindow_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numpad\meta\numpad_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\keyboard\meta\keyboard_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\widgets\changepassworddialog\meta\changepassworddialog_copied.markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\password\meta\password_copied.markerfile" LastWriteTime="2025-06-09 09:07:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iat_media.job" LastWriteTime="2025-06-11 11:46:38" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iat_media.job._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_visualization._markerfile" LastWriteTime="2025-06-09 09:07:12" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\vis_test.json" LastWriteTime="2025-06-11 07:11:48" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\dialog_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\binding_trans._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\bindinglist_trans._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validateeventbindings._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\eventbinding_trans._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_themes._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_keywordsets._markerfile" LastWriteTime="2025-06-09 09:07:12" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_stylessets._markerfile" LastWriteTime="2025-06-09 09:07:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\__systemvariables.sessionvar" LastWriteTime="2025-06-09 09:07:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\vis_test.vis" LastWriteTime="2025-06-09 09:07:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\themes\grunt.themescsso._markerfile" LastWriteTime="2025-06-09 09:07:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\grunt.breasecsso._markerfile" LastWriteTime="2025-06-11 07:11:50" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\grunt.breaserelease._markerfile" LastWriteTime="2025-06-11 07:11:52" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\brease_core.css" LastWriteTime="2025-06-11 07:11:48" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\config.mappviewcfg" LastWriteTime="2025-06-09 09:05:12" />
+  </Rule>
+  <Rule ID=".mappView_IntegrationBuild">
+    <CommandLine Parameter="-sourceDir &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data&quot; -targetDir &quot;$(AS_PROJECT_PATH)\Temp/Transfer\Config1\5PPC3100_KBU1_000\FilesToTransfer/AddonsData/IAT_Data&quot;  -targetDirClient &quot;$(AS_PROJECT_PATH)\Temp/TransferToClient\Config1\5PPC3100_KBU1_000\FilesToTransfer/AddonsData/IAT_Data&quot; -sourceDirIATR &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/IATR/AREmb\IA32&quot; -targetDirIATR &quot;$(AS_PROJECT_PATH)\Temp/Transfer\Config1\5PPC3100_KBU1_000\FilesToTransfer/Addons/IATR&quot; -targetDirIATRClient &quot;$(AS_PROJECT_PATH)\Temp/TransferToClient\Config1\5PPC3100_KBU1_000\FilesToTransfer/Addons/IATR&quot; -iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -versionFile &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Version.xml&quot; -mappViewDeployment &quot;Plc&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\brease\iatc\brvisu\brease._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\brease\iat\build\jsbuild._markerfile" LastWriteTime="2025-06-09 09:07:12" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\transformations_copy._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\server\serverdiagnostics._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\types\area._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\index.html" LastWriteTime="2022-10-12 06:45:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\favicon.ico" LastWriteTime="2022-10-12 06:45:32" />
+    <CommandLine Parameter="-category CreateMarkerFile -i &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_Prerequisites._markerfile&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_Prerequisites._markerfile&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_Prerequisites._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\brease\iatc\brvisu\brease._markerfile">
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\IATC/BRVisu&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu\brease/iatc/brvisu/brease._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\brease\iat\build\jsbuild._markerfile">
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\IATC/jsBuild&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/build&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu\brease/iat/build/jsBuild._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\transformations_copy._markerfile">
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/Transformations&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/Transformations&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/Transformations_Copy._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\server\serverdiagnostics._markerfile">
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/ServerDiagnostic/server&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/server&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/server\ServerDiagnostics._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\types\area._markerfile">
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/Types&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/types&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/types\Area._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\type_sass._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\types\area._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <CommandLine Parameter="-command &quot;buildStyleableProperties&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Type_Sass._markerfile&quot; -workingDir &quot;.&quot; -fileBuildStepType &quot;TypeSass&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\index.html">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\iatc\index.html" LastWriteTime="2022-10-12 06:45:32" />
+    <CommandLine Parameter="-category CopyFile -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/IATC\index.html&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\index.html&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\index.html&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\favicon.ico">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\iatc\favicon.ico" LastWriteTime="2022-10-12 06:45:32" />
+    <CommandLine Parameter="-category CopyFile -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/IATC\favicon.ico&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\favicon.ico&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\favicon.ico&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\transformations\eventbinding\parametertypemapping.xml">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\transformations\eventbinding\parametertypemapping.xml" LastWriteTime="2022-10-12 07:10:10" />
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\widgetlibrary.mapping" LastWriteTime="2022-10-12 06:52:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagea\content_a.content" LastWriteTime="2025-06-05 09:24:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\areacontents\nav.content" LastWriteTime="2025-06-07 01:34:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\1\contentb.content" LastWriteTime="2025-06-11 07:11:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagec\contentc.content" LastWriteTime="2024-11-21 04:29:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\paged\contentd.content" LastWriteTime="2025-06-05 13:26:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagee\contente.content" LastWriteTime="2024-11-20 17:12:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\page\contentf.content" LastWriteTime="2024-11-21 11:25:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pageg\content.content" LastWriteTime="2025-06-05 13:29:36" />
+    <CommandLine Parameter=" &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Transformations\eventbinding\ParameterTypeMapping.xml&quot; &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\WidgetLibrary.mapping&quot;  -category &quot;MappingMerge&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/Transformations/eventbinding/ParameterTypeMapping.xml&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\widgets\common\keyboards\autosize.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\image\meta\image_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\label\meta\label_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\progressbar\meta\progressbar_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericoutput\meta\numericoutput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericinput\meta\numericinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\togglebutton\meta\togglebutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\button\meta\button_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\navigationbutton\meta\navigationbutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistory\meta\alarmhistory_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidget\meta\tablewidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datahandlerwidget\meta\datahandlerwidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\textinput\meta\textinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\checkbox\meta\checkbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimeinput\meta\datetimeinput_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimepicker\meta\datetimepicker_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\window\meta\window_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\rectangle\meta\rectangle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dropdownbox\meta\dropdownbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\genericdialog\meta\genericdialog_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\busyindicator\meta\busyindicator_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistorystyle\meta\alarmhistorystyle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidgetstyle\meta\tablewidgetstyle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistoryitem\meta\alarmhistoryitem_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablecolumnwidget\meta\tablecolumnwidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmline\meta\alarmline_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlist\meta\alarmlist_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmliststyle\meta\alarmliststyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlinestyle\meta\alarmlinestyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\onlinecharthda\meta\onlinecharthda_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\messagebox\meta\messagebox_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dialogwindow\meta\dialogwindow_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numpad\meta\numpad_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\keyboard\meta\keyboard_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\widgets\changepassworddialog\meta\changepassworddialog_copied.markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\password\meta\password_copied.markerfile" LastWriteTime="2025-06-09 09:07:26" />
+    <CommandLine Parameter="-category CreateMarkerFile -i &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_WidgetsFinished._markerfile&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_WidgetsFinished._markerfile&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data\.mappView_WidgetsFinished._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\common&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\common&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\common\BusyIndicatorHandler\libs\BusyIndicatorHandler.js._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\widgets\common\keyboards\autosize.js._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\IATC\BRVisu\system\widgets\common&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\widgets\common&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\widgets\common\keyboards\AutoSize.js._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\image\meta\image_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\image\image.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Image&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Image&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Image\meta\Image_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\label\meta\label_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\label\label.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Label&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Label&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Label\meta\Label_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\progressbar\meta\progressbar_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\progressbar\progressbar.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\ProgressBar&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\ProgressBar&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\ProgressBar\meta\ProgressBar_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericoutput\meta\numericoutput_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\numericoutput\numericoutput.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\NumericOutput&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumericOutput&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumericOutput\meta\NumericOutput_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericinput\meta\numericinput_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\numericinput\numericinput.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\NumericInput&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumericInput&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumericInput\meta\NumericInput_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\togglebutton\meta\togglebutton_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\togglebutton\togglebutton.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\ToggleButton&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\ToggleButton&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\ToggleButton\meta\ToggleButton_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\button\meta\button_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\button\button.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Button&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Button&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Button\meta\Button_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\navigationbutton\meta\navigationbutton_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\navigationbutton\navigationbutton.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\NavigationButton&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NavigationButton&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NavigationButton\meta\NavigationButton_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistory\meta\alarmhistory_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmhistory\alarmhistory.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmHistory&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistory&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistory\meta\AlarmHistory_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidget\meta\tablewidget_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\tablewidget\tablewidget.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\TableWidget&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableWidget&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableWidget\meta\TableWidget_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datahandlerwidget\meta\datahandlerwidget_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\datahandlerwidget\datahandlerwidget.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\DataHandlerWidget&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DataHandlerWidget&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DataHandlerWidget\meta\DataHandlerWidget_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\textinput\meta\textinput_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\textinput\textinput.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\TextInput&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TextInput&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TextInput\meta\TextInput_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\checkbox\meta\checkbox_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\checkbox\checkbox.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\CheckBox&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\CheckBox&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\CheckBox\meta\CheckBox_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimeinput\meta\datetimeinput_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\datetimeinput\datetimeinput.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\DateTimeInput&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DateTimeInput&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DateTimeInput\meta\DateTimeInput_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimepicker\meta\datetimepicker_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\datetimepicker\datetimepicker.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\DateTimePicker&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DateTimePicker&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DateTimePicker\meta\DateTimePicker_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\window\meta\window_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\window\window.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Window&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Window&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Window\meta\Window_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\rectangle\meta\rectangle_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\rectangle\rectangle.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Rectangle&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Rectangle&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Rectangle\meta\Rectangle_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dropdownbox\meta\dropdownbox_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\dropdownbox\dropdownbox.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\DropDownBox&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DropDownBox&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DropDownBox\meta\DropDownBox_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\genericdialog\meta\genericdialog_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\genericdialog\genericdialog.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\GenericDialog&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\GenericDialog&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\GenericDialog\meta\GenericDialog_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\busyindicator\meta\busyindicator_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\busyindicator\busyindicator.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\BusyIndicator&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\BusyIndicator&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\BusyIndicator\meta\BusyIndicator_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistorystyle\meta\alarmhistorystyle_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmhistorystyle\alarmhistorystyle.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmHistoryStyle&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistoryStyle&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistoryStyle\meta\AlarmHistoryStyle_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidgetstyle\meta\tablewidgetstyle_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\tablewidgetstyle\tablewidgetstyle.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\TableWidgetStyle&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableWidgetStyle&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableWidgetStyle\meta\TableWidgetStyle_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistoryitem\meta\alarmhistoryitem_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmhistoryitem\alarmhistoryitem.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmHistoryItem&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistoryItem&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmHistoryItem\meta\AlarmHistoryItem_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablecolumnwidget\meta\tablecolumnwidget_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\tablecolumnwidget\tablecolumnwidget.js" LastWriteTime="2022-10-12 06:45:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\TableColumnWidget&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableColumnWidget&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\TableColumnWidget\meta\TableColumnWidget_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmline\meta\alarmline_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmline\alarmline.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmLine&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmLine&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmLine\meta\AlarmLine_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlist\meta\alarmlist_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmlist\alarmlist.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmList&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmList&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmList\meta\AlarmList_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmliststyle\meta\alarmliststyle_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmliststyle\alarmliststyle.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmListStyle&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmListStyle&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmListStyle\meta\AlarmListStyle_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlinestyle\meta\alarmlinestyle_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\alarmlinestyle\alarmlinestyle.js" LastWriteTime="2022-10-12 06:45:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\AlarmLineStyle&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmLineStyle&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\AlarmLineStyle\meta\AlarmLineStyle_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\onlinecharthda\meta\onlinecharthda_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\onlinecharthda\onlinecharthda.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\OnlineChartHDA&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\OnlineChartHDA&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\OnlineChartHDA\meta\OnlineChartHDA_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\messagebox\meta\messagebox_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\messagebox\messagebox.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\MessageBox&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\MessageBox&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\MessageBox\meta\MessageBox_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dialogwindow\meta\dialogwindow_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\dialogwindow\dialogwindow.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\DialogWindow&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DialogWindow&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\DialogWindow\meta\DialogWindow_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numpad\meta\numpad_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\numpad\numpad.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\NumPad&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumPad&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\NumPad\meta\NumPad_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\keyboard\meta\keyboard_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\keyboard\keyboard.js" LastWriteTime="2022-10-12 06:45:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\KeyBoard&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\KeyBoard&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\KeyBoard\meta\KeyBoard_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\widgets\changepassworddialog\meta\changepassworddialog_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\iatc\brvisu\system\widgets\changepassworddialog\changepassworddialog.js" LastWriteTime="2022-10-12 06:45:24" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\IATC\BRVisu\system\widgets\ChangePasswordDialog&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\widgets\ChangePasswordDialog&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\widgets\ChangePasswordDialog\meta\ChangePasswordDialog_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\password\meta\password_copied.markerfile">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\widgets\brease\password\password.js" LastWriteTime="2022-10-12 06:45:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\common\busyindicatorhandler\libs\busyindicatorhandler.js._markerfile" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category CopyDirectory -i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Widgets\brease\Password&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Password&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/widgets\brease\Password\meta\Password_Copied.markerFile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iat_media.job._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iat_media.job" LastWriteTime="2025-06-11 11:46:38" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\resources\media\1731843477181.png" LastWriteTime="2024-11-20 02:38:52" />
+    <CommandLine Parameter="-category BulkCopy -i &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\IAT_MEDIA.job&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\IAT_MEDIA.job._markerfile&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\IAT_MEDIA.job._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_visualization._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\visualizat.vis" LastWriteTime="2025-06-05 13:26:26" />
+    <CommandLine Parameter="-category &quot;vis&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_Visualization._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\vis_test.json">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\visualizat.vis" LastWriteTime="2025-06-05 13:26:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_visualization._markerfile" LastWriteTime="2025-06-09 09:07:12" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_pages._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_navs._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_layouts._markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_trans._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <CommandLine Parameter="-i &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\mappView\Visualizat.vis&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\vis_test.json&quot; -indexFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\BR.IAT.indexfile&quot; -fileList &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\vis_test_json.bin&quot; -logicalDir &quot;$(AS_PROJECT_PATH)\Logical&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_pages._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category &quot;page&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_Pages._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\dialog_sass._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-command &quot;buildStyleableProperties&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Dialog_Sass._markerfile&quot; -workingDir &quot;.&quot; -fileBuildStepType &quot;DialogSass&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_navs._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category &quot;navigation&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_Navs._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_layouts._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category &quot;layout&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_Layouts._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_trans._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagea\content_a.content" LastWriteTime="2025-06-05 09:24:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\image\meta\image_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\label\meta\label_copied.markerfile" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\progressbar\meta\progressbar_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericoutput\meta\numericoutput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\numericinput\meta\numericinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\togglebutton\meta\togglebutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\button\meta\button_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\areacontents\nav.content" LastWriteTime="2025-06-07 01:34:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\navigationbutton\meta\navigationbutton_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\1\contentb.content" LastWriteTime="2025-06-11 07:11:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistory\meta\alarmhistory_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablewidget\meta\tablewidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:30" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistorystyle\meta\alarmhistorystyle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmhistoryitem\meta\alarmhistoryitem_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\tablecolumnwidget\meta\tablecolumnwidget_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmline\meta\alarmline_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\textinput\meta\textinput_copied.markerfile" LastWriteTime="2025-06-09 09:07:24" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\checkbox\meta\checkbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\datetimeinput\meta\datetimeinput_copied.markerfile" LastWriteTime="2025-06-11 02:22:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\rectangle\meta\rectangle_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\dropdownbox\meta\dropdownbox_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\genericdialog\meta\genericdialog_copied.markerfile" LastWriteTime="2025-06-11 02:22:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlist\meta\alarmlist_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmlinestyle\meta\alarmlinestyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\alarmliststyle\meta\alarmliststyle_copied.markerfile" LastWriteTime="2025-06-11 07:11:42" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagec\contentc.content" LastWriteTime="2024-11-21 04:29:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\onlinecharthda\meta\onlinecharthda_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\widgets\brease\busyindicator\meta\busyindicator_copied.markerfile" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\paged\contentd.content" LastWriteTime="2025-06-05 13:26:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pagee\contente.content" LastWriteTime="2024-11-20 17:12:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\page\contentf.content" LastWriteTime="2024-11-21 11:25:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mappview\visualization\pages\pageg\content.content" LastWriteTime="2025-06-05 13:29:36" />
+    <CommandLine Parameter="-infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Content_Trans._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_sass._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_trans._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <CommandLine Parameter="-command &quot;buildStyleableProperties&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Content_Sass._markerfile&quot; -workingDir &quot;.&quot; -fileBuildStepType &quot;ContentSass&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validatebindings._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_a.binding" LastWriteTime="2024-11-20 14:17:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_c.binding" LastWriteTime="2024-11-20 09:28:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_d.binding" LastWriteTime="2025-06-05 13:26:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_e.binding" LastWriteTime="2024-11-20 14:20:58" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_f.binding" LastWriteTime="2024-11-21 11:25:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_1.binding" LastWriteTime="2025-06-05 13:29:36" />
+    <CommandLine Parameter="-category &quot;bindings&quot; -iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -opcUaFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\opcUaFileList.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\ValidateBindings._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\duplicatebindingsfinder._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validatebindings._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_a.binding" LastWriteTime="2024-11-20 14:17:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_c.binding" LastWriteTime="2024-11-20 09:28:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_d.binding" LastWriteTime="2025-06-05 13:26:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_e.binding" LastWriteTime="2024-11-20 14:20:58" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_f.binding" LastWriteTime="2024-11-21 11:25:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_1.binding" LastWriteTime="2025-06-05 13:29:36" />
+    <CommandLine Parameter="-iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -category &quot;bindings&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\DuplicateBindingsFinder._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\binding_trans._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\transformations_copy._markerfile" LastWriteTime="2025-06-09 09:07:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_a.binding" LastWriteTime="2024-11-20 14:17:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_c.binding" LastWriteTime="2024-11-20 09:28:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_d.binding" LastWriteTime="2025-06-05 13:26:10" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_e.binding" LastWriteTime="2024-11-20 14:20:58" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_f.binding" LastWriteTime="2024-11-21 11:25:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\content_1.binding" LastWriteTime="2025-06-05 13:29:36" />
+    <CommandLine Parameter="-category &quot;bindings&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Binding_Trans._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\duplicatebindingslistsetsfinder._markerfile">
+    <CommandLine Parameter="-iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -category &quot;bindingsListsSets&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\DuplicateBindingsListSetsFinder._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\bindinglist_trans._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category &quot;bindinglists&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\BindingList_Trans._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validateeventbindings._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-category &quot;eventbindings&quot; -iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -opcUaFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\opcUaFileList.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\ValidateEventBindings._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\eventbinding_trans._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <CommandLine Parameter="-infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\EventBinding_Trans._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\duplicatethemesfinder._markerfile">
+    <CommandLine Parameter="-iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -category &quot;themes&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\DuplicateThemesFinder._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_themes._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\duplicatethemesfinder._markerfile" LastWriteTime="2025-06-09 09:07:12" />
+    <CommandLine Parameter="-category &quot;theme&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_Themes._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_keywordsets._markerfile">
+    <CommandLine Parameter="-category &quot;keywordSet&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_KeywordSets._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\duplicatestylessetsfinder._markerfile">
+    <CommandLine Parameter="-iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -category &quot;stylessets&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\DuplicateStylesSetsFinder._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\validate_stylessets._markerfile">
+    <CommandLine Parameter="-category &quot;stylesSet&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\Validate_StylesSets._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\duplicatestylesfinder._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\br.iat.widgetsfile" LastWriteTime="2025-06-11 07:11:40" />
+    <CommandLine Parameter="-iatFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\IatFiles.bin&quot; -category &quot;styles&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\DuplicateStylesFinder._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\__systemvariables.sessionvar">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\variables\systemvariables.svar" LastWriteTime="2022-10-19 12:51:08" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-i &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Variables\SystemVariables.svar&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/server\__SystemVariables.sessionVar&quot; -schemaset &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0/Schemas/session/engineering/VariablesSet.xmlschemaset&quot; -t &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/Transformations/session/SessionVarBuilder.xsl&quot; -workingDir &quot;.&quot; -validationEnabled &quot;True&quot;  -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\vis_test.vis">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\visualizat.vis" LastWriteTime="2025-06-05 13:26:26" />
+    <CommandLine Parameter="-i &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\mappView\Visualizat.vis&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/server\vis_test.vis&quot; -eventBindingsSets  &quot;&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\themes\grunt.themescsso._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <CommandLine Parameter="-workingDir &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/build/node_modules/.bin&quot; -gruntCommand &quot;themesCsso --buildpath=&quot;&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot&quot;&quot;&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/css/Themes\grunt.themesCsso._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\grunt.breasecsso._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\themes\grunt.themescsso._markerfile" LastWriteTime="2025-06-09 09:07:32" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\type_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\dialog_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\brease_core.css" LastWriteTime="2025-06-11 07:11:48" />
+    <CommandLine Parameter="-workingDir &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/build/node_modules/.bin&quot; -gruntCommand &quot;breaseCsso --buildpath=&quot;&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot&quot;&quot;&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\grunt.breaseCsso._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\grunt.breaserelease._markerfile">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_prerequisites._markerfile" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\br.iat.widgetsfile" LastWriteTime="2025-06-11 07:11:40" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\.mappview_widgetsfinished._markerfile" LastWriteTime="2025-06-11 07:11:44" />
+    <CommandLine Parameter="-workingDir &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/build/node_modules/.bin&quot; -gruntCommand &quot;breaseRelease --buildpath=&quot;&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot&quot;&quot;&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot\grunt.breaseRelease._markerfile&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\wwwroot\brvisu\css\brease_core.css">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\br.iat.concatfile" LastWriteTime="2025-06-09 09:07:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_trans._markerfile" LastWriteTime="2025-06-11 07:11:46" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\type_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\dialog_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\content_sass._markerfile" LastWriteTime="1601-01-01 00:00:00" />
+    <CommandLine Parameter="-command &quot;concat&quot; -i &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\BR.IAT.concatfile&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/wwwRoot/BRVisu/css\brease_core.css&quot; -infrastructure &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView\mappViewBuildInfrastructure.bin&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\.mappview\data\server\config.mappviewcfg">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappview\config.mappviewcfg" LastWriteTime="2025-06-09 09:05:12" />
+    <CommandLine Parameter="-category CopyFile -i &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\mappView\Config.mappviewcfg&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/server\Config.mappviewcfg&quot; -markerFile &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\.mappView/data/server\Config.mappviewcfg&quot; -cultureName &quot;zh-CN&quot; -uiCultureName &quot;en-US&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\opcuamap\opcuamap.uar">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\connectivity\opcua\opcuamap.uad" LastWriteTime="2025-06-05 11:42:44" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\cpu.sw" LastWriteTime="2024-11-17 07:56:04" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\Connectivity\OpcUA\OpcUaMap.uad&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\OpcUaMap\OpcUaMap.uar&quot; -H &quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot; -B G4.91 -c Config1 -P &quot;$(AS_PROJECT_PATH)&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -UseBaseObjectTypeForStructures -Sampling &quot;7,10,20,50,100,200,500,1000,5000&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\ashwac.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ashwac.br&quot; -L &quot;AsIecCon: V*, astime: V*, brsystem: V*, DataObj: V*, FileIO: V*, MpBase: V5.21.0, MpData: V5.21.0, MTBasics: V2.21.0, MTTypes: V1.03.5, operator: V*, runtime: V*, standard: V*, sys_lib: V*&quot; -c &quot;Config1&quot; -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; -M IA32 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -s &quot;Config1&quot; -T SG4 " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\sysconf.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot;  -c &quot;Config1&quot; -sysconf -S &quot;5PPC3100_KBU1_000&quot; -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\sysconf.br&quot; -T SG4 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -s &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\asfw.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot;  -v V1.00.0 -S &quot;5PPC3100_KBU1_000&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\asfw.br&quot; -T SG4 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; -zip -s &quot;Config1&quot; -firmware -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\ashwd.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot;  -v V1.00.0 -S &quot;5PPC3100_KBU1_000&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ashwd.br&quot; -T SG4 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; -zip -s &quot;Config1&quot; -hwd -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\arconfig.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\iomap.iom" LastWriteTime="2024-11-19 13:43:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\dtm\x20if10e3_1\x20if10e3_1.dtm" LastWriteTime="2024-10-13 07:23:28" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\Hardware.hw&quot; &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\IoMap.iom&quot;  -arconfig -C &quot;/COMT=2500 /RT=1000 /AM=* /DAIP=192.168.0.41 /REPO=11159 /ANSL=1&quot; -D &quot;/IF=tcpip /LOPO=11159 /SA=1&quot; -c &quot;Config1&quot; -v V1.00.0 -S &quot;5PPC3100_KBU1_000&quot; -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\arconfig.br&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ChannelConfiguration.xml&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ReActionTechnologyConfiguration.xml&quot; -T SG4 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -s &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mvloader.br">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\mappview\5.21.0\transfer\modules\sg4\ia32\mvloader.br" LastWriteTime="2022-10-19 12:52:12" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0\Transfer\Modules\SG4\Ia32\mvLoader.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\mvLoader.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\udbdef.br">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\unitsystem\n.d\transfer\modules\sg4\udbdef.br" LastWriteTime="2024-05-07 13:22:28" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS412\AS\TechnologyPackages\UnitSystem\n.d\Transfer\Modules\SG4\udbdef.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\udbdef.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iomap.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\iomap.iom" LastWriteTime="2024-11-19 13:43:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\pvmap.vvm" LastWriteTime="2024-10-13 07:08:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\hardware.hw" LastWriteTime="2025-06-09 08:04:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\cpu.sw" LastWriteTime="2024-11-17 07:56:04" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\channelconfiguration.xml" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\IoMap.iom&quot; &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\PvMap.vvm&quot;  -m &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ConfigInfo.cfi&quot; -g &quot;$(AS_PROJECT_PATH)\Temp\Objects\Declarations.lst&quot; -x &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\ChannelConfiguration.xml&quot; -v V1.00.0 -f &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000&quot; -iomap -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\iomap.br&quot; -T SG4 -B G4.91 -P &quot;$(AS_PROJECT_PATH)&quot; -s &quot;Config1.5PPC3100_KBU1_000&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata\tcdata.imx">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\common_eventlog.tmx" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="d:\desktop\shixi\as412\as\technologypackages\textsystem\n.d\objectcatalog\elements\textconfig\template\tc.textconfig" LastWriteTime="2024-05-07 13:22:28" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\Common_EventLog.tmx&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\TCData\TCData.imx&quot; -c &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\TextSystem\n.d\ObjectCatalog\Elements\TextConfig\Template\TC.textconfig&quot; -I &quot;D:\Desktop\shixi\AS\System\G0491&quot; &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mappView\5.21.0&quot; &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\mapp\5.21.0&quot; &quot;D:\Desktop\shixi\AS412\AS\TechnologyPackages\UnitSystem\n.d&quot; -P &quot;$(AS_PROJECT_PATH)&quot; -m Libraries.MpBase.Common_EventLog.tmx" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata\tcdata.s18d">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata\tcdata.imx" LastWriteTime="2025-06-09 09:07:20" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\TCData\TCData.imx&quot; -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\TCData\TCData.s18d&quot;" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata\tcdata.s18d" LastWriteTime="2025-06-09 09:07:24" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\TCData\TCData.s18d&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\TCData.br&quot; -t TextModule" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\role.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\accessandsecurity\userrolesystem\role.role" LastWriteTime="2024-10-13 07:08:06" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\UserRoleSystem\Role.role&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Role.br&quot; -zip -B G4.91 -z n.d -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\user.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\accessandsecurity\userrolesystem\user.user" LastWriteTime="2024-10-13 07:08:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\accessandsecurity\userrolesystem\role.role" LastWriteTime="2024-10-13 07:08:06" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\UserRoleSystem\User.user&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\User.br&quot; -zip -B G4.91 -z n.d -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\fwrules.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\accessandsecurity\firewall\rules.firewallrules" LastWriteTime="2024-10-13 07:08:06" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\Firewall\Rules.firewallRules&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\FWRules.br&quot; -zip -B G4.91 -z n.d -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\config.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\mappServices\Config.mpdatarecorder&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Config.br&quot; -zip -B G4.91 -L &quot;MpData: V5.21.0&quot; -z 5.21.0 -P &quot;$(AS_PROJECT_PATH)&quot; -c &quot;Config1&quot; " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\program.ox" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\cpu.per" LastWriteTime="2024-10-13 07:08:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Program.ox&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program.br&quot; -v V1.00.0 -f &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\NT.ofs&quot; -offsetLT &quot;$(AS_PROJECT_PATH)\Binaries\Config1\5PPC3100_KBU1_000\LT.ofs&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -extConstants -d &quot;runtime: V* - V*,asieccon: V* - V*&quot; -r Cyclic1 -p 2 -s &quot;Program&quot; -L &quot;AsIecCon: V*, astime: V*, brsystem: V*, DataObj: V*, FileIO: V*, MpBase: V5.21.0, MpData: V5.21.0, MTBasics: V2.21.0, MTTypes: V1.03.5, operator: V*, runtime: V*, standard: V*, sys_lib: V*&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="VolatileMemory" Value="65535" />
+    <AdditionalBuildTrigger Key="PermanentAnalogMemory" Value="0" />
+    <AdditionalBuildTrigger Key="PermanentDigitalMemory" Value="0" />
+    <AdditionalBuildTrigger Key="RemanentMemory" Value="0" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\program.ox">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\a.out" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\a.out&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Program.ox&quot; -T SG4 -r Cyclic1 -G V4.1.2  -B G4.91 " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\a.out">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\cyclic.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\init.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\exit.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\_bur_pvdef.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter=" -link &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Cyclic.st.o&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Init.st.o&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Exit.st.o&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\_bur_pvdef.st.o&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\a.out&quot; -G V4.1.2  -T SG4 -M IA32 &quot;-Wl,$(AS_PROJECT_PATH)\Logical\MTBasics\SG4\Ia32\libMTBasics.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\Libraries\MpData\SG4\Ia32\libMpData.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libAsIecCon.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libsys_lib.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libbrsystem.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libDataObj.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libFileIO.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libastime.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\MTTypes\SG4\Ia32\libMTTypes.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libstandard.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\SG4\Ia32\libMpBase.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libruntime.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\liboperator.a&quot; -specs &quot;D:\Desktop\shixi\AS412\AS\gnuinst\V4.1.2\4.9\i386-elf\specs\I386specs_brelf&quot; -nostdlib" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\cyclic.st.o">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\cyclic.st" LastWriteTime="2025-06-09 07:03:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Logical\Program\Cyclic.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Cyclic.st.o&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\init.st.o">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\init.st" LastWriteTime="2025-06-05 03:03:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Logical\Program\Init.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Init.st.o&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\exit.st.o">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\exit.st" LastWriteTime="2024-10-13 07:48:34" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Logical\Program\Exit.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\Exit.st.o&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\_bur_pvdef.st.o">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\gnuinst\v4.1.2\4.9\i386-elf\include\bur\_bur_pvdef.st" LastWriteTime="2024-05-07 13:22:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\cyclic.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\init.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program\exit.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.fun" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\mpbase.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdata.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\mpdataerror.typ" LastWriteTime="2024-11-17 05:10:56" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\global.var" LastWriteTime="2024-11-19 13:43:02" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program\variables.var" LastWriteTime="2025-06-05 02:38:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\mappservices\config.mpdatarecorder" LastWriteTime="2024-11-17 05:10:54" />
+    <CommandLine Parameter="&quot;D:\Desktop\shixi\AS412\AS\gnuinst\V4.1.2\4.9\i386-elf\include\bur\_bur_pvdef.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program\_bur_pvdef.st.o&quot; -S &quot;Cyclic.st&quot; &quot;Init.st&quot; &quot;Exit.st&quot;  -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\program1.ox" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\cpu.per" LastWriteTime="2024-10-13 07:08:06" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\variables.var" LastWriteTime="2024-11-21 09:11:36" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\Program1.ox&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1.br&quot; -v V1.00.0 -f &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\NT.ofs&quot; -offsetLT &quot;$(AS_PROJECT_PATH)\Binaries\Config1\5PPC3100_KBU1_000\LT.ofs&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -extConstants -d &quot;runtime: V* - V*,asieccon: V* - V*&quot; -r Cyclic1 -p 3 -s &quot;Program1&quot; -L &quot;AsIecCon: V*, astime: V*, brsystem: V*, DataObj: V*, FileIO: V*, MpBase: V5.21.0, MpData: V5.21.0, MTBasics: V2.21.0, MTTypes: V1.03.5, operator: V*, runtime: V*, standard: V*, sys_lib: V*&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="VolatileMemory" Value="65535" />
+    <AdditionalBuildTrigger Key="PermanentAnalogMemory" Value="0" />
+    <AdditionalBuildTrigger Key="PermanentDigitalMemory" Value="0" />
+    <AdditionalBuildTrigger Key="RemanentMemory" Value="0" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\program1.ox">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\a.out" LastWriteTime="2025-06-09 09:07:18" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\variables.var" LastWriteTime="2024-11-21 09:11:36" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\a.out&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\Program1.ox&quot; -T SG4 -r Cyclic1 -G V4.1.2  -B G4.91 " />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\a.out">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\main.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\_bur_pvdef.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\variables.var" LastWriteTime="2024-11-21 09:11:36" />
+    <CommandLine Parameter=" -link &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\Main.st.o&quot; &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\_bur_pvdef.st.o&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\a.out&quot; -G V4.1.2  -T SG4 -M IA32 &quot;-Wl,$(AS_PROJECT_PATH)\Logical\MTBasics\SG4\Ia32\libMTBasics.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\Libraries\MpData\SG4\Ia32\libMpData.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libAsIecCon.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libsys_lib.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libbrsystem.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libDataObj.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libFileIO.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libastime.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\MTTypes\SG4\Ia32\libMTTypes.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libstandard.a&quot; &quot;-Wl,$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\SG4\Ia32\libMpBase.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\libruntime.a&quot; &quot;-Wl,D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\liboperator.a&quot; -specs &quot;D:\Desktop\shixi\AS412\AS\gnuinst\V4.1.2\4.9\i386-elf\specs\I386specs_brelf&quot; -nostdlib" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\main.st.o">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\main.st" LastWriteTime="2024-11-21 09:12:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\variables.var" LastWriteTime="2024-11-21 09:11:36" />
+    <CommandLine Parameter="&quot;$(AS_PROJECT_PATH)\Logical\Program1\Main.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\Main.st.o&quot; -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program1&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program1\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program1\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\_bur_pvdef.st.o">
+    <Prerequisite ID="d:\desktop\shixi\as412\as\gnuinst\v4.1.2\4.9\i386-elf\include\bur\_bur_pvdef.st" LastWriteTime="2024-05-07 13:22:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1\main.st.o" LastWriteTime="2025-06-09 09:07:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.fun" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\mttypes.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\mtbasics.typ" LastWriteTime="2024-11-10 08:13:36" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\program1\variables.var" LastWriteTime="2024-11-21 09:11:36" />
+    <CommandLine Parameter="&quot;D:\Desktop\shixi\AS412\AS\gnuinst\V4.1.2\4.9\i386-elf\include\bur\_bur_pvdef.st&quot;  -o &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\Program1\_bur_pvdef.st.o&quot; -S &quot;Main.st&quot;  -T SG4 -M IA32 -B G4.91 -G V4.1.2  -s &quot;Program1&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -pointers -extComments -extBitAccess -extConstants -D _SG4 -l &quot;$(AS_PROJECT_PATH)\Logical\Program1\Types.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Program1\Variables.var&quot; -g &quot;$(AS_PROJECT_PATH)\Logical\Global.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataError.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpDataAlarm.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.typ&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpData\MpData.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.fun&quot; &quot;$(AS_PROJECT_PATH)\Logical\Global.var&quot; &quot;$(AS_PROJECT_PATH)\Temp\Includes\AS_TempDecl\Config1\GlobalComponents\MpComponents.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\operator\operator.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\runtime\runtime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\astime\astime.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\AsIecCon\AsIecCon.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\FileIO\FileIO.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\DataObj\DataObj.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\MpBase.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\Libraries\standard\standard.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTBasics\MTBasics.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\brsystem\brsystem.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\sys_lib\sys_lib.var&quot; &quot;$(AS_PROJECT_PATH)\Logical\MTTypes\MTTypes.var&quot; -P &quot;$(AS_PROJECT_PATH)&quot; " />
+    <AdditionalBuildTrigger Key="IecDeclarationsInAnsiC" Value="False" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mtbasics.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mtbasics\sg4\ia32\mtbasics.br" LastWriteTime="2016-07-25 05:11:20" />
+    <CommandLine Parameter="$(AS_PROJECT_PATH)\Logical\MTBasics\SG4\Ia32\MTBasics.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\MTBasics.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\brsystem.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\brsystem.br" LastWriteTime="2023-06-13 14:58:16" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\brsystem.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\brsystem.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\sys_lib.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\sys_lib.br" LastWriteTime="2023-06-13 14:58:16" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\sys_lib.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\sys_lib.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mttypes.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\mttypes\sg4\ia32\mttypes.br" LastWriteTime="2024-04-09 08:27:00" />
+    <CommandLine Parameter="$(AS_PROJECT_PATH)\Logical\MTTypes\SG4\Ia32\MTTypes.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\MTTypes.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\runtime.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\runtime.br" LastWriteTime="2023-06-13 14:58:16" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\runtime.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\runtime.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mpdata.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpdata\sg4\ia32\mpdata.br" LastWriteTime="2022-10-21 00:57:00" />
+    <CommandLine Parameter="$(AS_PROJECT_PATH)\Logical\Libraries\MpData\SG4\Ia32\MpData.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\MpData.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\fileio.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\fileio.br" LastWriteTime="2023-06-13 14:58:14" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\FileIO.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\FileIO.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\dataobj.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\dataobj.br" LastWriteTime="2023-06-13 14:58:14" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\DataObj.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\DataObj.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mpbase.br">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\logical\libraries\mpbase\sg4\ia32\mpbase.br" LastWriteTime="2022-10-20 22:00:22" />
+    <CommandLine Parameter="$(AS_PROJECT_PATH)\Logical\Libraries\MpBase\SG4\Ia32\MpBase.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\MpBase.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\astime.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\astime.br" LastWriteTime="2023-06-13 14:58:16" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\astime.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\astime.br" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\standard.br">
+    <Prerequisite ID="d:\desktop\shixi\as\system\g0491\sg4\ia32\standard.br" LastWriteTime="2023-06-13 14:58:16" />
+    <CommandLine Parameter="D:\Desktop\shixi\AS\System\G0491\SG4\Ia32\standard.br, $(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\standard.br" />
+  </Rule>
+  <Rule ID="#cpu_tp.mak">
+    <CommandLine Parameter=" -r -f &quot;$(AS_PROJECT_PATH)\Temp\Objects\Config1\5PPC3100_KBU1_000\#cpu_tp.mak&quot; -k" />
+  </Rule>
+  <Rule ID="$(AS_PROJECT_PATH)\binaries\config1\5ppc3100_kbu1_000\transfer.lst">
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\asnxdb1.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\ashwac.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\sysconf.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\asfw.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\ashwd.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\arconfig.br" LastWriteTime="2025-06-09 09:07:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mvloader.br" LastWriteTime="2022-10-19 12:52:12" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\udbdef.br" LastWriteTime="2024-05-07 13:22:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\iomap.br" LastWriteTime="2025-06-09 09:07:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\tcdata.br" LastWriteTime="2025-06-09 09:07:28" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\role.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\user.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\fwrules.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\config.br" LastWriteTime="2025-06-09 09:07:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program.br" LastWriteTime="2025-06-09 09:07:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\program1.br" LastWriteTime="2025-06-09 09:07:26" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mtbasics.br" LastWriteTime="2016-07-25 05:11:20" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\brsystem.br" LastWriteTime="2023-06-13 14:58:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\sys_lib.br" LastWriteTime="2023-06-13 14:58:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mttypes.br" LastWriteTime="2024-04-09 08:27:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\runtime.br" LastWriteTime="2023-06-13 14:58:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mpdata.br" LastWriteTime="2022-10-21 00:57:00" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\fileio.br" LastWriteTime="2023-06-13 14:58:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\dataobj.br" LastWriteTime="2023-06-13 14:58:14" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\mpbase.br" LastWriteTime="2022-10-20 22:00:22" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\astime.br" LastWriteTime="2023-06-13 14:58:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\temp\objects\config1\5ppc3100_kbu1_000\standard.br" LastWriteTime="2023-06-13 14:58:16" />
+    <Prerequisite ID="$(AS_PROJECT_PATH)\physical\config1\5ppc3100_kbu1_000\cpu.sw" LastWriteTime="2024-11-17 07:56:04" />
+    <CommandLine Parameter=" &quot;$(AS_PROJECT_PATH)\test1013.apj&quot; -t &quot;$(AS_PROJECT_PATH)\Temp&quot; -o &quot;$(AS_PROJECT_PATH)\Binaries&quot; -c &quot;Config1&quot; -i &quot;D:\Desktop\shixi\AS412&quot; -S &quot;5PPC3100_KBU1_000&quot; -A &quot;xPC31xx&quot; -pil -swFiles &quot;$(AS_PROJECT_PATH)\Physical\Config1\5PPC3100_KBU1_000\Cpu.sw&quot; -Z &quot;mappView: 5.21.0, mapp: 5.21.0, UnitSystem: n.d, TextSystem: n.d, RemanentData: n.d, ProgrammingSystem: n.d, FMUExport: n.d, Connectivity: n.d, AAS: n.d&quot; -C &quot;/COMT=2500 /RT=1000 /AM=* /DAIP=192.168.0.41 /REPO=11159 /ANSL=1&quot; -D &quot;/IF=tcpip /LOPO=11159 /SA=1&quot; -M IA32 -T SG4" />
+  </Rule>
+</RuleSetOptions>

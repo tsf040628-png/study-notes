@@ -1,0 +1,7 @@
+#ifndef __CSB_H__
+#define __CSB_H__
+
+extern unsigned int g_csbcount;
+
+
+#endif

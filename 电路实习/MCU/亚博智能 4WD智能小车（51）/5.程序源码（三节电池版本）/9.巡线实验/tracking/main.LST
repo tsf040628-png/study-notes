@@ -1,0 +1,472 @@
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         tracking.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        巡线实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          
+  14          //定义电机引脚
+  15          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  16          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  17          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  18          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  19          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  20          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  21          
+  22          //按键引脚定义
+  23          sbit key = P2^7;
+  24          
+  25          
+  26          //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+  27          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  28          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  29          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  30          
+  31          //循迹红外引脚定义
+  32          //TrackSensorLeftPin1 TrackSensorLeftPin2 TrackSensorRightPin1 TrackSensorRightPin2
+  33          //      P1.1               P1.0                 P1.2                  P1.3
+  34          sbit TrackSensorLeftPin1  =  P1^1;   //定义左边第一个循迹红外传感器引脚为P1.1
+  35          sbit TrackSensorLeftPin2  =  P1^0;   //定义左边第二个循迹红外传感器引脚为P1.0
+  36          sbit TrackSensorRightPin1 =  P1^2;   //定义右边第一个循迹红外传感器引脚为P1.2
+  37          sbit TrackSensorRightPin2 =  P1^3;   //定义右边第二个循迹红外传感器引脚为P1.3
+  38          
+  39          //定义各个循迹红外引脚采集的数据的变量
+  40          unsigned char TrackSensorLeftValue1;
+  41          unsigned char TrackSensorLeftValue2;
+  42          unsigned char TrackSensorRightValue1;
+  43          unsigned char TrackSensorRightValue2;
+  44          
+  45          unsigned char pwm_val_left  =0;     //变量定义
+  46          unsigned char pwm_val_right =0;
+  47          
+  48          //速度调节变量 0-20,0最小,20最大
+  49          unsigned char push_val_left =5; //左电机占空比push_val_left/20 
+  50          unsigned char push_val_right=5; //右电机占空比push_val_right/20 
+  51          
+  52          bit Right_PWM_ON=1;                 //右电机PWM开关
+  53          bit Left_PWM_ON =1;                         //左电机PWM开关
+  54          
+  55          /**
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 2   
+
+  56          * Function       delay
+  57          * @author        Danny
+  58          * @date          2017.08.16
+  59          * @brief         延时函数
+  60          * @param         xms：延时时间（ms）
+  61          * @retval        void
+  62          * @par History   无
+  63          */      
+  64          void delay(unsigned int xms)                            
+  65          {
+  66   1          unsigned int i,j;
+  67   1              for(i=xms;i>0;i--)                    
+  68   1          for(j=900;j>0;j--);
+  69   1      }
+  70          
+  71          /**
+  72          * Function       pwm_out_left_motor
+  73          * @author        Danny
+  74          * @date          2017.08.16
+  75          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+  76          * @param         void
+  77          * @retval        void
+  78          * @par History   无
+  79          */                                        
+  80          void pwm_out_left_motor(void)
+  81          {  
+  82   1           if(Left_PWM_ON)
+  83   1           {
+  84   2                if(pwm_val_left<=push_val_left)
+  85   2                    {
+  86   3                        Left_motor_pwm =1; 
+  87   3                    }
+  88   2                    else 
+  89   2                    {
+  90   3                         Left_motor_pwm=0;
+  91   3                }
+  92   2                if(pwm_val_left>=20) //这里的20代表的是pwm为20ms即50hz
+  93   2                    pwm_val_left=0;
+  94   2           }
+  95   1           else    
+  96   1           {
+  97   2                Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+  98   2           }
+  99   1      }
+ 100          
+ 101          /**
+ 102          * Function       pwm_out_right_motor
+ 103          * @author        Danny
+ 104          * @date          2017.08.16
+ 105          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 106          * @param         void
+ 107          * @retval        void
+ 108          * @par History   无
+ 109          */  
+ 110          void pwm_out_right_motor(void)
+ 111          { 
+ 112   1          if(Right_PWM_ON)
+ 113   1          { 
+ 114   2              if(pwm_val_right<=push_val_right)       
+ 115   2                  {
+ 116   3                      Right_motor_pwm=1;                                                      
+ 117   3              }
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 3   
+
+ 118   2                  else 
+ 119   2                  {
+ 120   3                      Right_motor_pwm=0;
+ 121   3              }
+ 122   2                  if(pwm_val_right>=20) //这里的20代表的是pwm为20ms即50hz
+ 123   2                  pwm_val_right=0;
+ 124   2          }
+ 125   1          else    
+ 126   1          {
+ 127   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 128   2          }
+ 129   1      }
+ 130          
+ 131          /**
+ 132          * Function       run
+ 133          * @author        Danny
+ 134          * @date          2017.08.16
+ 135          * @brief         小车前进
+ 136          * @param[in1]    left_speed:左轮速度
+ 137          * @param[in2]    right_speed:右轮速度
+ 138          * @param[out]    void
+ 139          * @retval        void
+ 140          * @par History   无
+ 141          */
+ 142          void run(int left_speed, int right_speed)
+ 143          {
+ 144   1        //左电机前进
+ 145   1        Left_motor_go = 1;   //左电机前进使能
+ 146   1        Left_motor_back = 0; //左电机后退禁止
+ 147   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 148   1        push_val_left=left_speed;
+ 149   1               
+ 150   1        //右电机前进
+ 151   1        Right_motor_go=1;   //右电机前进使能
+ 152   1        Right_motor_back=0; //右电机后退禁止
+ 153   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 154   1        push_val_right=right_speed;
+ 155   1        
+ 156   1        return;
+ 157   1      }
+ 158          
+ 159          /**
+ 160          * Function       left
+ 161          * @author        Danny
+ 162          * @date          2017.08.16
+ 163          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 164          * @param[in1]    left_speed:左轮速度
+ 165          * @param[in2]    right_speed:右轮速度
+ 166          * @param[out]    void
+ 167          * @retval        void
+ 168          * @par History   无
+ 169          */
+ 170          void left(int left_speed, int right_speed)
+ 171          {
+ 172   1              //左电机停止
+ 173   1              Left_motor_go = 0;   //左电机前进禁止
+ 174   1              Left_motor_back = 0; //左电机后退禁止
+ 175   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 176   1              push_val_left=left_speed;
+ 177   1               
+ 178   1              //右电机前进
+ 179   1              Right_motor_go=1;   //右电机前进使能
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 4   
+
+ 180   1              Right_motor_back=0; //右电机后退禁止
+ 181   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 182   1              push_val_right=right_speed;
+ 183   1        
+ 184   1              return;
+ 185   1      }
+ 186          
+ 187          /**
+ 188          * Function       right
+ 189          * @author        Danny
+ 190          * @date          2017.08.16
+ 191          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 192          * @param[in1]    left_speed:左轮速度
+ 193          * @param[in2]    right_speed:右轮速度
+ 194          * @param[out]    void
+ 195          * @retval        void
+ 196          * @par History   无
+ 197          */
+ 198          void right(int left_speed, int right_speed)
+ 199          {
+ 200   1              //左电机前进
+ 201   1              Left_motor_go = 1;   //左电机前进使能
+ 202   1              Left_motor_back = 0; //左电机后退禁止
+ 203   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 204   1              push_val_left=left_speed;
+ 205   1               
+ 206   1              //右电机停止
+ 207   1              Right_motor_go=0;   //右电机前进禁止
+ 208   1              Right_motor_back=0; //右电机后退禁止
+ 209   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 210   1              push_val_right=right_speed;
+ 211   1        
+ 212   1              return;
+ 213   1      }
+ 214          
+ 215          /**
+ 216          * Function       spin_left
+ 217          * @author        Danny
+ 218          * @date          2017.08.16
+ 219          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 220          * @param[in1]    left_speed:左轮速度
+ 221          * @param[in2]    right_speed:右轮速度
+ 222          * @param[out]    void
+ 223          * @retval        void
+ 224          * @par History   无
+ 225          */
+ 226          void spin_left(int left_speed, int right_speed)
+ 227          {
+ 228   1              //左电机后退
+ 229   1              Left_motor_go = 0;   //左电机前进禁止
+ 230   1              Left_motor_back = 1; //左电机后退使能
+ 231   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 232   1              push_val_left=left_speed;
+ 233   1               
+ 234   1              //右电机前进
+ 235   1              Right_motor_go=1;   //右电机前进使能
+ 236   1              Right_motor_back=0; //右电机后退禁止
+ 237   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 238   1              push_val_right=right_speed;
+ 239   1        
+ 240   1              return;
+ 241   1      }
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 5   
+
+ 242          
+ 243          /**
+ 244          * Function       spin_right
+ 245          * @author        Danny
+ 246          * @date          2017.08.16
+ 247          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 248          * @param[in1]    left_speed:左轮速度
+ 249          * @param[in2]    right_speed:右轮速度
+ 250          * @param[out]    void
+ 251          * @retval        void
+ 252          * @par History   无
+ 253          */
+ 254          void spin_right(int left_speed, int right_speed)
+ 255          {
+ 256   1              //左电机前进
+ 257   1              Left_motor_go = 1;   //左电机前进使能
+ 258   1              Left_motor_back = 0; //左电机后退禁止
+ 259   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 260   1              push_val_left=left_speed;
+ 261   1               
+ 262   1              //右电机后退
+ 263   1              Right_motor_go=0;   //右电机前进禁止
+ 264   1              Right_motor_back=1; //右电机后退使能
+ 265   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 266   1              push_val_right=right_speed;
+ 267   1        
+ 268   1              return;
+ 269   1      }
+ 270          
+ 271          /**
+ 272          * Function       key_scan
+ 273          * @author        Danny
+ 274          * @date          2017.08.16
+ 275          * @brief         按键检测(包含软件按键去抖)
+ 276          * @param[in]     void
+ 277          * @param[out]    void
+ 278          * @retval        void
+ 279          * @par History   无
+ 280          */
+ 281          void key_scan(void)
+ 282          {
+ 283   1              while (key!=0);       //当按键没有被按下一直循环
+ 284   1              while (key==0)        //当按键被按下时
+ 285   1              {
+ 286   2              delay(10);            //延时10ms
+ 287   2              if (key==0)       //第二次判断按键是否被按下
+ 288   2              {    
+ 289   3                      delay(100);   
+ 290   3                      while (key==0);  //判断按键是否被松开    
+ 291   3              }    
+ 292   2              }
+ 293   1      }
+ 294          
+ 295          /**
+ 296          * Function       timer0
+ 297          * @author        Danny
+ 298          * @date          2017.08.16
+ 299          * @brief         TIMER0中断服务子函数产生PWM信号，
+ 300          * @param[in]     void
+ 301          * @param[out]    void
+ 302          * @retval        void
+ 303          * @par History   无
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 6   
+
+ 304          */
+ 305          void timer0()interrupt 1 using 2
+ 306          {
+ 307   1           TH0=0XFC;        //1Ms定时
+ 308   1               TL0=0X66;
+ 309   1               pwm_val_left++;
+ 310   1               pwm_val_right++;
+ 311   1               pwm_out_left_motor();
+ 312   1               pwm_out_right_motor();
+ 313   1      }
+ 314          
+ 315           /**
+ 316          * Function       main
+ 317          * @author        Danny
+ 318          * @date          2017.08.16
+ 319          * @brief         先调用按键扫描函数，
+ 320          *                循迹模式开启
+ 321          * @param[in]     void
+ 322          * @retval        void
+ 323          * @par History   无
+ 324          */
+ 325          void main()
+ 326          {
+ 327   1      
+ 328   1      //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+ 329   1      
+ 330   1          //设置P4口作为普通的IO口使用
+ 331   1              P4SW |= (1<<4);
+ 332   1              P4SW |= (1<<5);
+ 333   1              P4SW |= (1<<6);
+ 334   1              
+ 335   1              //设置P4口为强推挽输出模式
+ 336   1              P4M1 &= ~(1<<4); 
+ 337   1              P4M1 &= ~(1<<5);
+ 338   1              P4M1 &= ~(1<<6);
+ 339   1      
+ 340   1              P4M0 |= (1<<4);
+ 341   1              P4M0 |= (1<<5);
+ 342   1              P4M0 |= (1<<6);
+ 343   1      
+ 344   1              LED_R=0;
+ 345   1              LED_G=0;   
+ 346   1              LED_B=0;
+ 347   1      
+ 348   1      
+ 349   1          P2=0XC0;    //关电机        
+ 350   1              TMOD=0X01;  //定时器工作方式1
+ 351   1          TH0=0XFC;   //1ms定时，装入初值
+ 352   1          TL0=0X66;
+ 353   1          TR0=1;              //启动T0工作
+ 354   1          ET0=1;              //允许T0中断
+ 355   1              EA =1;      //开总中断 
+ 356   1         
+ 357   1          //调用按键扫描函数
+ 358   1          key_scan();
+ 359   1          while(1)
+ 360   1              {
+ 361   2              //检测到黑线时循迹模块相应的指示灯亮，端口电平为0
+ 362   2                      //未检测到黑线时循迹模块相应的指示灯灭，端口电平为1
+ 363   2                      TrackSensorLeftValue1  = TrackSensorLeftPin1;
+ 364   2                      TrackSensorLeftValue2  = TrackSensorLeftPin2;
+ 365   2                      TrackSensorRightValue1 = TrackSensorRightPin1;
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 7   
+
+ 366   2                      TrackSensorRightValue2 = TrackSensorRightPin2;
+ 367   2      
+ 368   2                      //四路循迹引脚电平状态
+ 369   2                      // 0 0 X 0
+ 370   2                      // 1 0 X 0
+ 371   2                      // 0 1 X 0
+ 372   2                      //以上6种电平状态时小车原地右转，速度为20,延时80ms
+ 373   2                      //处理右锐角和右直角的转动
+ 374   2                      if ( (TrackSensorLeftValue1 == 0 || TrackSensorLeftValue2 == 0) &&  TrackSensorRightValue2 == 0)
+ 375   2                      {
+ 376   3                      spin_right(15, 15);
+ 377   3                      delay(80);
+ 378   3                      }
+ 379   2                      //四路循迹引脚电平状态
+ 380   2                      // 0 X 0 0       
+ 381   2                      // 0 X 0 1 
+ 382   2                      // 0 X 1 0       
+ 383   2                      //处理左锐角和左直角的转动
+ 384   2                      else if ( TrackSensorLeftValue1 == 0 && (TrackSensorRightValue1 == 0 ||  TrackSensorRightValue2 == 0)
+             -)
+ 385   2                      {
+ 386   3                      spin_left(15, 15);
+ 387   3                      delay(80);
+ 388   3                      }
+ 389   2                      // 0 X X X
+ 390   2                      //最左边检测到
+ 391   2                      else if ( TrackSensorLeftValue1 == 0)
+ 392   2                      {
+ 393   3                      spin_left(15, 15);
+ 394   3                      //delay(10);
+ 395   3                      }
+ 396   2                      // X X X 0
+ 397   2                      //最右边检测到
+ 398   2                      else if ( TrackSensorRightValue2 == 0 )
+ 399   2                      {
+ 400   3                      spin_right(15, 15);
+ 401   3                      //delay(10);
+ 402   3                      }
+ 403   2                      //四路循迹引脚电平状态
+ 404   2                      // X 0 1 X
+ 405   2                      //处理左小弯
+ 406   2                      else if ( TrackSensorLeftValue2 == 0 && TrackSensorRightValue1 == 1)
+ 407   2                      {
+ 408   3                      left(0, 12);
+ 409   3                              delay(10);
+ 410   3                      }
+ 411   2                      //四路循迹引脚电平状态
+ 412   2                      // X 1 0 X  
+ 413   2                      //处理右小弯
+ 414   2                      else if (TrackSensorLeftValue2 == 1 && TrackSensorRightValue1 == 0)
+ 415   2                      {
+ 416   3                      right(12, 0);
+ 417   3                              delay(10);
+ 418   3                      }
+ 419   2                      //四路循迹引脚电平状态
+ 420   2                      // X 0 0 X
+ 421   2                      //处理直线
+ 422   2                      else if (TrackSensorLeftValue2 == 0 && TrackSensorRightValue1 == 0)
+ 423   2                      {
+ 424   3                      run(15, 15);
+ 425   3                      }
+ 426   2                      //当为1 1 1 1时小车保持上一个小车运行状态
+C51 COMPILER V9.00   MAIN                                                                  07/11/2024 18:58:21 PAGE 8   
+
+ 427   2                              //else if ( TrackSensorLeftValue1 == 1 && TrackSensorLeftValue2 == 1 && TrackSensorRightValue1 == 1&&  
+             -TrackSensorRightValue2 == 1)
+ 428   2              //      {
+ 429   2           //         run(11, 11);
+ 430   2              //      }
+ 431   2              }
+ 432   1              return;
+ 433   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    435    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      8    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

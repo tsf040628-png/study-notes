@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="_DO" desc="" arrayNum="1" elementType="">
+<elem name="IN" desc="工程值" type="BOOL"/>
+<elem name="STATE" desc="通道状态" type="BYTE"/>
+<elem name="ALARM" desc="报警状态" type="DWORD"/>
+<elem name="SWAM" desc="手自动：OFF=手动，ON=自动" type="BOOL"/>
+<elem name="MANOUT" desc="手动设定输出值" type="BOOL"/>
+<elem name="ENALM" desc="ON/OFF报警使能" type="BOOL"/>
+<elem name="SWALM" desc="ON/OFF报警选择：ON=ON状态报警，OFF=OFF状态报警" type="BOOL"/>
+</struct>
+</typelist>

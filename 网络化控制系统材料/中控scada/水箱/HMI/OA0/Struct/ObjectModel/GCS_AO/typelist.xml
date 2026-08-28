@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="_AO" desc="" arrayNum="1" elementType="">
+<elem name="MV" desc="工程量" type="REAL"/>
+<elem name="STATE" desc="通道状态" type="BYTE"/>
+<elem name="ALARM" desc="报警状态" type="DWORD"/>
+<elem name="ATC" desc="正输出/反输出选择：ON=反输出，OFF=正输出" type="BOOL"/>
+<elem name="SCL" desc="工程量程下限" type="REAL"/>
+<elem name="SCH" desc="工程量程上限" type="REAL"/>
+<elem name="LORLIM" desc="扩展量程下限百分量(小于等于10)" type="REAL"/>
+<elem name="HORLIM" desc="扩展量程上限百分量(小于等于10)" type="REAL"/>
+<elem name="DLEN" desc="小数位数" type="USINT"/>
+<elem name="EU" desc="单位" type="BYTE"/>
+</struct>
+</typelist>

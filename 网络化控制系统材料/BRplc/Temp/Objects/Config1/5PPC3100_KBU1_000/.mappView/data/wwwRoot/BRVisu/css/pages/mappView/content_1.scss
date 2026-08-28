@@ -1,0 +1,381 @@
+@import "mixins.scss";
+#content_1_Image1 {	@include elemTop(60);
+}
+#content_1_Image1 {	@include elemLeft(445);
+}
+#content_1_Image1 {	@include elemAutoWidth(560);
+}
+#content_1_Image1 {	@include elemAutoHeight(760);
+}
+#content_1_Image1 {	z-index: 0;
+}
+#content_1_Label1 {	@include elemAutoHeight(30);
+}
+#content_1_Label1 {	@include elemTop(180);
+}
+#content_1_Label1 {	@include elemLeft(425);
+}
+#content_1_Label1 {	@include elemAutoWidth(120);
+}
+#content_1_Label1 {	z-index: 1;
+}
+#content_1_Label1 {	font-size: 14px;
+}
+#content_1_Label1 {	@include font-weight-bold(true);
+}
+#content_1_Label2 {	@include elemAutoWidth(80);
+}
+#content_1_Label2 {	@include elemAutoHeight(30);
+}
+#content_1_Label2 {	@include elemTop(280);
+}
+#content_1_Label2 {	@include elemLeft(465);
+}
+#content_1_Label2 {	z-index: 2;
+}
+#content_1_Label2 {	font-size: 14px;
+}
+#content_1_Label2 {	@include font-weight-bold(true);
+}
+#content_1_Label3 {	@include elemAutoHeight(30);
+}
+#content_1_Label3 {	@include elemTop(440);
+}
+#content_1_Label3 {	@include elemLeft(445);
+}
+#content_1_Label3 {	@include elemAutoWidth(100);
+}
+#content_1_Label3 {	z-index: 3;
+}
+#content_1_Label3 {	font-size: 14px;
+}
+#content_1_Label3 {	@include font-weight-bold(true);
+}
+#content_1_Label4 {	@include elemAutoHeight(30);
+}
+#content_1_Label4 {	@include elemTop(740);
+}
+#content_1_Label4 {	@include elemLeft(345);
+}
+#content_1_Label4 {	@include elemAutoWidth(120);
+}
+#content_1_Label4 {	z-index: 4;
+}
+#content_1_Label4 {	font-size: 14px;
+}
+#content_1_Label4 {	@include font-weight-bold(true);
+}
+#content_1_Label7 {	@include elemAutoHeight(30);
+}
+#content_1_Label7 {	@include elemTop(300);
+}
+#content_1_Label7 {	@include elemLeft(885);
+}
+#content_1_Label7 {	@include elemAutoWidth(100);
+}
+#content_1_Label7 {	z-index: 5;
+}
+#content_1_Label7 {	span {
+		font-family: Arial;
+	}
+}
+#content_1_Label7 {	font-size: 14px;
+}
+#content_1_Label7 {	@include font-weight-bold(true);
+}
+#content_1_Label8 {	@include elemAutoHeight(30);
+}
+#content_1_Label8 {	@include elemTop(480);
+}
+#content_1_Label8 {	@include elemLeft(885);
+}
+#content_1_Label8 {	@include elemAutoWidth(100);
+}
+#content_1_Label8 {	z-index: 6;
+}
+#content_1_Label8 {	font-size: 14px;
+}
+#content_1_Label8 {	@include font-weight-bold(true);
+}
+#content_1_Label9 {	@include elemAutoWidth(80);
+}
+#content_1_Label9 {	@include elemAutoHeight(30);
+}
+#content_1_Label9 {	@include elemTop(160);
+}
+#content_1_Label9 {	@include elemLeft(885);
+}
+#content_1_Label9 {	z-index: 7;
+}
+#content_1_Label9 {	font-size: 14px;
+}
+#content_1_Label9 {	@include font-weight-bold(true);
+}
+#content_1_Label6 {	@include elemTop(80);
+}
+#content_1_Label6 {	@include elemLeft(45);
+}
+#content_1_Label6 {	@include elemAutoWidth(400);
+}
+#content_1_Label6 {	@include elemAutoHeight(131);
+}
+#content_1_Label6 {	z-index: 8;
+}
+#content_1_Label6 {	font-size: 50px;
+}
+#content_1_Label6 {	@include font-weight-bold(true);
+}
+#content_1_Label10 {	@include elemAutoWidth(80);
+}
+#content_1_Label10 {	@include elemAutoHeight(30);
+}
+#content_1_Label10 {	@include elemTop(300);
+}
+#content_1_Label10 {	@include elemLeft(45);
+}
+#content_1_Label10 {	z-index: 9;
+}
+#content_1_Label10 {	@include text-alignment-all('center');
+}
+#content_1_Label10 {	font-size: 30px;
+}
+#content_1_Label10 {	@include font-weight-bold(true);
+}
+#content_1_Label11 {	@include elemAutoWidth(80);
+}
+#content_1_Label11 {	@include elemAutoHeight(30);
+}
+#content_1_Label11 {	@include elemTop(360);
+}
+#content_1_Label11 {	@include elemLeft(45);
+}
+#content_1_Label11 {	z-index: 10;
+}
+#content_1_Label11 {	@include text-alignment-all('center');
+}
+#content_1_Label11 {	font-size: 30px;
+}
+#content_1_Label11 {	@include font-weight-bold(true);
+}
+#content_1_Label12 {	@include elemAutoWidth(80);
+}
+#content_1_Label12 {	@include elemAutoHeight(30);
+}
+#content_1_Label12 {	@include elemTop(420);
+}
+#content_1_Label12 {	@include elemLeft(45);
+}
+#content_1_Label12 {	z-index: 11;
+}
+#content_1_Label12 {	@include text-alignment-all('center');
+}
+#content_1_Label12 {	font-size: 30px;
+}
+#content_1_Label12 {	@include font-weight-bold(true);
+}
+#content_1_Label13 {	@include elemTop(220);
+}
+#content_1_Label13 {	@include elemLeft(145);
+}
+#content_1_Label13 {	@include elemAutoWidth(160);
+}
+#content_1_Label13 {	@include elemAutoHeight(51);
+}
+#content_1_Label13 {	z-index: 12;
+}
+#content_1_Label13 {	font-size: 40px;
+}
+#content_1_Label13 {	@include font-weight-bold(true);
+}
+#content_1_NumericInput1 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput1 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput1 {	@include elemTop(220);
+}
+#content_1_NumericInput1 {	@include elemLeft(445);
+}
+#content_1_NumericInput1 {	z-index: 13;
+}
+#content_1_NumericInput1 {	&:not(.disabled):not(.active) {
+		background-color: rgba(128, 255, 255, 1);
+	}
+}
+#content_1_NumericInput1 {	&:not(.disabled):not(.active) input {
+		color: rgba(0, 0, 0, 1);
+	}
+}
+#content_1_NumericInput1 {	&:not(.disabled):not(.active) span.breaseNumericInput_unit {
+		color: rgba(0, 0, 0, 1);
+	}
+}
+#content_1_NumericInput2 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput2 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput2 {	@include elemTop(340);
+}
+#content_1_NumericInput2 {	@include elemLeft(885);
+}
+#content_1_NumericInput2 {	z-index: 14;
+}
+#content_1_NumericInput2 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 0, 255, 1);
+	}
+}
+#content_1_NumericInput3 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput3 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput3 {	@include elemTop(740);
+}
+#content_1_NumericInput3 {	@include elemLeft(465);
+}
+#content_1_NumericInput3 {	z-index: 15;
+}
+#content_1_NumericOutput1 {	@include elemAutoWidth(100);
+}
+#content_1_NumericOutput1 {	@include elemAutoHeight(30);
+}
+#content_1_NumericOutput1 {	@include elemTop(200);
+}
+#content_1_NumericOutput1 {	@include elemLeft(885);
+}
+#content_1_NumericOutput1 {	z-index: 16;
+}
+#content_1_NumericOutput1 {	background-color: rgba(0, 255, 0, 1);
+}
+#content_1_NumericOutput2 {	@include elemAutoWidth(100);
+}
+#content_1_NumericOutput2 {	@include elemAutoHeight(30);
+}
+#content_1_NumericOutput2 {	@include elemTop(320);
+}
+#content_1_NumericOutput2 {	@include elemLeft(445);
+}
+#content_1_NumericOutput2 {	z-index: 17;
+}
+#content_1_NumericOutput2 {	background-color: rgba(0, 255, 0, 1);
+}
+#content_1_NumericOutput3 {	@include elemAutoWidth(100);
+}
+#content_1_NumericOutput3 {	@include elemAutoHeight(30);
+}
+#content_1_NumericOutput3 {	@include elemTop(480);
+}
+#content_1_NumericOutput3 {	@include elemLeft(445);
+}
+#content_1_NumericOutput3 {	z-index: 18;
+}
+#content_1_NumericOutput3 {	background-color: rgba(230, 230, 250, 1);
+}
+#content_1_NumericOutput4 {	@include elemAutoWidth(100);
+}
+#content_1_NumericOutput4 {	@include elemAutoHeight(30);
+}
+#content_1_NumericOutput4 {	@include elemTop(520);
+}
+#content_1_NumericOutput4 {	@include elemLeft(885);
+}
+#content_1_NumericOutput4 {	z-index: 19;
+}
+#content_1_NumericOutput4 {	background-color: rgba(0, 0, 255, 1);
+}
+#content_1_NumericInput4 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput4 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput4 {	@include elemTop(300);
+}
+#content_1_NumericInput4 {	@include elemLeft(165);
+}
+#content_1_NumericInput4 {	z-index: 20;
+}
+#content_1_NumericInput4 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 140, 0, 1);
+	}
+}
+#content_1_NumericInput5 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput5 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput5 {	@include elemTop(360);
+}
+#content_1_NumericInput5 {	@include elemLeft(165);
+}
+#content_1_NumericInput5 {	z-index: 21;
+}
+#content_1_NumericInput5 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 128, 0, 1);
+	}
+}
+#content_1_NumericInput6 {	@include elemAutoWidth(100);
+}
+#content_1_NumericInput6 {	@include elemAutoHeight(30);
+}
+#content_1_NumericInput6 {	@include elemTop(420);
+}
+#content_1_NumericInput6 {	@include elemLeft(165);
+}
+#content_1_NumericInput6 {	z-index: 22;
+}
+#content_1_NumericInput6 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 128, 0, 1);
+	}
+}
+#content_1_ProgressBar1 {	@include elemTop(140);
+}
+#content_1_ProgressBar1 {	@include elemLeft(605);
+}
+#content_1_ProgressBar1 {	@include elemWidth(120);
+}
+#content_1_ProgressBar1 {	@include elemHeight(280);
+}
+#content_1_ProgressBar1 {	z-index: 23;
+}
+#content_1_ProgressBar1 {	.pb-progress {
+		background-color: rgba(0, 255, 255, 1);
+	}
+}
+#content_1_ProgressBar2 {	@include elemTop(140);
+}
+#content_1_ProgressBar2 {	@include elemLeft(725);
+}
+#content_1_ProgressBar2 {	@include elemWidth(100);
+}
+#content_1_ProgressBar2 {	@include elemHeight(140);
+}
+#content_1_ProgressBar2 {	z-index: 24;
+}
+#content_1_ProgressBar2 {	.pb-progress {
+		background-color: rgba(0, 255, 255, 1);
+	}
+}
+#content_1_ToggleButton1 {	@include elemTop(680);
+}
+#content_1_ToggleButton1 {	@include elemLeft(125);
+}
+#content_1_ToggleButton1 {	@include elemAutoWidth(160);
+}
+#content_1_ToggleButton1 {	@include elemAutoHeight(160);
+}
+#content_1_ToggleButton1 {	z-index: 25;
+}
+#content_1_ToggleButton1 {	@include border-radius(100px);
+}
+#content_1_ToggleButton1 {	span {
+		font-size: 40px;
+	}
+}
+#content_1_ToggleButton1 {	span {
+		@include font-weight-bold(true);
+	}
+}
+#content_1_ToggleButton1 {	span {
+		@include font-style-italic(false);
+	}
+}
+#content_1_ToggleButton1 {	&.checked:not(.active):not(.disabled) {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}

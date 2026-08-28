@@ -1,0 +1,110 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:58:47 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         master_system_control.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        上位机控制智能小车实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          #include <stdio.h>
+  14          #include <intrins.h> // 包含nop等系统函数
+  15          #include <string.h>
+  16          #include <stdlib.h>
+  17          
+  18          #include "bsp.h"
+  19          #include "protocol.h"
+  20          #include "uart.h"
+  21          #include "colorled.h"
+  22          
+  23          //定义舵机引脚
+  24          sbit ServoPin=P0^5;
+  25          
+  26          //超声波引脚定义
+  27          sbit EchoPin=P3^6;
+  28          sbit TrigPin=P3^7;
+  29          
+  30          //按键引脚定义
+  31          sbit key = P2^7; 
+  32          
+  33          /*计时变量*/
+  34          unsigned int time = 20000;
+  35          unsigned int serialcount = 30;
+  36          //RGB三色灯引脚定义
+  37          sbit LED_B = P4^4;
+  38          sbit LED_G = P4^5;
+  39          sbit LED_R = P4^6;
+  40          
+  41           
+  42          //char g_CarState = enSTOP;              //1前2后3左4右0停止
+  43          
+  44          /**
+  45          * Function       main
+  46          * @author        Danny
+  47          * @date          2017.08.16
+  48          * @brief         对串口发送过来的数据解析，并执行相应的指令
+  49          * @param[in]     void
+  50          * @retval        void
+  51          * @par History   无
+  52          */
+  53          void main()
+  54          {
+  55   1              NewLineReceived = 0;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:58:47 PAGE 2   
+
+  56   1      
+  57   1                      //设置P4口作为普通的IO口使用
+  58   1              P4SW |= (1<<4);
+  59   1              P4SW |= (1<<5);
+  60   1              P4SW |= (1<<6);
+  61   1      
+  62   1              //设置led为强推免输出
+  63   1              P4M1 &= ~(1<<4); 
+  64   1              P4M1 &= ~(1<<5);
+  65   1              P4M1 &= ~(1<<6);
+  66   1      
+  67   1              P4M0 |= (1<<4);
+  68   1              P4M0 |= (1<<5);
+  69   1              P4M0 |= (1<<6);
+  70   1              //初始化led为低电平
+  71   1              color_led_pwm(0, 0, 0);
+  72   1              
+  73   1              /*硬件设备初始化*/
+  74   1              bsp_init();     
+  75   1          uart_send_string("Init OK!");
+  76   1                 
+  77   1              while(1)
+  78   1              { 
+  79   2                      if(NewLineReceived == 1)
+  80   2                      {
+  81   3                              serial_data_parse(); //调用串口解析函数
+  82   3                              NewLineReceived = 0;
+  83   3                      }
+  84   2              }
+  85   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     58    ----
+   CONSTANT SIZE    =      9    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      4    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,177 @@
+C51 COMPILER V9.00   COLORLED                                                              04/28/2018 19:58:48 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE COLORLED
+OBJECT MODULE PLACED IN colorled.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE colorled.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "colorled.h"
+   2          #include "STC12C5A60S2.H"
+   3          
+   4          //RGB三色灯引脚定义
+   5          sbit LED_B = P4^4;
+   6          sbit LED_G = P4^5;
+   7          sbit LED_R = P4^6;
+   8          
+   9          //RGB三色灯变量定义
+  10          unsigned char Rednum;
+  11          unsigned char Greennum;
+  12          unsigned char Bluenum;
+  13          unsigned char ledRnum=0;
+  14          unsigned char ledGnum=0;
+  15          unsigned char ledBnum=0;
+  16          
+  17          /**
+  18          * Function       ColorLED_Init
+  19          * @author        Danny
+  20          * @date          2017.08.16
+  21          * @brief         RGB三色LED灯初始化
+  22          * @param[in]     void
+  23          * @retval        void
+  24          * @par History   无
+  25          */
+  26          void ColorLED_Init()
+  27          {
+  28   1              //设置P4口作为普通的IO口使用
+  29   1              P4SW |= (1<<4);
+  30   1              P4SW |= (1<<5);
+  31   1              P4SW |= (1<<6);
+  32   1      
+  33   1              //设置led为强推免输出
+  34   1              P4M1 &= ~(1<<4); 
+  35   1              P4M1 &= ~(1<<5);
+  36   1              P4M1 &= ~(1<<6);
+  37   1      
+  38   1              P4M0 |= (1<<4);
+  39   1              P4M0 |= (1<<5);
+  40   1              P4M0 |= (1<<6);
+  41   1         
+  42   1              //初始化led为低电平
+  43   1              LED_G = 0;
+  44   1              LED_B = 0;
+  45   1              LED_R = 0;
+  46   1      }
+  47          
+  48          /**
+  49          * Function       color_led_pwm
+  50          * @author        Danny
+  51          * @date          2017.08.16
+  52          * @brief         通过pwm控制三色灯
+  53          * @param[in]     void
+  54          * @retval        void
+  55          * @par History   无
+C51 COMPILER V9.00   COLORLED                                                              04/28/2018 19:58:48 PAGE 2   
+
+  56          */
+  57          void color_led_pwm(unsigned char v_ired, unsigned char v_igreen, unsigned char v_iblue)//点亮相应颜色的灯
+  58          {
+  59   1              Rednum = v_ired;
+  60   1              Greennum = v_igreen;
+  61   1              Bluenum = v_iblue;
+  62   1      }
+  63          
+  64          /**
+  65          * Function       Update_ColorPWM
+  66          * @author        Danny
+  67          * @date          2017.08.16
+  68          * @brief         更新RGB变量的值
+  69          * @param[in]     void
+  70          * @retval        void
+  71          * @par History   无
+  72          */
+  73          void Update_ColorPWM()
+  74          {
+  75   1              ledRPwmWrite();
+  76   1              ledGPwmWrite();
+  77   1              ledBPwmWrite();
+  78   1      }
+  79          
+  80          /**
+  81          * Function       ledRPwmWrite
+  82          * @author        Danny
+  83          * @date          2017.08.16
+  84          * @brief         LED_R产生pwm
+  85          * @param         void
+  86          * @retval        void
+  87          * @par History   无
+  88          */ 
+  89          void ledRPwmWrite()
+  90          {
+  91   1              if((Rednum != 0) && (Rednum!=255))
+  92   1              {
+  93   2                      if(ledRnum <=  Rednum)
+  94   2                              LED_R=1;
+  95   2                      else
+  96   2                              LED_R=0;
+  97   2              }
+  98   1              else if(Rednum==0)
+  99   1                 LED_R=0;
+ 100   1              else if(Rednum==255)
+ 101   1                 LED_R=1;
+ 102   1      }
+ 103          
+ 104          /**
+ 105          * Function       ledGPwmWrite
+ 106          * @author        Danny
+ 107          * @date          2017.08.16
+ 108          * @brief         LED_G产生pwm
+ 109          * @param         void
+ 110          * @retval        void
+ 111          * @par History   无
+ 112          */ 
+ 113          void ledGPwmWrite()
+ 114          {
+ 115   1              if((Greennum != 0)&&(Greennum!=255))
+ 116   1              {
+ 117   2                      if(ledGnum<=Greennum)
+C51 COMPILER V9.00   COLORLED                                                              04/28/2018 19:58:48 PAGE 3   
+
+ 118   2                      LED_G=1;
+ 119   2                      else
+ 120   2                      LED_G=0;
+ 121   2              }
+ 122   1              else if(Greennum==0)
+ 123   1                 LED_G=0;
+ 124   1              else if(Greennum==255)
+ 125   1                 LED_G=1;
+ 126   1      }
+ 127          
+ 128          /**
+ 129          * Function       ledBPwmWrite
+ 130          * @author        Danny
+ 131          * @date          2017.08.16
+ 132          * @brief         LED_B产生pwm
+ 133          * @param         void
+ 134          * @retval        void
+ 135          * @par History   无
+ 136          */ 
+ 137          void ledBPwmWrite()
+ 138          {
+ 139   1              if((Bluenum != 0)&&(Bluenum!=255))
+ 140   1              {
+ 141   2                      if(ledBnum<=Bluenum)
+ 142   2                      LED_B=1;
+ 143   2                      else
+ 144   2                      LED_B=0;
+ 145   2              }
+ 146   1              else if(Bluenum==0)
+ 147   1                 LED_B=0;
+ 148   1              else if(Bluenum==255)
+ 149   1                 LED_B=1;
+ 150   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    161    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      6    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

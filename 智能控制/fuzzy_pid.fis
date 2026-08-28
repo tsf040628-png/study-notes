@@ -1,0 +1,129 @@
+[System]
+Name='fuzzy_pid'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=3
+NumRules=49
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='E'
+Range=[-3 3]
+NumMFs=7
+MF1='NB':'trimf',[-4.5 -3 -2]
+MF2='NM':'trimf',[-3 -2 -1]
+MF3='NS':'trimf',[-2 -1 0]
+MF4='ZO':'trimf',[-1 0 1]
+MF5='PS':'trimf',[0 1 2]
+MF6='PM':'trimf',[1 2 3]
+MF7='PB':'trimf',[2 3 4.5]
+
+[Input2]
+Name='EC'
+Range=[-3 3]
+NumMFs=7
+MF1='NB':'trimf',[-4.5 -3 -2]
+MF2='NM':'trimf',[-3 -2 -1]
+MF3='NS':'trimf',[-2 -1 0]
+MF4='ZO':'trimf',[-1 0 1]
+MF5='PS':'trimf',[0 1 2]
+MF6='PM':'trimf',[1 2 3]
+MF7='PB':'trimf',[2 3 4.5]
+
+[Output1]
+Name='KP'
+Range=[-3 3]
+NumMFs=7
+MF1='NB':'trimf',[-4.5 -3 -2]
+MF2='NM':'trimf',[-3 -2 -1]
+MF3='NS':'trimf',[-2 -1 0]
+MF4='ZO':'trimf',[-1 0 1]
+MF5='PS':'trimf',[0 1 2]
+MF6='PM':'trimf',[1 2 3]
+MF7='PB':'trimf',[2 3 4.5]
+
+[Output2]
+Name='KI'
+Range=[-3 3]
+NumMFs=7
+MF1='NB':'trimf',[-4.5 -3 -2]
+MF2='NM':'trimf',[-3 -2 -1]
+MF3='NS':'trimf',[-2 -1 0]
+MF4='ZO':'trimf',[-1 0 1]
+MF5='PS':'trimf',[0 1 2]
+MF6='PM':'trimf',[1 2 3]
+MF7='PB':'trimf',[2 3 4.5]
+
+[Output3]
+Name='KD'
+Range=[-3 3]
+NumMFs=7
+MF1='NB':'trimf',[-4.5 -3 -2]
+MF2='NM':'trimf',[-3 -2 -1]
+MF3='NS':'trimf',[-2 -1 0]
+MF4='ZO':'trimf',[-1 0 1]
+MF5='PS':'trimf',[0 1 2]
+MF6='PM':'trimf',[1 2 3]
+MF7='PB':'trimf',[2 3 4.5]
+
+[Rules]
+1 1, 7 1 5 (1) : 1    % IF E=NB AND EC=NB THEN KP=PB, KI=NB, KD=PS
+1 2, 7 1 4 (1) : 1    % IF E=NB AND EC=NM THEN KP=PB, KI=NB, KD=NS
+1 3, 6 2 1 (1) : 1    % IF E=NB AND EC=NS THEN KP=PM, KI=NM, KD=NB
+1 4, 6 2 1 (1) : 1    % IF E=NB AND EC=ZO THEN KP=PM, KI=NM, KD=NB
+1 5, 5 3 1 (1) : 1    % IF E=NB AND EC=PS THEN KP=PS, KI=NS, KD=NB
+1 6, 4 4 2 (1) : 1    % IF E=NB AND EC=PM THEN KP=ZO, KI=ZO, KD=NM
+1 7, 4 4 5 (1) : 1    % IF E=NB AND EC=PB THEN KP=ZO, KI=ZO, KD=PS
+
+2 1, 7 1 5 (1) : 1    % IF E=NM AND EC=NB THEN KP=PB, KI=NB, KD=PS
+2 2, 7 1 4 (1) : 1    % IF E=NM AND EC=NM THEN KP=PB, KI=NB, KD=NS
+2 3, 6 2 1 (1) : 1    % IF E=NM AND EC=NS THEN KP=PM, KI=NM, KD=NB
+2 4, 6 3 2 (1) : 1    % IF E=NM AND EC=ZO THEN KP=PM, KI=NS, KD=NM
+2 5, 5 3 2 (1) : 1    % IF E=NM AND EC=PS THEN KP=PS, KI=NS, KD=NM
+2 6, 4 3 3 (1) : 1    % IF E=NM AND EC=PM THEN KP=ZO, KI=NS, KD=NS
+2 7, 4 4 4 (1) : 1    % IF E=NM AND EC=PB THEN KP=ZO, KI=ZO, KD=ZO
+
+3 1, 7 1 4 (1) : 1    % IF E=NS AND EC=NB THEN KP=PB, KI=NB, KD=ZO
+3 2, 7 2 4 (1) : 1    % IF E=NS AND EC=NM THEN KP=PB, KI=NM, KD=NS
+3 3, 6 3 2 (1) : 1    % IF E=NS AND EC=NS THEN KP=PM, KI=NS, KD=NM
+3 4, 5 3 2 (1) : 1    % IF E=NS AND EC=ZO THEN KP=PS, KI=NS, KD=NM
+3 5, 5 4 3 (1) : 1    % IF E=NS AND EC=PS THEN KP=PS, KI=ZO, KD=NS
+3 6, 4 5 3 (1) : 1    % IF E=NS AND EC=PM THEN KP=ZO, KI=PS, KD=NS
+3 7, 3 5 4 (1) : 1    % IF E=NS AND EC=PB THEN KP=NS, KI=PS, KD=ZO
+
+4 1, 6 2 4 (1) : 1    % IF E=ZO AND EC=NB THEN KP=PM, KI=NM, KD=ZO
+4 2, 6 2 4 (1) : 1    % IF E=ZO AND EC=NM THEN KP=PM, KI=NM, KD=ZO
+4 3, 6 3 3 (1) : 1    % IF E=ZO AND EC=NS THEN KP=PM, KI=NS, KD=NS
+4 4, 5 4 3 (1) : 1    % IF E=ZO AND EC=ZO THEN KP=PS, KI=PS, KD=NS
+4 5, 4 4 3 (1) : 1    % IF E=ZO AND EC=PS THEN KP=ZO, KI=ZO, KD=NS
+4 6, 3 6 3 (1) : 1    % IF E=ZO AND EC=PM THEN KP=NS, KI=PM, KD=NS
+4 7, 3 6 4 (1) : 1    % IF E=ZO AND EC=PB THEN KP=NS, KI=PM, KD=ZO
+
+5 1, 6 2 4 (1) : 1    % IF E=PS AND EC=NB THEN KP=PM, KI=NM, KD=ZO
+5 2, 6 3 4 (1) : 1    % IF E=PS AND EC=NM THEN KP=PM, KI=NS, KD=ZO
+5 3, 5 4 4 (1) : 1    % IF E=PS AND EC=NS THEN KP=PS, KI=ZO, KD=ZO
+5 4, 5 5 4 (1) : 1    % IF E=PS AND EC=ZO THEN KP=PS, KI=PS, KD=ZO
+5 5, 3 5 4 (1) : 1    % IF E=PS AND EC=PS THEN KP=NS, KI=PS, KD=ZO
+5 6, 2 6 4 (1) : 1    % IF E=PS AND EC=PM THEN KP=NM, KI=PM, KD=ZO
+5 7, 2 7 4 (1) : 1    % IF E=PS AND EC=PB THEN KP=NM, KI=PB, KD=ZO
+
+6 1, 5 4 7 (1) : 1    % IF E=PM AND EC=NB THEN KP=PS, KI=ZO, KD=PB
+6 2, 5 4 4 (1) : 1    % IF E=PM AND EC=NM THEN KP=PS, KI=ZO, KD=NS
+6 3, 4 5 5 (1) : 1    % IF E=PM AND EC=NS THEN KP=ZO, KI=PS, KD=PS
+6 4, 3 5 5 (1) : 1    % IF E=PM AND EC=ZO THEN KP=NS, KI=PS, KD=PS
+6 5, 3 6 5 (1) : 1    % IF E=PM AND EC=PS THEN KP=NS, KI=PM, KD=PS
+6 6, 2 7 5 (1) : 1    % IF E=PM AND EC=PM THEN KP=NM, KI=PB, KD=PS
+6 7, 2 7 7 (1) : 1    % IF E=PM AND EC=PB THEN KP=NM, KI=PB, KD=PB
+
+7 1, 4 1 5 (1) : 1    % IF E=PB AND EC=NB THEN KP=ZO, KI=NB, KD=PS
+7 2, 4 1 4 (1) : 1    % IF E=PB AND EC=NM THEN KP=ZO, KI=NB, KD=NS
+7 3, 3 2 1 (1) : 1    % IF E=PB AND EC=NS THEN KP=NS, KI=NM, KD=NB
+7 4, 3 2 1 (1) : 1    % IF E=PB AND EC=ZO THEN KP=NS, KI=NM, KD=NB
+7 5, 2 3 1 (1) : 1    % IF E=PB AND EC=PS THEN KP=NM, KI=NS, KD=NB
+7 6, 1 4 2 (1) : 1    % IF E=PB AND EC=PM THEN KP=NB, KI=ZO, KD=NM
+7 7, 1 4 5 (1) : 1    % IF E=PB AND EC=PB THEN KP=NB, KI=ZO, KD=PS

@@ -1,0 +1,692 @@
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1           /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         servo_ultrasonic_avoid.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        带舵机云台超声波避障
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          #include <intrins.h>   //包含nop等系统函数
+  14          #include <stdio.h>
+  15          
+  16          #define ON  1       //使能LED
+  17          #define OFF 0       //禁止LED
+  18          
+  19          //定义电机引脚
+  20          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  21          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  22          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  23          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  24          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  25          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  26          
+  27          //定义RGB七彩灯引脚
+  28          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  29          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  30          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  31          
+  32          //定义舵机引脚
+  33          sbit ServoPin=P0^5;
+  34          //灭火电机引脚设置
+  35          sbit OutfirePin = P0^0;
+  36          //蜂鸣器引脚定义
+  37          sbit buzzer = P2^7;
+  38          
+  39          
+  40          //按键引脚定义
+  41          sbit key = P2^7;
+  42          
+  43          //定义角度值
+  44          int myangle = 0;
+  45          
+  46          //超声波引脚定义
+  47          sbit EchoPin=P3^6;
+  48          sbit TrigPin=P3^7;
+  49          
+  50          //超声波距离
+  51          unsigned int count;
+  52          
+  53          //舵机计数值
+  54          unsigned int servocount;
+  55          
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 2   
+
+  56          unsigned char pwm_val_left  =0;//变量定义
+  57          unsigned char pwm_val_right =0;
+  58          
+  59          //速度调节变量 0-200,0最小,200最大
+  60          unsigned char push_val_left =80;//左电机占空比push_val_left/200
+  61          unsigned char push_val_right=80;//右电机占空比push_val_right/200 
+  62          
+  63          bit Right_PWM_ON=1;                  //右电机PWM开关
+  64          bit Left_PWM_ON =1;                          //左电机PWM开关
+  65          
+  66          //红外避障引脚定义
+  67          sbit AvoidSensorLeft =  P1^6;    //定义左边避障的红外传感器引脚为IN7---P1.6
+  68          sbit AvoidSensorRight = P1^4;    //定义右边避障的红外传感器引脚为IN5---P1.4
+  69          
+  70          unsigned char LeftSensorValue ;  //定义变量来保存红外传感器采集的数据大小
+  71          unsigned char RightSensorValue ;
+  72          char infrared_avoid_value[3] = {0};
+  73          
+  74          //函数声明
+  75          void color_led(int v_iRed, int v_iGreen, int v_iBlue);
+  76          
+  77          /**
+  78          * Function       delay
+  79          * @author        Danny
+  80          * @date          2017.08.16
+  81          * @brief         延时函数
+  82          * @param         xms：延时时间（ms）
+  83          * @retval        void
+  84          * @par History   无
+  85          */
+  86           void delay(unsigned int xms)                           
+  87          {
+  88   1              unsigned int i,j;
+  89   1              for(i=xms;i>0;i--)                   
+  90   1                      for(j=900;j>0;j--);
+  91   1      }
+  92          
+  93           /**
+  94          * Function       servo_appointed_detection
+  95          * @author        Danny
+  96          * @date          2017.08.16
+  97          * @brief         舵机旋转到指定角度
+  98          * @param[in]     pos：指定的角度
+  99          * @param[out]    void
+ 100          * @retval        void
+ 101          * @par History   无
+ 102          */
+ 103          void servo_appointed_detection(int pos)
+ 104          {
+ 105   1              int i = 0;
+ 106   1              for (i = 0; i <= 15; i++) //产生PWM个数，等效延时以保证能转到响应角度
+ 107   1              {
+ 108   2              myangle = pos;          //模拟产生PWM
+ 109   2                      delay(20);
+ 110   2              }
+ 111   1      }
+ 112          
+ 113          /**
+ 114          * Function       color_led
+ 115          * @author        Danny
+ 116          * @date          2017.08.16
+ 117          * @brief         由R,G,B三色的不同组合形成7种不同的色彩
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 3   
+
+ 118          * @param[in1]    Red开关
+ 119          * @param[in2]    Green开关
+ 120          * @param[in3]    Blue开关
+ 121          * @retval        void
+ 122          * @par History   无
+ 123          */
+ 124          void color_led(int v_iRed, int v_iGreen, int v_iBlue)
+ 125          {
+ 126   1              //红色LED
+ 127   1              v_iRed == ON ? (LED_R = 1): (LED_R = 0);
+ 128   1       
+ 129   1              //绿色LED
+ 130   1              v_iGreen == ON ? (LED_G = 1): (LED_G = 0);
+ 131   1        
+ 132   1              //蓝色LED
+ 133   1              v_iBlue == ON ? (LED_B = 1): (LED_B = 0);
+ 134   1      }
+ 135          
+ 136          /**
+ 137          * Function       pwm_out_left_motor
+ 138          * @author        Danny
+ 139          * @date          2017.08.16
+ 140          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+ 141          * @param         void
+ 142          * @retval        void
+ 143          * @par History   无
+ 144          */                                        
+ 145          void pwm_out_left_motor(void)
+ 146          {  
+ 147   1           if(Left_PWM_ON)
+ 148   1           {
+ 149   2                if(pwm_val_left<=push_val_left)
+ 150   2                    {  
+ 151   3                        Left_motor_pwm =1; 
+ 152   3                    }
+ 153   2                    else 
+ 154   2                    {
+ 155   3                         Left_motor_pwm=0;
+ 156   3                }
+ 157   2                if(pwm_val_left>=200) //这里的200代表的是pwm为20ms即50hz
+ 158   2                    pwm_val_left=0;
+ 159   2           }
+ 160   1           else    
+ 161   1           {
+ 162   2                Left_motor_pwm=0;    //若未开启PWM则PWMA=0 左电机停止
+ 163   2           }
+ 164   1      }
+ 165          
+ 166          /**
+ 167          * Function       pwm_out_right_motor
+ 168          * @author        Danny
+ 169          * @date          2017.08.16
+ 170          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 171          * @param         void
+ 172          * @retval        void
+ 173          * @par History   无
+ 174          */  
+ 175          void pwm_out_right_motor(void)
+ 176          { 
+ 177   1          if(Right_PWM_ON)
+ 178   1          { 
+ 179   2              if(pwm_val_right<=push_val_right)       
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 4   
+
+ 180   2                  {
+ 181   3                      Right_motor_pwm=1;                                                      
+ 182   3              }
+ 183   2                  else 
+ 184   2                  {
+ 185   3                      Right_motor_pwm=0;
+ 186   3              }
+ 187   2                  if(pwm_val_right>=200) //这里的200代表的是pwm为20ms即50hz
+ 188   2                  pwm_val_right=0;
+ 189   2          }
+ 190   1          else    
+ 191   1          {
+ 192   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 193   2          }
+ 194   1      }
+ 195          
+ 196          /**
+ 197          * Function       run
+ 198          * @author        Danny
+ 199          * @date          2017.08.16
+ 200          * @brief         小车前进
+ 201          * @param[in1]    left_speed:左轮速度
+ 202          * @param[in2]    right_speed:右轮速度
+ 203          * @param[out]    void
+ 204          * @retval        void
+ 205          * @par History   无
+ 206          */
+ 207          void run(unsigned char left_speed,unsigned char right_speed)
+ 208          {
+ 209   1              //左电机前进
+ 210   1              Left_motor_go = 1;   //左电机前进使能
+ 211   1              Left_motor_back = 0; //左电机后退禁止
+ 212   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 213   1              push_val_left=left_speed;
+ 214   1               
+ 215   1              //右电机前进
+ 216   1              Right_motor_go=1;   //右电机前进使能
+ 217   1              Right_motor_back=0; //右电机后退禁止
+ 218   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 219   1              push_val_right=right_speed;
+ 220   1        
+ 221   1              return;
+ 222   1      }
+ 223          
+ 224          /**
+ 225          * Function       brake
+ 226          * @author        Danny
+ 227          * @date          2017.08.16
+ 228          * @brief         小车刹车
+ 229          * @param[in]     time
+ 230          * @param[out]    void
+ 231          * @retval        void
+ 232          * @par History   无
+ 233          */
+ 234          void brake(unsigned int time)
+ 235          {
+ 236   1              //左电机停止
+ 237   1              Left_motor_go = 0;   //左电机前进禁止
+ 238   1              Left_motor_back = 0; //左电机后退禁止
+ 239   1               
+ 240   1              //右电机停止
+ 241   1              Right_motor_go=0;    //右电机前进禁止
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 5   
+
+ 242   1              Right_motor_back=0;  //右电机后退禁止
+ 243   1       
+ 244   1              //延时
+ 245   1              delay(time * 100);
+ 246   1              return;
+ 247   1      }
+ 248          
+ 249          /**
+ 250          * Function       spin_left
+ 251          * @author        Danny
+ 252          * @date          2017.08.16
+ 253          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 254          * @param[in1]    time:延时时间
+ 255          * @param[out]    void
+ 256          * @retval        void
+ 257          * @par History   无
+ 258          */
+ 259          void spin_left(unsigned int time)
+ 260          {
+ 261   1              //左电机后退
+ 262   1              Left_motor_go = 0;     //左电机前进禁止
+ 263   1              Left_motor_back = 1;   //左电机后退使能
+ 264   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 265   1              push_val_left=120;
+ 266   1               
+ 267   1              //右电机前进
+ 268   1              Right_motor_go=1;     //右电机前进使能
+ 269   1              Right_motor_back=0;   //右电机后退禁止
+ 270   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 271   1              push_val_right=120;
+ 272   1      
+ 273   1              delay(time);
+ 274   1              return;
+ 275   1      }
+ 276          
+ 277          /**
+ 278          * Function       spin_right
+ 279          * @author        Danny
+ 280          * @date          2017.08.16
+ 281          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 282          * @param[in1]    time:延时时间
+ 283          * @param[out]    void
+ 284          * @retval        void
+ 285          * @par History   无
+ 286          */
+ 287          void spin_right(unsigned int time)
+ 288          {
+ 289   1              //左电机前进
+ 290   1              Left_motor_go = 1;    //左电机前进使能
+ 291   1              Left_motor_back = 0;  //左电机后退禁止
+ 292   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 293   1              push_val_left=120;
+ 294   1               
+ 295   1              //右电机后退
+ 296   1              Right_motor_go=0;    //右电机前进禁止
+ 297   1              Right_motor_back=1;  //右电机后退使能
+ 298   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 299   1              push_val_right=120;
+ 300   1      
+ 301   1              delay(time);
+ 302   1              return;
+ 303   1      }
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 6   
+
+ 304          
+ 305          /**
+ 306          * Function       key_scan
+ 307          * @author        Danny
+ 308          * @date          2017.08.16
+ 309          * @brief         按键检测(包含软件按键去抖)
+ 310          * @param[in]     void
+ 311          * @param[out]    void
+ 312          * @retval        void
+ 313          * @par History   无
+ 314          */
+ 315          void key_scan(void)
+ 316          {
+ 317   1              while (key!=0);       //当按键没有被按下一直循环
+ 318   1              while (key==0)        //当按键被按下时
+ 319   1              {
+ 320   2              delay(10);              //延时10ms
+ 321   2              if (key==0)         //第二次判断按键是否被按下
+ 322   2              {    
+ 323   3                      delay(100);   
+ 324   3                      while (key==0);   //判断按键是否被松开    
+ 325   3              }    
+ 326   2              }
+ 327   1      }
+ 328          
+ 329          /**
+ 330          * Function       timer0
+ 331          * @author        Danny
+ 332          * @date          2017.08.16
+ 333          * @brief         TIMER0中断服务子函数产生PWM信号，用于电机控速和舵机控制角度
+ 334          * @param[in]     void
+ 335          * @param[out]    void
+ 336          * @retval        void
+ 337          * @par History   无
+ 338          */
+ 339          void timer0() interrupt 1  
+ 340          {
+ 341   1           int PulseWidth;                     //定义脉宽变量
+ 342   1           TH0=0XFF;                   //100Us定时
+ 343   1               TL0=0XA4;
+ 344   1               servocount++;
+ 345   1                                             
+ 346   1           PulseWidth = ((myangle*11)+500)/100 ;  //为了将0-180度转换为相应的脉宽值
+ 347   1           if(servocount == PulseWidth)
+ 348   1           {
+ 349   2              ServoPin=0;                //将舵机接口电平置高
+ 350   2           }             
+ 351   1           if(servocount == 190)                 //190为最终调试获得的一个最佳值
+ 352   1           {
+ 353   2              servocount = 0;
+ 354   2              ServoPin=1;                //将舵机接口电平置低
+ 355   2           }
+ 356   1                       
+ 357   1               pwm_val_left++;
+ 358   1               pwm_val_right++;
+ 359   1               pwm_out_left_motor();
+ 360   1               pwm_out_right_motor();
+ 361   1       }
+ 362          
+ 363           /**
+ 364          * Function       timer1
+ 365          * @author        Danny
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 7   
+
+ 366          * @date          2017.08.16
+ 367          * @brief         TIMER1中断服务子函数.
+ 368          *                用于计算超声波高电平持续的时间
+ 369          * @param[in]     void
+ 370          * @param[out]    void
+ 371          * @retval        void
+ 372          * @par History   无
+ 373          */
+ 374          void timer1() interrupt 3  
+ 375          {
+ 376   1           TH1=0XFC;        //1000Us定时
+ 377   1               TL1=0X66;
+ 378   1               count++;
+ 379   1              
+ 380   1              if(count==18)
+ 381   1              {
+ 382   2                      TR1=0;                //禁止T1工作
+ 383   2                      TH1=0XFC;             //1000Us定时
+ 384   2                      TL1=0X66;
+ 385   2                      count =0;
+ 386   2              }        
+ 387   1      }
+ 388          
+ 389          /**
+ 390          * Function       Delay10us
+ 391          * @author        Danny
+ 392          * @date          2017.08.16
+ 393          * @brief         延时函数
+ 394          * @param         i：延时时间（us）
+ 395          * @retval        void
+ 396          * @par History   无
+ 397          */
+ 398          void Delay10us()   //10us延时函数 
+ 399          { 
+ 400   1              unsigned char i = 5;
+ 401   1          while(i--)
+ 402   1          {
+ 403   2                      _nop_(); 
+ 404   2                      _nop_(); 
+ 405   2                      _nop_(); 
+ 406   2                      _nop_(); 
+ 407   2                      _nop_(); 
+ 408   2                      _nop_(); 
+ 409   2                      _nop_();                
+ 410   2              }
+ 411   1      } 
+ 412          
+ 413          /**
+ 414          * Function       ultrasonic_trigger
+ 415          * @author        Danny
+ 416          * @date          2017.08.16
+ 417          * @brief         超声波触发函数
+ 418          * @param         void
+ 419          * @retval        void
+ 420          * @par History   无
+ 421          */
+ 422          void ultrasonic_trigger()
+ 423          {
+ 424   1              TrigPin = 1;
+ 425   1              Delay10us();
+ 426   1              TrigPin = 0;
+ 427   1              Delay10us();
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 8   
+
+ 428   1      }
+ 429          
+ 430          /**
+ 431          * Function       measure_Distance
+ 432          * @author        Danny
+ 433          * @date          2017.08.16
+ 434          * @brief         超声波测距函数
+ 435          * @param         void
+ 436          * @retval        void
+ 437          * @par History   无
+ 438          */
+ 439          int measure_Distance()
+ 440          {
+ 441   1              unsigned int distance;
+ 442   1              unsigned char l;
+ 443   1              unsigned int h,y;
+ 444   1         
+ 445   1              ultrasonic_trigger();
+ 446   1              while(!EchoPin);           //触发超声波测距后，等待电平变成高电平，计时开始
+ 447   1              TR1 =1;
+ 448   1              while(EchoPin);    //超声波回波之后，等待电平变成低电平，计时结束
+ 449   1              TR1=0;
+ 450   1              l=TL1;
+ 451   1              h=TH1;
+ 452   1              y=(h<<8) +l;
+ 453   1              y=y-0xfc66;                //us部分
+ 454   1              distance=y+1000*count;  //计算总时间，us部分+定时器计数的次数（每次1000us）
+ 455   1              TL1=0x66;
+ 456   1              TH1=0xfc;
+ 457   1              distance= 0.017*distance;//换算公式：us/58=cm 即0.017*us=cm
+ 458   1              TrigPin =0;
+ 459   1              count=0;
+ 460   1         
+ 461   1              //printf("\rdistance is %d\n",distance);
+ 462   1      
+ 463   1              return distance;
+ 464   1      }
+ 465          
+ 466          /**
+ 467          * Function       servo_color_carstate
+ 468          * @author        Danny
+ 469          * @date          2017.08.16
+ 470          * @brief         舵机转向超声波测距避障行驶,led根据车的状态显示相应的颜色
+ 471          * @param[in]     void
+ 472          * @param[out]    void
+ 473          * @retval        void
+ 474          * @par History   无
+ 475          */
+ 476          void servo_color_carstate()
+ 477          {
+ 478   1              //定义舵机位置变量和小车前方,左侧,右侧距离
+ 479   1          unsigned char iServoPos = 0;
+ 480   1          unsigned int LeftDistance = 0;    //左方距离值变量LeftDistance
+ 481   1          unsigned int RightDistance = 0;   //右方距离值变量RightDistance
+ 482   1          unsigned int FrontDistance = 0;   //前方距离值变量FrontDistance
+ 483   1          color_led(ON, OFF, OFF);          //开红灯
+ 484   1          brake(0);                                   //避免突然停止,刹不住车
+ 485   1        
+ 486   1          //舵机旋转到0度,即右侧,测距
+ 487   1          servo_appointed_detection(0);
+ 488   1          delay(100);
+ 489   1          RightDistance = measure_Distance();//所测的右侧距离赋给变量RightDistance
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 9   
+
+ 490   1          //printf("*********************************");
+ 491   1          //printf("rightdistance :%d\n",RightDistance);
+ 492   1       
+ 493   1          //舵机旋转到180度,即左侧,测距
+ 494   1          servo_appointed_detection(180);
+ 495   1          delay(100);
+ 496   1          LeftDistance = measure_Distance();//所测的左侧距离赋给变量LeftDistance
+ 497   1          //printf("---------------------------------");
+ 498   1          //printf("leftdistance :%d\n",LeftDistance);
+ 499   1      
+ 500   1          //舵机旋转到90度,即中间,测距
+ 501   1          servo_appointed_detection(90);
+ 502   1          delay(100);
+ 503   1          FrontDistance = measure_Distance();//所测前侧距离付给变量FrontDistance
+ 504   1          //printf("+++++++++++++++++++++++++++++++++");
+ 505   1          //printf("FrontDistance:%d\n",FrontDistance);
+ 506   1              OutfirePin =0;
+ 507   1              buzzer =0;
+ 508   1              delay(1000);
+ 509   1              OutfirePin =1;
+ 510   1              buzzer =1;      
+ 511   1              
+ 512   1          if (LeftDistance < 30 && RightDistance < 30 && FrontDistance < 30  )
+ 513   1          {
+ 514   2              //亮品红色,掉头
+ 515   2              color_led(ON, OFF, ON);
+ 516   2              spin_right(150);
+ 517   2          }
+ 518   1          else if ( LeftDistance >= RightDistance) //当发现左侧距离大于右侧，原地左转
+ 519   1          {
+ 520   2              //亮蓝色
+ 521   2              color_led(OFF, OFF, ON);
+ 522   2              spin_left(34);
+ 523   2              }
+ 524   1              else if (LeftDistance < RightDistance ) //当发现右侧距离大于左侧，原地右转
+ 525   1              {
+ 526   2              //亮品红色,向右转
+ 527   2              color_led(ON, OFF, ON);
+ 528   2              spin_right(38);
+ 529   2              }
+ 530   1      }
+ 531          
+ 532          /**
+ 533          * Function       main
+ 534          * @author        Danny
+ 535          * @date          2017.08.16
+ 536          * @brief         先调用按键扫描函数，
+ 537          *                带舵机云台的超声波避障模式开启
+ 538          * @param[in]     void
+ 539          * @retval        void
+ 540          * @par History   无
+ 541          */
+ 542          void main()
+ 543          {
+ 544   1              unsigned int distance1;
+ 545   1          //定时器0控制车速
+ 546   1              TMOD|=0X01;  //定时器0工作方式1
+ 547   1          TH0=0XFF;    //100us定时，装入初值
+ 548   1          TL0=0XA4;
+ 549   1          TR0=1;               //启动T0工作
+ 550   1          ET0=1;               //允许T0中断
+ 551   1              EA =1;       //开总中断 
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 10  
+
+ 552   1      
+ 553   1              //定时器1计算超声波echo脚高电平持续的时间
+ 554   1              TMOD|=0X10;
+ 555   1              TH1=0XFC;    //1000us定时，装入初值
+ 556   1          TL1=0X66;
+ 557   1          ET1=1;               //允许T1中断
+ 558   1      
+ 559   1              //初始化超声波管脚      
+ 560   1              TrigPin=0;
+ 561   1      
+ 562   1          //舵机引脚初始化为高电平
+ 563   1              ServoPin=1;
+ 564   1              OutfirePin =1;
+ 565   1              buzzer =1;
+ 566   1              
+ 567   1              //初始化舵机位置向前
+ 568   1          servo_appointed_detection(90);
+ 569   1      
+ 570   1              //设置P4口作为普通的IO口使用
+ 571   1          P4SW |= (1<<4);
+ 572   1          P4SW |= (1<<5);
+ 573   1          P4SW |= (1<<6);
+ 574   1      
+ 575   1              //设置P4口为强推挽输出模式
+ 576   1              P4M1 &= ~(1<<4); 
+ 577   1              P4M1 &= ~(1<<5);
+ 578   1              P4M1 &= ~(1<<6);
+ 579   1      
+ 580   1              P4M0 |= (1<<4);
+ 581   1              P4M0 |= (1<<5);
+ 582   1              P4M0 |= (1<<6);
+ 583   1              
+ 584   1              LED_R=0;
+ 585   1              LED_G=0;   
+ 586   1              LED_B=0;
+ 587   1      
+ 588   1              //调用按键扫描函数
+ 589   1          key_scan(); 
+ 590   1              buzzer =0;
+ 591   1              delay(500);
+ 592   1              buzzer =1;
+ 593   1      
+ 594   1          while(1)
+ 595   1              {
+ 596   2                      delay(100);
+ 597   2              distance1= measure_Distance();//测量前方距离
+ 598   2              if (distance1 > 40  )         //障碍物距离大于40时，开启左右红外辅助避障
+ 599   2              {
+ 600   3                      //遇到障碍物,红外避障模块的指示灯亮,端口电平为0
+ 601   3                      //未遇到障碍物,红外避障模块的指示灯灭,端口电平为1
+ 602   3                      LeftSensorValue = AvoidSensorLeft;
+ 603   3                      RightSensorValue = AvoidSensorRight;
+ 604   3      
+ 605   3                      if (LeftSensorValue == 1 && RightSensorValue == 0)
+ 606   3                      {
+ 607   4                              spin_left(35); //右边探测到有障碍物，有信号返回，原地向左转
+ 608   4                      }
+ 609   3                      else if (RightSensorValue == 1 && LeftSensorValue == 0)
+ 610   3                      {
+ 611   4                              spin_right(40);//左边探测到有障碍物，有信号返回，原地向右转
+ 612   4                      }
+ 613   3                      else if (RightSensorValue == 0 && LeftSensorValue == 0)
+C51 COMPILER V9.00   MAIN                                                                  07/13/2024 10:48:25 PAGE 11  
+
+ 614   3                      {
+ 615   4                              spin_right(150);//当两侧均检测到障碍物时调用固定方向的避障(原地右转)
+ 616   4                      }
+ 617   3                      //距离大于40时前进,亮绿灯
+ 618   3                      run(90, 80);
+ 619   3                      color_led(OFF, ON, OFF);
+ 620   3                      }
+ 621   2                      else if ((distance1 >=20&& distance1 <= 40))
+ 622   2                      {
+ 623   3                      //遇到障碍物,红外模块的指示灯亮,端口电平为LOW
+ 624   3                      //未遇到障碍物,红外避障模块的指示灯灭,端口电平为HIGH
+ 625   3                      LeftSensorValue = AvoidSensorLeft;
+ 626   3                      RightSensorValue = AvoidSensorRight;
+ 627   3      
+ 628   3                      if (LeftSensorValue == 1 && RightSensorValue == 0)
+ 629   3                      {
+ 630   4                              spin_left(35); //右边探测到有障碍物，有信号返回，原地向左转
+ 631   4                      }
+ 632   3                      else if (RightSensorValue == 1 && LeftSensorValue == 0)
+ 633   3                      {
+ 634   4                              spin_right(40);//左边探测到有障碍物，有信号返回，原地向右转
+ 635   4                      }
+ 636   3                      else if (RightSensorValue == 0 && LeftSensorValue == 0)
+ 637   3                      {
+ 638   4                              spin_right(150);//当两侧均检测到障碍物时调用固定方向的避障(原地右转)
+ 639   4                      }
+ 640   3                      //距离在30-40之间时慢速前进
+ 641   3                      run(56, 50);
+ 642   3                      }
+ 643   2              else if (  distance1 < 20  )//当距离小于30时调用舵机颜色控制程序
+ 644   2              {
+ 645   3                      servo_color_carstate();
+ 646   3              }
+ 647   2              }
+ 648   1      }
+ 649          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    976    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     15       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

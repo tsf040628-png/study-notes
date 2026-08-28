@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="AI751_D" desc="" arrayNum="1" elementType="">
+<elem name="DEVCFGSTATE" desc="设备组态匹配状况:ON-组态不匹配,OFF-组态匹配" type="BOOL"/>
+<elem name="DEVTYPESTATE" desc="设备类型匹配状况:ON-设备不匹配,OFF-设备匹配" type="BOOL"/>
+<elem name="COMMSTATE" desc="通信状态:ON-通信故障,OFF-通信正常" type="BOOL"/>
+<elem name="NORMALFAULT" desc="轻故障标志:ON-有轻故障,OFF-无轻故障" type="BOOL"/>
+<elem name="SERIOUSFAULT" desc="重故障标志:ON-有重故障,OFF-无重故障" type="BOOL"/>
+<elem name="WORKSATE" desc="工作/备用状态:ON-模块处于工作状态,OFF-模块处于备用状态" type="BOOL"/>
+</struct>
+</typelist>

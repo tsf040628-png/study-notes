@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BindingsSet id="content_F_binding" xmlns="http://www.br-automation.com/iat2015/binding/engineering/v2" xmlns:bt="http://www.br-automation.com/iat2015/bindingListTypes/engineering/v2" xmlns:be="http://www.br-automation.com/iat2015/bindingListEmbedded/engineering/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Bindings>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLevelSettingC" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput1" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericOutput1" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterC" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericOutput4" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput3" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="ProgressBar1" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="ProgressBar2" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericOutput3" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput2" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterP" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericOutput2" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:cascade" attribute="value" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="ToggleButton2" attribute="value" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.IntegrationTime" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput8" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.Gain" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput7" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.DerivativeTime" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput9" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.Gain" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput4" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.DerivativeTime" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput6" attribute="node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.IntegrationTime" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_F" widgetRefId="NumericInput5" attribute="node" />
+</Binding>
+</Bindings>
+</BindingsSet>

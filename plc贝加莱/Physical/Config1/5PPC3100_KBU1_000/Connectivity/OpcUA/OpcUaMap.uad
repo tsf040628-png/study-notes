@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<OpcUaSource FileVersion="7" ArVersion="G4.91">
+  <Aliases>
+    <ACLAliases />
+    <EURangeViolationAliases />
+    <EURangesAliases />
+    <EngineeringUnitAliases />
+  </Aliases>
+  <DefaultView>
+    <Module Name="&lt;Default&gt;">
+      <GlobalVariables Name="Global Variables">
+        <Variable Name="ai2" />
+        <Variable Name="ai3" />
+        <Variable Name="ai6" />
+      </GlobalVariables>
+      <Task Name="Program">
+        <Variable Name="bLamp" />
+        <Variable Name="bSwitchOff" />
+        <Variable Name="bSwitchOn" />
+      </Task>
+    </Module>
+  </DefaultView>
+</OpcUaSource>

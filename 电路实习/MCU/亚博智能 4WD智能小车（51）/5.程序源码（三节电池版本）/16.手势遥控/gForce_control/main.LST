@@ -1,0 +1,554 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         gForce_control.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        手势控制小车
+   8          * @details
+   9          * @par History  见如下说明
+  10          */
+  11          #include "STC12C5A60S2.H"
+  12          #include "gForceAdapter.h"
+  13          
+  14          #define ON 1     //使能LED
+  15          #define OFF 0    //禁止LED
+  16          
+  17           /*协议定义*/
+  18          bit startBit = 0;                               //串口接收开始标志位
+  19          bit newLineReceived = 0;                //串口一帧协议包接收完成
+  20          unsigned char inputString[50];  //接收数据协议
+  21          int Len = 0;
+  22          
+  23          //RGB三色灯引脚定义
+  24          sbit LED_B= P4^4;
+  25          sbit LED_G= P4^5;
+  26          sbit LED_R =P4^3;
+  27          
+  28          //定义电机引脚
+  29          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  30          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  31          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  32          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  33          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  34          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  35          
+  36          //蜂鸣器引脚定义
+  37          sbit buzzer = P2^7;
+  38          
+  39          unsigned char pwm_val_left  =0;//变量定义
+  40          unsigned char pwm_val_right =0;
+  41          
+  42          //速度调节变量 0-20,0最小,20最大
+  43          unsigned char push_val_left =5;// 左电机占空比push_val_left/20 
+  44          unsigned char push_val_right=5;// 右电机占空比push_val_right/20 
+  45          
+  46          bit Right_PWM_ON=1;                //右电机PWM开关
+  47          bit Left_PWM_ON =1;                        //左电机PWM开关
+  48          
+  49          unsigned char CarSpeedControl = 15;
+  50          
+  51          //函数声明
+  52          void delay(unsigned int xms);
+  53          void pwm_out_left_motor(void);
+  54          void pwm_out_right_motor(void);
+  55          
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 2   
+
+  56          /**
+  57          * Function       TIME0_init
+  58          * @author        Danny
+  59          * @date          2017.08.16
+  60          * @brief         定时器0初始化
+  61          * @param         void
+  62          * @retval        void
+  63          * @par History   无
+  64          */
+  65          void TIME0_init()
+  66          {
+  67   1              TMOD|=0X01;  //定时器工作方式1
+  68   1          TH0=0XFC;    //1ms定时，装入初值
+  69   1          TL0=0X66;
+  70   1          TR0=1;               //启动T0工作
+  71   1          ET0=1;               //允许T0中断
+  72   1              EA =1;       //开总中断
+  73   1      }
+  74          
+  75          /**
+  76          * Function       UsartConfiguration
+  77          * @author        Danny
+  78          * @date          2017.08.16
+  79          * @brief         串口初始化函数(波特率115200)
+  80          *                                波特率的计算公式：
+  81          *                (2的SMOD次方/32)*sysclk(系统内部时钟频率)/(256-BRT)
+  82                            =11059200/(32*3)
+  83                                            =115200
+  84          * @param         void
+  85          * @retval        void
+  86          * @par History   无
+  87          */
+  88          void UsartConfiguration()
+  89          {       
+  90   1              PCON &= 0x7F;           //波特率不倍速
+  91   1              SCON = 0x50;            //8位数据,可变波特率
+  92   1              AUXR |= 0x04;           //独立波特率发生器时钟为Fosc,即1T
+  93   1              BRT = 0xFD;                 //设定独立波特率发生器重装值
+  94   1              AUXR |= 0x01;           //串口1选择独立波特率发生器为波特率发生器
+  95   1              AUXR |= 0x10;           //启动独立波特率发生器
+  96   1              ES=1;                       //打开接收中断
+  97   1              EA=1;                       //打开总中断
+  98   1      }
+  99          
+ 100          /**
+ 101          * Function       run
+ 102          * @author        Danny
+ 103          * @date          2017.08.16
+ 104          * @brief         小车前进
+ 105          * @param[in]     v_Carspeed:小车速度
+ 106          * @param[out]    void
+ 107          * @retval        void
+ 108          * @par History   无
+ 109          */
+ 110          void run(unsigned char v_Carspeed)
+ 111          {
+ 112   1              //左电机前进
+ 113   1              Left_motor_go = 1;     //左电机前进使能
+ 114   1              Left_motor_back = 0;   //左电机后退禁止
+ 115   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 116   1              push_val_left=v_Carspeed;
+ 117   1               
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 3   
+
+ 118   1              //右电机前进
+ 119   1              Right_motor_go=1;      //右电机前进使能
+ 120   1              Right_motor_back=0;    //右电机后退禁止
+ 121   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 122   1              push_val_right=v_Carspeed;
+ 123   1        
+ 124   1              return;
+ 125   1      }
+ 126          
+ 127          /**
+ 128          * Function       brake
+ 129          * @author        Danny
+ 130          * @date          2017.08.16
+ 131          * @brief         小车刹车
+ 132          * @param[in]     void
+ 133          * @param[out]    void
+ 134          * @retval        void
+ 135          * @par History   无
+ 136          */
+ 137          void brake()
+ 138          {
+ 139   1              //左电机停止
+ 140   1              Left_motor_go = 0;   //左电机前进禁止
+ 141   1              Left_motor_back = 0; //左电机后退禁止
+ 142   1               
+ 143   1              //右电机停止
+ 144   1              Right_motor_go=0;    //右电机前进禁止
+ 145   1              Right_motor_back=0;  //右电机后退禁止
+ 146   1       
+ 147   1              return;
+ 148   1      }
+ 149          
+ 150          /**
+ 151          * Function       left
+ 152          * @author        Danny
+ 153          * @date          2017.08.16
+ 154          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 155          * @param[in]     v_Carspeed:小车速度
+ 156          * @param[out]    void
+ 157          * @retval        void
+ 158          * @par History   无
+ 159          */
+ 160          void left(unsigned char v_Carspeed)
+ 161          {
+ 162   1              //左电机停止
+ 163   1              Left_motor_go = 0;     //左电机前进禁止
+ 164   1              Left_motor_back = 0;   //左电机后退禁止
+ 165   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 166   1              push_val_left=0;
+ 167   1               
+ 168   1              //右电机前进
+ 169   1              Right_motor_go=1;      //右电机前进使能
+ 170   1              Right_motor_back=0;    //右电机后退禁止
+ 171   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 172   1              push_val_right=v_Carspeed;
+ 173   1        
+ 174   1              return;
+ 175   1      }
+ 176          
+ 177          /**
+ 178          * Function       right
+ 179          * @author        Danny
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 4   
+
+ 180          * @date          2017.08.16
+ 181          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 182          * @param[in]     v_Carspeed:小车速度
+ 183          * @param[out]    void
+ 184          * @retval        void
+ 185          * @par History   无
+ 186          */
+ 187          void right(unsigned char v_Carspeed)
+ 188          {
+ 189   1              //左电机前进
+ 190   1              Left_motor_go = 1;      //左电机前进使能
+ 191   1              Left_motor_back = 0;    //左电机后退禁止
+ 192   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 193   1              push_val_left=v_Carspeed;
+ 194   1               
+ 195   1              //右电机停止
+ 196   1              Right_motor_go=0;      //右电机前进禁止
+ 197   1              Right_motor_back=0;    //右电机后退禁止
+ 198   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 199   1              push_val_right=0;
+ 200   1        
+ 201   1              return;
+ 202   1      }
+ 203          
+ 204          /**
+ 205          * Function       back
+ 206          * @author        Danny
+ 207          * @date          2017.08.16
+ 208          * @brief         小车后退 
+ 209          * @param[in]     v_Carspeed:小车速度
+ 210          * @param[out]    void
+ 211          * @retval        void
+ 212          * @par History   无
+ 213          */
+ 214          void back(unsigned char v_Carspeed)
+ 215          {
+ 216   1              //左电机后退
+ 217   1              Left_motor_go = 0;   //左电机前进禁止
+ 218   1              Left_motor_back = 1; //左电机后退使能
+ 219   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 220   1              push_val_left=v_Carspeed;
+ 221   1               
+ 222   1              //右电机后退
+ 223   1              Right_motor_go=0;   //右电机前进禁止
+ 224   1              Right_motor_back=1; //右电机后退使能
+ 225   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 226   1              push_val_right=v_Carspeed;
+ 227   1      
+ 228   1              return;
+ 229   1      }
+ 230          
+ 231          /**
+ 232          * Function       delay
+ 233          * @author        Danny
+ 234          * @date          2017.08.16
+ 235          * @brief         延时函数
+ 236          * @param         xms：延时时间（ms）
+ 237          * @retval        void
+ 238          * @par History   无
+ 239          */
+ 240          void delay(unsigned int xms)                            
+ 241          {
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 5   
+
+ 242   1          unsigned int i,j;
+ 243   1              for(i=xms;i>0;i--)                    
+ 244   1          for(j=900;j>0;j--);
+ 245   1      }
+ 246          
+ 247          /**
+ 248          * Function       whistle
+ 249          * @author        Danny
+ 250          * @date          2017.08.16
+ 251          * @brief         小车鸣笛
+ 252          * @param[in]     void
+ 253          * @param[out]    void
+ 254          * @retval        void
+ 255          * @par History   无
+ 256          */
+ 257          void whistle(char beepflag)
+ 258          {
+ 259   1              if(beepflag == 1)
+ 260   1              {
+ 261   2                      buzzer=0;        //发声音
+ 262   2                      delay(100);      //延时100ms
+ 263   2                      buzzer=1;        //不发声音
+ 264   2                      delay(1);        //延时1ms
+ 265   2      
+ 266   2                      buzzer=0;
+ 267   2                      delay(200);
+ 268   2                      buzzer=1;
+ 269   2                      delay(2);
+ 270   2              }
+ 271   1              else
+ 272   1              {
+ 273   2                      buzzer=0;        //发声音
+ 274   2                      delay(100);      //延时100ms
+ 275   2                      buzzer=1;        //不发声音
+ 276   2                      delay(1);        //延时1ms
+ 277   2              }
+ 278   1              return;
+ 279   1      }
+ 280          
+ 281          /**
+ 282          * Function       color_led
+ 283          * @author        Danny
+ 284          * @date          2017.08.16
+ 285          * @brief         由R,G,B三色的不同组合形成7种不同的色彩
+ 286          * @param[in1]    Red开关
+ 287          * @param[in2]    Green开关
+ 288          * @param[in3]    Blue开关
+ 289          * @retval        void
+ 290          * @par History   无
+ 291          */
+ 292          void color_led(int v_iRed, int v_iGreen, int v_iBlue)
+ 293          {
+ 294   1              //红色LED
+ 295   1              v_iRed == ON ? (LED_R = 1): (LED_R = 0);
+ 296   1       
+ 297   1              //绿色LED
+ 298   1              v_iGreen == ON ? (LED_G = 1): (LED_G = 0);
+ 299   1        
+ 300   1              //蓝色LED
+ 301   1              v_iBlue == ON ? (LED_B = 1): (LED_B = 0);
+ 302   1      }
+ 303          
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 6   
+
+ 304          /**
+ 305          * Function       timer0
+ 306          * @author        Danny
+ 307          * @date          2017.08.16
+ 308          * @brief         TIMER0中断服务子函数产生PWM信号，用于电机控速
+ 309          * @param[in]     void
+ 310          * @param[out]    void
+ 311          * @retval        void
+ 312          * @par History   无
+ 313          */
+ 314          void timer0()interrupt 1 using 2
+ 315          {
+ 316   1              TH0=0XFC;             //1Ms定时
+ 317   1              TL0=0X66;
+ 318   1              pwm_val_left++;
+ 319   1              pwm_val_right++;
+ 320   1              pwm_out_left_motor();
+ 321   1              pwm_out_right_motor();
+ 322   1      }
+ 323          
+ 324          /**
+ 325          * Function       pwm_out_left_motor
+ 326          * @author        Danny
+ 327          * @date          2017.08.16
+ 328          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+ 329          * @param         void
+ 330          * @retval        void
+ 331          * @par History   无
+ 332          */                                        
+ 333          void pwm_out_left_motor(void)
+ 334          {  
+ 335   1              if(Left_PWM_ON)
+ 336   1          {
+ 337   2                      if(pwm_val_left<=push_val_left)
+ 338   2                  {
+ 339   3                              Left_motor_pwm =1; 
+ 340   3                  }
+ 341   2                  else 
+ 342   2                  {
+ 343   3                       Left_motor_pwm=0;
+ 344   3              }
+ 345   2              if(pwm_val_left>=20) //这里的20代表的是pwm为20ms即50hz
+ 346   2                  pwm_val_left=0;
+ 347   2              }
+ 348   1              else    
+ 349   1          {
+ 350   2                      Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+ 351   2              }
+ 352   1      }
+ 353          
+ 354          /**
+ 355          * Function       pwm_out_right_motor
+ 356          * @author        Danny
+ 357          * @date          2017.08.16
+ 358          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 359          * @param         void
+ 360          * @retval        void
+ 361          * @par History   无
+ 362          */  
+ 363          void pwm_out_right_motor(void)
+ 364          { 
+ 365   1              if(Right_PWM_ON)
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 7   
+
+ 366   1          { 
+ 367   2              if(pwm_val_right<=push_val_right)       
+ 368   2                  {
+ 369   3                      Right_motor_pwm=1;                                                      
+ 370   3              }
+ 371   2                  else 
+ 372   2                  {
+ 373   3                      Right_motor_pwm=0;
+ 374   3              }
+ 375   2                  if(pwm_val_right>=20) //这里的20代表的是pwm为20ms即50hz
+ 376   2                  pwm_val_right=0;
+ 377   2          }
+ 378   1          else    
+ 379   1          {
+ 380   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 381   2          }
+ 382   1      }
+ 383          
+ 384          /**
+ 385          * Function       main
+ 386          * @author        Danny
+ 387          * @date          2017.08.16
+ 388          * @brief         主函数
+ 389          * @param[in]     void
+ 390          * @retval        void
+ 391          * @par History   无
+ 392          */
+ 393          void main()
+ 394          {
+ 395   1              TIME0_init();
+ 396   1              UsartConfiguration();
+ 397   1      
+ 398   1              //设置P4口作为普通的IO口使用
+ 399   1              P4SW |= (1<<4);
+ 400   1              P4SW |= (1<<5);
+ 401   1              P4SW |= (1<<6);
+ 402   1      
+ 403   1              //设置P4口为强推挽输出模式
+ 404   1              P4M1 &= ~(1<<4); 
+ 405   1              P4M1 &= ~(1<<5);
+ 406   1              P4M1 &= ~(1<<6);
+ 407   1      
+ 408   1              P4M0 |= (1<<4);
+ 409   1              P4M0 |= (1<<5);
+ 410   1              P4M0 |= (1<<6);
+ 411   1              
+ 412   1              //led初始化
+ 413   1              LED_R=0;
+ 414   1              LED_G=0;
+ 415   1              LED_B=0;
+ 416   1      
+ 417   1              while(1)
+ 418   1              {
+ 419   2                      switch(g_enumGesture)
+ 420   2                      {
+ 421   3                              case GF_RELEASE: brake();color_led(OFF,OFF,OFF); break;               //放松  停止
+ 422   3                              case GF_FIST:back(CarSpeedControl);color_led(ON,OFF,OFF);  break;     //握拳  后退
+ 423   3                              case GF_SPREAD: run(CarSpeedControl);color_led(OFF,ON,OFF); break;    //申掌  前进
+ 424   3                              case GF_WAVEIN:  left(CarSpeedControl);color_led(OFF,OFF,ON); break;  //左摆  左转
+ 425   3                              case GF_WAVEOUT: right(CarSpeedControl);color_led(ON,ON,ON); break;   //右摆  右转
+ 426   3                              case GF_PINCH:  whistle(1);CarSpeedControl+=5;if(CarSpeedControl>20)CarSpeedControl=20; break; //捏        
+             -减速
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 8   
+
+ 427   3                              case GF_SHOOT:  whistle(0);CarSpeedControl-=5;if(CarSpeedControl<5)CarSpeedControl=5; break;   //射击  
+             -加速
+ 428   3                              case GF_UNKNOWN:brake();color_led(OFF,OFF,OFF);break;  //未知  停止
+ 429   3                      }
+ 430   2              }
+ 431   1      }
+ 432          
+ 433          /**
+ 434          * Function       serial_IRQHandler
+ 435          * @author        liusen
+ 436          * @date          2015.01.03    
+ 437          * @brief         串口中断服务程序
+ 438          * @param[in]     void
+ 439          * @param[out]    void
+ 440          * @retval        void
+ 441          * @par History   无
+ 442          */
+ 443          void serial_IRQHandler() interrupt 4
+ 444          {
+ 445   1              unsigned char date;
+ 446   1              static int num = 0;             
+ 447   1              if(RI)               //判断是接收中断产生
+ 448   1              {
+ 449   2                      RI = 0;          //标志位清零
+ 450   2                      date = SBUF; //读入缓冲区的值
+ 451   2      
+ 452   2                      //保证包头是正确的(0XAAFF)
+ 453   2                  if(num == 0 && date == MAGNUM_LOW)
+ 454   2                  {                   
+ 455   3                              inputString[num] = date; 
+ 456   3                              num++;
+ 457   3                              return;
+ 458   3                  }
+ 459   2                      if(num == 1 && date == MAGNUM_HIGH)
+ 460   2                  { 
+ 461   3                              inputString[num] = date; 
+ 462   3                              num++;
+ 463   3                              return; 
+ 464   3                  }
+ 465   2                      //判断是否是手势数据(0X0F代表不带package ID 0X8F代表带package ID)
+ 466   2                      //package ID主要用于的是所发送的数据包的校验
+ 467   2                      if(num == 2 )
+ 468   2                      {
+ 469   3                              if((date == 0x0f) || (date == 0x8f))
+ 470   3                              {
+ 471   4                                      inputString[num] = date; 
+ 472   4                                      num++;
+ 473   4                                      return; 
+ 474   4                              }
+ 475   3                              else
+ 476   3                              {
+ 477   4                                  //表示收到的并不是手势的数据，直接取消接下来的接收
+ 478   4                                      startBit = 0;
+ 479   4                                      num = 0;
+ 480   4                                      return;
+ 481   4                              }
+ 482   3                      }
+ 483   2                      //协议中规定这里是数据是表示Byte[4:]总共包含的字节数
+ 484   2                      if(num == 3)//获取数据Len
+ 485   2                      {
+ 486   3                              Len = date;
+ 487   3                              inputString[num] = date; 
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:46:14 PAGE 9   
+
+ 488   3                              num++;
+ 489   3                              startBit = 1;
+ 490   3                              return;
+ 491   3                      }
+ 492   2                      //开始接收后面的数据，也许是BYTE[4]也许是BYTE[4]和BYTE[5]
+ 493   2                  if(startBit == 1 && num > 3)
+ 494   2                  {
+ 495   3                              inputString[num] = date; 
+ 496   3                              num++;           
+ 497   3                  } 
+ 498   2                      //4其实是因为前面num已经自增1了
+ 499   2                  if (num == Len + 4 ) 
+ 500   2                  {
+ 501   3                              startBit = 0;
+ 502   3                          num = 0;    
+ 503   3                          //协议数据接收完成调用数据解包函数     
+ 504   3                          gForceAdapter(inputString);           
+ 505   3                  }           
+ 506   2                      if(num >= 50)
+ 507   2                      {
+ 508   3                              num = 0;
+ 509   3                              startBit = 0;
+ 510   3                              Len = 0;
+ 511   3                      }
+ 512   2              }
+ 513   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    829    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     59    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      4    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

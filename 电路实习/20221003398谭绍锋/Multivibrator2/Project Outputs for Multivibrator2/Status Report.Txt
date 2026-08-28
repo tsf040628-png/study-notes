@@ -1,0 +1,10 @@
+Output: Protel
+Type  : ProtelNetlist
+From  : Project [Multivibrator2.PrjPcb]
+   Generated File[Multivibrator2.NET]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 20:09:12 On 2024/7/8

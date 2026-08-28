@@ -1,0 +1,142 @@
+C51 COMPILER V8.06   UART_PRINTF                                                           10/31/2017 16:40:17 PAGE 1   
+
+
+C51 COMPILER V8.06, COMPILATION OF MODULE UART_PRINTF
+OBJECT MODULE PLACED IN uart_printf.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE uart_printf.c ROM(COMPACT) BROWSE INCDIR(..\PS_2(2)) DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          
+   2          #include<stdio.h>
+   3          #include"uart_printf.h"
+   4          #include"STC12C5A60S2.H"
+   5          
+   6          /*
+   7          void UartConfiguration()
+   8          {
+   9              TMOD=0x20;      //设置计数器1的工作方式2
+  10                  TH1=0xfd;                       //设置计数器1的初值，决定波特率
+  11                  TL1=0xfd;                       //设置计数器1的初值，决定波特率
+  12                  PCON=0x00;      // 波特率倍增0x00不加倍  0x80加倍
+  13                  SCON=0x50;              //设置工作方式1 开启接受允许
+  14          //      EA=1;               //开启总中断
+  15          //      ES=1;                   //开启串口接受中断
+  16                  TR1=1;                  //计数器1开始运行
+  17          }
+  18           */
+  19          /*
+  20          void UartInit(void)  
+  21          {
+  22             AUXR &= 0xF7;  
+  23             S2CON = 0x50;  
+  24             AUXR &= 0xFB;  
+  25             BRT = 0xFD;  //波特率9600
+  26             AUXR |= 0x10; 
+  27             IE2 = 0x01;
+  28             ES=1;                        //开启串口接受中断
+  29          }
+  30          */
+  31          /*
+  32          void UART_Init(uchar RELOAD,bit doubledBaud,bit timeMod)
+  33          {
+  34             SCON|=0X50;
+  35             BRT=RELOAD;  //波特率
+  36             if(timeMod==1)
+  37             {
+  38                   AUXR|=0x15;
+  39             }
+  40                  else
+  41                  {
+  42                      AUXR|=0x15;
+  43                   }
+  44                  if(     doubledBaud==1)
+  45                  {
+  46                     PCON|=0x88;
+  47                  }
+  48                   else
+  49                   {
+  50                     PCON&=0X7F;
+  51                   }
+  52          
+  53               EA=1;
+  54                   ES=1;
+  55          }
+C51 COMPILER V8.06   UART_PRINTF                                                           10/31/2017 16:40:17 PAGE 2   
+
+  56          */
+  57          
+  58          void UartInit(void)        //9600bps@11.0592MHz
+  59          {
+  60   1          PCON &= 0x7F;        //波特率不倍速
+  61   1          SCON = 0x50;        //8位数据,可变波特率
+  62   1          AUXR |= 0x04;        //独立波特率发生器时钟为Fosc,即1T
+  63   1          BRT = 0xFD;            //设定独立波特率发生器重装值
+  64   1          AUXR |= 0x01;        //串口1选择独立波特率发生器为波特率发生器
+  65   1          AUXR |= 0x10;        //启动独立波特率发生器
+  66   1          ES = 1;             //充许串口1中断
+  67   1          EA=1;                 //开总中断
+  68   1      }
+  69          
+  70          
+  71          
+  72          void uart_sendbyte(uchar *send_dat)
+  73          {
+  74   1              while(1)
+  75   1              {
+  76   2                      SBUF=*send_dat;
+  77   2                      while(!TI);
+  78   2                      TI = 0;                  //TI清零 
+  79   2                      send_dat++;
+  80   2                      if(*send_dat == '\0')
+  81   2                              break;  //在每个字符串的最后，会有一个'\0'      
+  82   2              }
+  83   1              SBUF = '\r';
+  84   1              while(!TI);
+  85   1              TI = 0;                  //TI清零 
+  86   1              SBUF = '\n';
+  87   1              while(!TI);
+  88   1              TI = 0;                  //TI清零 
+  89   1      }
+  90          
+  91          /*
+  92          void UART1_Int(void) interrupt 4  
+  93          {  
+  94              if (RI == 1)  
+  95              {  
+  96                  RI = 0;  
+  97                  UART1_Recv_Val = SBUF;  
+  98              }     
+  99          } 
+ 100          
+ 101          */
+ 102          
+ 103          
+ 104          
+ 105          
+ 106          
+ 107          
+ 108          
+ 109          
+ 110          
+ 111          
+ 112          
+ 113          
+ 114          
+ 115          
+
+
+C51 COMPILER V8.06   UART_PRINTF                                                           10/31/2017 16:40:17 PAGE 3   
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     62    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

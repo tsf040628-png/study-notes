@@ -1,0 +1,5 @@
+VAR
+	bSwitchOn : BOOL;
+	bSwitchOff : BOOL;
+	bLamp : BOOL;
+END_VAR

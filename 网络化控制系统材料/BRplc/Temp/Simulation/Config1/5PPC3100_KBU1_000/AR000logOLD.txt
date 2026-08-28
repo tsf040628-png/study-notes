@@ -1,0 +1,21 @@
+Sat Jun  7 09:26:49 2025
+COPYRIGHT (C) B&R Industrial Automation GmbH
+
+Sat Jun  7 09:26:49 2025
+No ARsim registration found!
+
+Sat Jun  7 09:26:49 2025
+InstanceName: 0000034910e6bcae
+
+Sat Jun  7 09:26:49 2025
+WorkingDirectory: D:\Desktop\shixi\XXXXXXX\Temp\Simulation\Config1\5PPC3100_KBU1_000\
+
+Sat Jun  7 09:26:49 2025
+COMMAND_COLDSTART
+
+Sat Jun  7 09:26:51 2025
+Version: G4.91
+
+Sat Jun  7 09:27:27 2025
+COMMAND_TERMINATE
+

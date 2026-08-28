@@ -1,0 +1,61 @@
+@import "mixins.scss";
+#content_C_OnlineChartHDA1 {	@include elemTop(180);
+}
+#content_C_OnlineChartHDA1 {	@include elemLeft(40);
+}
+#content_C_OnlineChartHDA1 {	@include elemWidth(440);
+}
+#content_C_OnlineChartHDA1 {	@include elemHeight(280);
+}
+#content_C_OnlineChartHDA1 {	z-index: 0;
+}
+#content_C_OnlineChartHDA1_graph_graph2 {	& .lineColor {
+		color: rgba(0, 0, 255, 1);
+	}
+}
+#content_C_OnlineChartHDA1_graph_graph3 {	& .lineColor {
+		color: rgba(0, 128, 0, 1);
+	}
+}
+#content_C_OnlineChartHDA1_graph_graph4 {	& .lineColor {
+		color: rgba(192, 0, 192, 1);
+	}
+}
+#content_C_Label1 {	@include elemAutoHeight(30);
+}
+#content_C_Label1 {	@include elemTop(140);
+}
+#content_C_Label1 {	@include elemLeft(40);
+}
+#content_C_Label1 {	@include elemAutoWidth(480);
+}
+#content_C_Label1 {	z-index: 1;
+}
+#content_C_Label1 {	@include font-weight-bold(true);
+}
+#content_C_OnlineChartHDA2 {	@include elemTop(180);
+}
+#content_C_OnlineChartHDA2 {	@include elemLeft(520);
+}
+#content_C_OnlineChartHDA2 {	@include elemWidth(500);
+}
+#content_C_OnlineChartHDA2 {	@include elemHeight(280);
+}
+#content_C_OnlineChartHDA2 {	z-index: 2;
+}
+#content_C_OnlineChartHDA2_graph_graph2 {	& .lineColor {
+		color: rgba(0, 0, 192, 1);
+	}
+}
+#content_C_Label2 {	@include elemAutoHeight(30);
+}
+#content_C_Label2 {	@include elemTop(140);
+}
+#content_C_Label2 {	@include elemLeft(620);
+}
+#content_C_Label2 {	@include elemAutoWidth(300);
+}
+#content_C_Label2 {	z-index: 3;
+}
+#content_C_Label2 {	@include font-weight-bold(true);
+}

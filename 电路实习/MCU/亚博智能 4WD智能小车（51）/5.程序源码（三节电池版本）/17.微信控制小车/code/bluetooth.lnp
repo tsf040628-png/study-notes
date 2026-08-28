@@ -1,0 +1,10 @@
+"main.obj",
+"bsp.obj",
+"uart.obj",
+"motor.obj",
+"timer.obj",
+"colorled.obj",
+"csb.obj",
+"sensor_test.obj" 
+TO "bluetooth" 
+RAMSIZE(256) 

@@ -1,0 +1,1151 @@
+[
+    {
+        "id": "860e809eaf1fb405",
+        "type": "tab",
+        "label": "流程 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "272f56922ae7fb9e",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "232c13d64b47fe31",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "水箱监控系统",
+        "label": "",
+        "format": "<center><h2>水箱监控系统</h2></center>",
+        "layout": "row-left",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 160,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "9df4979aa3c74bbf",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "232c13d64b47fe31",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "小组成员：谭绍锋，李清，纪开源，吴昱锋",
+        "label": "",
+        "format": "<center>小组成员：谭绍锋，李清，纪开源，吴昱锋<center>",
+        "layout": "row-left",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 470,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "8c699a7ff589e98f",
+        "type": "ui_gauge",
+        "z": "860e809eaf1fb405",
+        "name": "设定水位",
+        "group": "76403ecbb13bd3b0",
+        "order": 0,
+        "width": "4",
+        "height": "3",
+        "gtype": "gage",
+        "title": "设定水位",
+        "label": "%",
+        "format": "{{value | number:0}} %",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 800,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "1a911336c39d3cfd",
+        "type": "ui_gauge",
+        "z": "860e809eaf1fb405",
+        "name": "实际水位",
+        "group": "76403ecbb13bd3b0",
+        "order": 2,
+        "width": "4",
+        "height": "3",
+        "gtype": "gage",
+        "title": "实际水位",
+        "label": "%",
+        "format": "{{value | number:1}} %",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 800,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "9335c147e00d7fbd",
+        "type": "ui_gauge",
+        "z": "860e809eaf1fb405",
+        "name": "变频器频率",
+        "group": "76403ecbb13bd3b0",
+        "order": 1,
+        "width": "4",
+        "height": "3",
+        "gtype": "gage",
+        "title": "变频器频率",
+        "label": "Hz",
+        "format": "{{value | number:2}} Hz",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "17",
+        "seg2": "33",
+        "diff": false,
+        "className": "",
+        "x": 810,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "7c62eb28d19d502b",
+        "type": "ui_chart",
+        "z": "860e809eaf1fb405",
+        "name": "水位对比图",
+        "group": "79f195fef7397a2a",
+        "order": 3,
+        "width": "8",
+        "height": "5",
+        "label": "水位对比图",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "50",
+        "removeOlder": "2",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 810,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0065a6b6134df41a",
+        "type": "ui_chart",
+        "z": "860e809eaf1fb405",
+        "name": "频率趋势图",
+        "group": "79f195fef7397a2a",
+        "order": 4,
+        "width": "8",
+        "height": "5",
+        "label": "频率趋势图",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "2",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 810,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0f3364b539a07f3d",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=实际水位1",
+        "datatype": "Double",
+        "value": "1",
+        "name": "实际水位",
+        "x": 200,
+        "y": 220,
+        "wires": [
+            [
+                "8b871d0d25549804"
+            ]
+        ]
+    },
+    {
+        "id": "b3a9727a365ad4c7",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=设定水位1",
+        "datatype": "Double",
+        "value": "0",
+        "name": "设定水位",
+        "x": 200,
+        "y": 160,
+        "wires": [
+            [
+                "27baebbe5b28a069"
+            ]
+        ]
+    },
+    {
+        "id": "877a65db6e3e2642",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=变频器频率1",
+        "datatype": "Double",
+        "value": "2",
+        "name": "变频器频率",
+        "x": 210,
+        "y": 280,
+        "wires": [
+            [
+                "29b1dc5cfb9d89f8"
+            ]
+        ]
+    },
+    {
+        "id": "9571f3cb32e0aee6",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "PLC数据处理",
+        "func": "// 获取当前时间戳\nconst now = new Date();\n\n// 处理设定水位\nif (msg.topic === \"SetWaterLevel\") {\n  return {\n    payload: {\n      value: msg.payload.value,\n      timestamp: now\n    },\n    topic: \"setLevel\"\n  };\n}\n\n// 处理实际水位\nif (msg.topic === \"ActualWaterLevel\") {\n  return {\n    payload: {\n      value: msg.payload.value,\n      timestamp: now\n    },\n    topic: \"actualLevel\"\n  };\n}\n\n// 处理变频频率\nif (msg.topic === \"Frequency\") {\n  return {\n    payload: {\n      value: msg.payload.value,\n      timestamp: now\n    },\n    topic: \"frequency\"\n  };\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 1080,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "27baebbe5b28a069",
+        "type": "OpcUa-Client",
+        "z": "860e809eaf1fb405",
+        "endpoint": "ee04af4951347fbc",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": "8",
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": true,
+        "keepsessionalive": true,
+        "name": "",
+        "x": 420,
+        "y": 160,
+        "wires": [
+            [
+                "8c699a7ff589e98f",
+                "7c62eb28d19d502b"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "2fe5545d7b780095",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "function 5",
+        "func": "// 只生成时间数据\nconst now = new Date();\n\nreturn {\n    payload: {\n        time: now.toLocaleTimeString()\n    }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 580,
+        "wires": [
+            [
+                "b8720d68933beaca"
+            ]
+        ]
+    },
+    {
+        "id": "b8720d68933beaca",
+        "type": "ui_template",
+        "z": "860e809eaf1fb405",
+        "group": "5562ba44fff827d6",
+        "name": "",
+        "order": 0,
+        "width": "12",
+        "height": "1",
+        "format": "<div style=\"\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100%;\n    background: #000;\n    color: white;\n    font-size: 24px;\n    font-weight: bold;\n\">\n    <span style=\"margin-right: 10px\">时间:</span>\n    <span>{{msg.payload.time}}</span>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 600,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "378b909e72c5ef04",
+        "type": "ui_button",
+        "z": "860e809eaf1fb405",
+        "name": "",
+        "group": "43280c842f210e1a",
+        "order": 0,
+        "width": "12",
+        "height": "1",
+        "passthru": false,
+        "label": "回主菜单",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "fa-home",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "goToLogin",
+        "topicType": "msg",
+        "x": 400,
+        "y": 480,
+        "wires": [
+            [
+                "81663dfa2f625e9e"
+            ]
+        ]
+    },
+    {
+        "id": "b71ea366ee3067c7",
+        "type": "ui_template",
+        "z": "860e809eaf1fb405",
+        "group": "8cc499c3e70ac6b8",
+        "name": "",
+        "order": 0,
+        "width": "6",
+        "height": "3",
+        "format": "<div ng-hide=\"authenticated\" style=\"max-width:400px;margin:0 auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1)\">\n  <h2 style=\"text-align:center;color:#333;margin-bottom:20px\">水箱监控系统</h2>\n  <div style=\"margin-bottom:15px\">\n    <label style=\"display:block;margin-bottom:5px;font-weight:bold\">用户名</label>\n    <input type=\"text\" ng-model=\"form.username\" style=\"width:100%;padding:8px;border:1px solid #ddd;border-radius:4px\">\n  </div>\n  <div style=\"margin-bottom:20px\">\n    <label style=\"display:block;margin-bottom:5px;font-weight:bold\">密码</label>\n    <input type=\"password\" ng-model=\"form.password\" style=\"width:100%;padding:8px;border:1px solid #ddd;border-radius:4px\">\n  </div>\n  <button class=\"btn\" ng-click=\"send({topic:'login', payload:form})\" style=\"width:100%;padding:10px;background:#4CAF50;color:white;border:none;border-radius:4px;cursor:pointer\">\n    进入系统\n  </button>\n  <div ng-if=\"loginError\" style=\"color:#f44336;margin-top:15px;text-align:center\">\n    用户名或密码错误\n  </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 540,
+        "y": 520,
+        "wires": [
+            [
+                "53f23f66a4c72141"
+            ]
+        ]
+    },
+    {
+        "id": "4fcb1616b7610712",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "验证登录",
+        "func": "// 定义有效用户\nconst validUsers = {\n  \"admin\": \"password123\",\n  \"operator\": \"control456\",\n  \"甲\": \"user1pass\",\n  \"乙\": \"user2pass\",\n  \"丙\": \"user3pass\"\n};\n\n// 验证逻辑\nif (msg.topic === \"login\") {\n  const { username, password } = msg.payload;\n  const storedPassword = validUsers[username];\n  \n  if (storedPassword && storedPassword === password) {\n    // 登录成功\n    return [\n      null, \n      {\n        payload: {\n          authenticated: true,\n          username: username\n        }\n      }\n    ];\n  } else {\n    // 登录失败\n    return [\n      {\n        payload: {\n          loginError: true,\n          authenticated: false\n        }\n      }, \n      null\n    ];\n  }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 520,
+        "wires": [
+            [
+                "b71ea366ee3067c7"
+            ]
+        ]
+    },
+    {
+        "id": "53f23f66a4c72141",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "登陆状态切换",
+        "func": "if (msg.payload.authenticated) {\n  // 登录成功：显示主界面，隐藏登录界面\n  return [\n    { payload: true }, // 主界面显示\n    { payload: false } // 登录界面隐藏\n  ];\n} else {\n  // 登录失败或登出：显示登录界面\n  return [\n    { payload: false }, // 主界面隐藏\n    { payload: true }  // 登录界面显示\n  ];\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "79b3a673827e2722",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "43280c842f210e1a",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "name": "",
+        "label": "1",
+        "format": "{{X:13K7444 W0}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "d76b807e4e64fb73",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "43280c842f210e1a",
+        "order": 2,
+        "width": "1",
+        "height": "1",
+        "name": "",
+        "label": " ",
+        "format": "{{No}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "e678cb8d06799f2d",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "43280c842f210e1a",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "name": "",
+        "label": "3",
+        "format": "{{选择 0 个}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "c6643721b824f022",
+        "type": "ui_text",
+        "z": "860e809eaf1fb405",
+        "group": "43280c842f210e1a",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "name": "",
+        "label": "4",
+        "format": "{{数字}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 510,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "81663dfa2f625e9e",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "function 4",
+        "func": "if (msg.payload === \"goToLogin\") {\n  // 切换回登录界面\n  return [\n    { payload: false }, // 隐藏主界面\n    { payload: true }  // 显示登录界面\n  ];\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 480,
+        "wires": [
+            [
+                "53f23f66a4c72141"
+            ]
+        ]
+    },
+    {
+        "id": "65a12b3ca0a6dd88",
+        "type": "inject",
+        "z": "860e809eaf1fb405",
+        "name": "2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 70,
+        "y": 160,
+        "wires": [
+            [
+                "b3a9727a365ad4c7"
+            ]
+        ]
+    },
+    {
+        "id": "9bd695111e5d26a8",
+        "type": "inject",
+        "z": "860e809eaf1fb405",
+        "name": "2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 70,
+        "y": 220,
+        "wires": [
+            [
+                "0f3364b539a07f3d"
+            ]
+        ]
+    },
+    {
+        "id": "af0407bba28e0514",
+        "type": "inject",
+        "z": "860e809eaf1fb405",
+        "name": "2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 70,
+        "y": 280,
+        "wires": [
+            [
+                "877a65db6e3e2642"
+            ]
+        ]
+    },
+    {
+        "id": "435bad592652e188",
+        "type": "inject",
+        "z": "860e809eaf1fb405",
+        "name": "1",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 250,
+        "y": 580,
+        "wires": [
+            [
+                "2fe5545d7b780095"
+            ]
+        ]
+    },
+    {
+        "id": "3d1a6aad329dbe3b",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=单回路1",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "单回路模式",
+        "x": 230,
+        "y": 340,
+        "wires": [
+            [
+                "3d48eb7522454c55"
+            ]
+        ]
+    },
+    {
+        "id": "c3e8a19a24e892d4",
+        "type": "inject",
+        "z": "860e809eaf1fb405",
+        "name": "2",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 70,
+        "y": 400,
+        "wires": [
+            [
+                "7741212127e7ba15",
+                "3d1a6aad329dbe3b",
+                "96899c4cbbeb3065",
+                "47a647298cf8c5f1"
+            ]
+        ]
+    },
+    {
+        "id": "7741212127e7ba15",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=串级1",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "串级模式",
+        "x": 220,
+        "y": 380,
+        "wires": [
+            [
+                "3d48eb7522454c55"
+            ]
+        ]
+    },
+    {
+        "id": "96899c4cbbeb3065",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=前馈1",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "前馈模式",
+        "x": 220,
+        "y": 420,
+        "wires": [
+            [
+                "3d48eb7522454c55"
+            ]
+        ]
+    },
+    {
+        "id": "47a647298cf8c5f1",
+        "type": "OpcUa-Item",
+        "z": "860e809eaf1fb405",
+        "item": "ns=1;s=模糊PID1",
+        "datatype": "Boolean",
+        "value": "",
+        "name": "模糊控制",
+        "x": 220,
+        "y": 460,
+        "wires": [
+            [
+                "3d48eb7522454c55"
+            ]
+        ]
+    },
+    {
+        "id": "8b871d0d25549804",
+        "type": "OpcUa-Client",
+        "z": "860e809eaf1fb405",
+        "endpoint": "ee04af4951347fbc",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": "8",
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": true,
+        "keepsessionalive": true,
+        "name": "",
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "1a911336c39d3cfd",
+                "7c62eb28d19d502b"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "29b1dc5cfb9d89f8",
+        "type": "OpcUa-Client",
+        "z": "860e809eaf1fb405",
+        "endpoint": "ee04af4951347fbc",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": "8",
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": true,
+        "keepsessionalive": true,
+        "name": "",
+        "x": 420,
+        "y": 280,
+        "wires": [
+            [
+                "9335c147e00d7fbd",
+                "0065a6b6134df41a"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "bf677a9aadcf7d69",
+        "type": "function",
+        "z": "860e809eaf1fb405",
+        "name": "控制模式处理器",
+        "func": "// 初始化状态对象\nconst state = context.get('state') || {\n  singleLoop: true,\n  cascade: false,\n  feedforward: false,\n  fuzzy: false\n};\n\n// 更新状态\nswitch(msg.topic) {\n  case 'ns=1;s=单回路1':\n    state.singleLoop = msg.payload.value;\n    break;\n  case 'ns=1;s=串级1':\n    state.cascade = msg.payload.value;\n    break;\n  case 'ns=1;s=前馈1':\n    state.feedforward = msg.payload.value;\n    break;\n  case 'ns=1;s=模糊PID1':\n    state.fuzzy = msg.payload.value;\n    break;\n}\n\n// 保存状态\ncontext.set('state', state);\n\n// 创建UI消息\nreturn {\n  payload: state,\n  topic: \"controlMode\"\n};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 400,
+        "wires": [
+            [
+                "82d5d4ba8d2bb62b"
+            ]
+        ]
+    },
+    {
+        "id": "82d5d4ba8d2bb62b",
+        "type": "ui_template",
+        "z": "860e809eaf1fb405",
+        "group": "43280c842f210e1a",
+        "name": "控制模式指示器",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 10px;\n  padding: 15px;\n  background: #f5f5f5;\n  border-radius: 8px;\n\">\n  <!-- 单回路模式 -->\n  <div ng-style=\"{\n    'background': msg.payload.singleLoop ? '#4CAF50' : '#e0e0e0',\n    'color': msg.payload.singleLoop ? 'white' : '#616161',\n    'transition': 'all 0.3s ease'\n  }\" \n  style=\"\n    padding: 15px;\n    text-align: center;\n    border-radius: 5px;\n    font-weight: bold;\n    cursor: pointer;\n    box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n  \">\n    单回路控制\n  </div>\n  \n  <!-- 串级模式 -->\n  <div ng-style=\"{\n    'background': msg.payload.cascade ? '#4CAF50' : '#e0e0e0',\n    'color': msg.payload.cascade ? 'white' : '#616161',\n    'transition': 'all 0.3s ease'\n  }\" \n  style=\"\n    padding: 15px;\n    text-align: center;\n    border-radius: 5px;\n    font-weight: bold;\n    cursor: pointer;\n    box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n  \">\n    串级控制\n  </div>\n  \n  <!-- 前馈模式 -->\n  <div ng-style=\"{\n    'background': msg.payload.feedforward ? '#4CAF50' : '#e0e0e0',\n    'color': msg.payload.feedforward ? 'white' : '#616161',\n    'transition': 'all 0.3s ease'\n  }\" \n  style=\"\n    padding: 15px;\n    text-align: center;\n    border-radius: 5px;\n    font-weight: bold;\n    cursor: pointer;\n    box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n  \">\n    前馈控制\n  </div>\n  \n  <!-- 模糊控制 -->\n  <div ng-style=\"{\n    'background': msg.payload.fuzzy ? '#4CAF50' : '#e0e0e0',\n    'color': msg.payload.fuzzy ? 'white' : '#616161',\n    'transition': 'all 0.3s ease'\n  }\" \n  style=\"\n    padding: 15px;\n    text-align: center;\n    border-radius: 5px;\n    font-weight: bold;\n    cursor: pointer;\n    box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n  \">\n    模糊控制\n  </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 820,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3d48eb7522454c55",
+        "type": "OpcUa-Client",
+        "z": "860e809eaf1fb405",
+        "endpoint": "ee04af4951347fbc",
+        "action": "read",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "securitymode": "None",
+        "securitypolicy": "None",
+        "useTransport": false,
+        "maxChunkCount": "8",
+        "maxMessageSize": 8192,
+        "receiveBufferSize": 8192,
+        "sendBufferSize": 8192,
+        "setstatusandtime": true,
+        "keepsessionalive": true,
+        "name": "",
+        "x": 420,
+        "y": 400,
+        "wires": [
+            [
+                "5676be5cd5ef5f4a",
+                "bf677a9aadcf7d69"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "5676be5cd5ef5f4a",
+        "type": "debug",
+        "z": "860e809eaf1fb405",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "70ae9d19267bbf73",
+        "type": "ui_switch",
+        "z": "860e809eaf1fb405",
+        "name": "",
+        "label": "串级",
+        "tooltip": "",
+        "group": "43280c842f210e1a",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 110,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1088ba811606630e",
+        "type": "ui_switch",
+        "z": "860e809eaf1fb405",
+        "name": "",
+        "label": "前馈",
+        "tooltip": "",
+        "group": "43280c842f210e1a",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 370,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e0e85ad62ec6bde9",
+        "type": "ui_switch",
+        "z": "860e809eaf1fb405",
+        "name": "",
+        "label": "模糊",
+        "tooltip": "",
+        "group": "43280c842f210e1a",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 510,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a7acb4160a30a290",
+        "type": "ui_switch",
+        "z": "860e809eaf1fb405",
+        "name": "",
+        "label": "单回路",
+        "tooltip": "",
+        "group": "43280c842f210e1a",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 230,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "232c13d64b47fe31",
+        "type": "ui_group",
+        "name": "标题区",
+        "tab": "c428df3cec3a801e",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "76403ecbb13bd3b0",
+        "type": "ui_group",
+        "name": "图表显示区",
+        "tab": "c428df3cec3a801e",
+        "order": 3,
+        "disp": true,
+        "width": "4",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "79f195fef7397a2a",
+        "type": "ui_group",
+        "name": "数据监控区",
+        "tab": "c428df3cec3a801e",
+        "order": 2,
+        "disp": true,
+        "width": "8",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ee04af4951347fbc",
+        "type": "OpcUa-Endpoint",
+        "endpoint": "opc.tcp://sy.s1.6net.plus:57881",
+        "secpol": "None",
+        "secmode": "None",
+        "none": true,
+        "login": false,
+        "usercert": false,
+        "usercertificate": "",
+        "userprivatekey": ""
+    },
+    {
+        "id": "5562ba44fff827d6",
+        "type": "ui_group",
+        "name": "状态信息区",
+        "tab": "c428df3cec3a801e",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "43280c842f210e1a",
+        "type": "ui_group",
+        "name": "底部控制区",
+        "tab": "c428df3cec3a801e",
+        "order": 5,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8cc499c3e70ac6b8",
+        "type": "ui_group",
+        "name": "登陆区域",
+        "tab": "36c07885fc096ca8",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c428df3cec3a801e",
+        "type": "ui_tab",
+        "name": "水箱监控系统",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "36c07885fc096ca8",
+        "type": "ui_tab",
+        "name": "登录",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]

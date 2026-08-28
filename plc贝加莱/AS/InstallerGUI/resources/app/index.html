@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Automation Studio Installer</title>
+  <style>
+    * {
+      margin: 0;
+      font-family: Arial, Verdana;
+      font-size: 10pt;
+      font-weight: lighter;
+    }
+
+    body {
+      -webkit-user-select: none;
+        -moz-user-select: -moz-none;
+          -ms-user-select: none;
+              user-select: none;
+      background-position: bottom;
+      background-image: url("images/backdrop.png");
+      background-color: #f6f6f6;
+    }
+	
+    a {
+      text-decoration: none;
+      color: #ff8800;
+    }
+
+    button {
+      background-color: #ff8800;
+      width: 240px;
+      border: none;
+      box-shadow: 2px 3px 4px -2px black;
+      height: 30px;
+      color: white;
+      cursor: pointer;
+      font-size: 9pt;
+      margin: 3px;
+      border-radius: 3px;
+    }
+
+    button:active {
+      top: 1px;
+      outline: none;
+      -webkit-box-shadow: none;
+      box-shadow: none;
+    }
+
+    h1 {
+      color: #ff8800;
+    }
+
+    .langItem {
+      background-color: #ff8800;
+      width: 180px;
+      border-radius: 15px 4px 4px 15px;
+      box-shadow: 2px 3px 4px -2px black;
+      height: 20px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .descImage {
+      max-height: 200px;
+      max-width: 200px;
+      position: absolute;
+      bottom: -10px;
+      right: 10px;
+    }
+
+    header {
+      background-color: #f6f6f6;
+      color: white;
+      box-shadow: 0px 0px 5px black;
+      z-index: 200;
+      position: relative;
+    }
+
+    .sidebar {
+      top: 100px;
+      height: 410px;
+      width: 25%;
+      position: fixed;
+      box-sizing: border-box;
+      left: 0;
+      background-color: #f6f6f6;
+      box-shadow: 0px 0px 5px black;
+      overflow-x: hidden;
+      float: left;
+      color: white;
+      z-index: 1;
+    }
+
+    .content {
+      width: 75%;
+      box-sizing: border-box;
+      padding: 25px;
+      left: 25%;
+      position: fixed;
+      height: 420px;
+      z-index: 3;
+    }
+
+    .navlist {
+      position: absolute;
+      color: #ff8800;
+      font-size: 12pt;
+      list-style-type: none;
+      margin: 0;
+      padding: 6px;
+      padding-left: 0;
+      padding-top: 0;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .navlist li {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      padding-left: 8px;
+      font-weight: lighter;
+      font-size: 10pt;
+    }
+
+    .navlist li:hover {
+      cursor: pointer;
+      box-shadow: 1px 0px 9px -4px black;
+    }
+
+    .navItemSelected {
+      padding: 10px;
+      background-color: #d2640a;
+    }
+
+    .flag {
+      margin-bottom: -5px;
+      padding-right: 5px;
+    }
+
+    .footer span {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body style="height: 100;">
+  <header style="height: 70px;">
+    <img style="z-index: 100;" src="images\header_bar.png">
+  </header>
+  <section>
+    <div id="sideBar" class="sidebar">
+        <ul id="navBar" class="navlist">
+        </ul>
+    </div>
+    <div id="mainContent" class="content"></div>
+    <div style="position: absolute; bottom: 3px; z-index: 500; left: 5px;">
+      <p style="color: grey; font-size: 8pt; cursor: pointer" onclick="showLangSelect()">Change Language / Sprache ändern</p>
+      <p style="color: grey; font-size: 8pt; padding-top: 6px;">&copy; <span style="color: grey; font-size: 8pt;" id="year"></span>, B&R Industrial Automation GmbH <span style="color: grey; font-size: 8pt; padding-left: 20px;">office@br-automation.com</span></p>
+    </div>
+  </section>
+  <script>
+      require('./renderer.js')
+      document.getElementById("year").innerHTML = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+chcp 65001
+cmd /D /c start "RapidAccelerator" /B "D:\桌面\智能控制\slprj\raccel\untitled_restored_from_autosave\untitled_restored_from_autosave.exe" --config "C:\Users\86159\AppData\Local\Temp\raccel_inputp87744ad8_e9ac_4375_8249_d4829a54ce1e.cfg" -server_info_file "C:\Users\86159\AppData\Local\Temp\tpp87744ad8_e9ac_4375_8249_d4829a54ce1e.info" -tgtconn_server_info_file "C:\Users\86159\AppData\Local\Temp\tgtconnp87744ad8_e9ac_4375_8249_d4829a54ce1e.info" -tgtconn_port 0 -port 0 -verbose off -w 1>"D:\桌面\智能控制\slprj\raccel\untitled_restored_from_autosave\cmdLog.txt"

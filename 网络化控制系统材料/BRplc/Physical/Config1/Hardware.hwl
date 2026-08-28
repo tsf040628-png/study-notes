@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?AutomationStudio FileVersion="4.9"?>
+<BR.AS.HardwareTopology>
+  <TimeStamps>
+    <TimeStamp LogicalPath="Config1.Hardware.hw" LastWriteTime="06/09/2025 16:04:03" />
+  </TimeStamps>
+  <Modules>
+    <Module Name="5AP1130.156C-000" Type="5AP1130.156C-000" X="-157" Y="90" />
+    <Module Name="5PPC3100_KBU1_000" Type="5PPC3100.KBU1-000" X="100.799988" Y="100" />
+    <Module Name="5AC901.IPLK-00" Type="5AC901.IPLK-00" X="105.799988" Y="126" />
+    <Module Name="X20BB81" Type="X20BB81" X="155" Y="321" />
+    <Module Name="X20BM11" Type="X20BM11" X="218" Y="321" />
+    <Module Name="X20DM9324" Type="X20DM9324" X="218" Y="321" />
+    <Module Name="X20TB12a" Type="X20TB12" X="218" Y="348" />
+    <Module Name="X20BM11a" Type="X20BM11" X="231" Y="321" />
+    <Module Name="X20AI8321" Type="X20AI8321" X="231" Y="321" />
+    <Module Name="X20TB1F" Type="X20TB1F" X="231" Y="348" />
+    <Module Name="X20BM11b" Type="X20BM11" X="244" Y="321" />
+    <Module Name="X20AO4622" Type="X20AO4622" X="244" Y="321" />
+    <Module Name="X20TB12b" Type="X20TB12" X="244" Y="348" />
+    <Module Name="X20BM11c" Type="X20BM11" X="257" Y="321" />
+    <Module Name="X20CS1030" Type="X20CS1030" X="257" Y="321" />
+    <Module Name="X20TB12c" Type="X20TB12" X="257" Y="348" />
+    <Module Name="X20BM11d" Type="X20BM11" X="270" Y="321" />
+    <Module Name="X20AI2622" Type="X20AI2622" X="270" Y="321" />
+    <Module Name="X20TB12d" Type="X20TB12" X="270" Y="348" />
+    <Module Name="X20IF10E3_1" Type="X20IF10E3-1" X="155" Y="321" />
+    <Module Name="X20PS9400" Type="X20PS9400" X="205" Y="321" />
+    <Module Name="X20TB12" Type="X20TB12" X="205" Y="348" />
+    <Module Name="X20BC1083" Type="X20BC1083" X="180" Y="321" />
+  </Modules>
+  <Links>
+    <Link From="5AC901.IPLK-00" To="X20BC1083" FromPort="IF1" ToPort="PLK1" IsRoutedByUser="False">
+      <Point X="146" Y="134" />
+      <Point X="146" Y="134" />
+      <Point X="156" Y="134" />
+      <Point X="165" Y="134" />
+      <Point X="165" Y="285" />
+      <Point X="145" Y="285" />
+      <Point X="145" Y="435" />
+      <Point X="185.75" Y="435" />
+      <Point X="185.75" Y="421.3" />
+      <Point X="185.75" Y="396.3" />
+      <Point X="194" Y="396.3" />
+    </Link>
+  </Links>
+  <InfoElements />
+</BR.AS.HardwareTopology>

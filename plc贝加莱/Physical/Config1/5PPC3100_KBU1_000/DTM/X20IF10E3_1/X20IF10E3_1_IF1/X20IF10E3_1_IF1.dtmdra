@@ -1,0 +1,8 @@
+[Header]
+Version=1
+DataSize=252
+Id=1a822d31-0089-4a10-a904-72edd6a4bdcd
+Compression=Off
+DataEncoding=None
+[Data]
+<CustomItems><CustomItem name="Channel" value="0" persist="True" /><CustomItem name="IF" value="IF1" persist="True" /><CustomItem name="ModuleId" value="42782" persist="True" /><CustomItem name="Name" value="X20IF10E3_1" persist="True" /></CustomItems>

@@ -1,0 +1,151 @@
+OUTBIT   equ 08002h  ; 位控制口
+OUTSEG   equ 08004h  ; 段控制口
+IN       equ 08001h  ; 键盘读入口
+                              ;;详情见实验指导书，显示电路和键盘电路工作在内驱方式
+LEDBuf equ   60h     ; 显示缓冲
+
+       ljmp  Start
+
+LEDMAP:              ; 八段管显示码
+       db    3fh, 06h, 5bh, 4fh, 66h, 6dh, 7dh, 07h     ;;0~7
+       db    7fh, 6fh, 77h, 7ch, 39h, 5eh, 79h, 71h      ;;9~f
+
+Delay:               ; 延时子程序
+       mov   r7, #0
+DelayLoop:
+       djnz  r7, DelayLoop
+       djnz  r6, DelayLoop
+       ret
+
+DisplayLED:
+       mov   r0, #LEDBuf      ;;将常数载入寄存器
+       mov   r1, #6              ; 共6个八段管
+       mov   r2, #00100000b  ; 从左边开始显示
+
+Loop:
+       mov   dptr, #OUTBIT  ;;将16位的常数存入数据指针寄存器
+       mov   a, #0                ;;将常数载入累加器
+       movx  @dptr, a         ; 关所有八段管
+
+       mov   a, @r0                  ;;将间接地址的内容载入累加器
+       mov   dptr, #OUTSEG     ;;将16位的常数存入数据指针寄存器
+       movx  @dptr, a             ;;将累加器的内容写入数据指针所指定的外部存储器(16位地址)
+
+       mov   dptr, #OUTBIT  ;;将16位的常数存入数据指针寄存器
+       mov   a, r2                ;;将寄存器的内容载入累加器
+       movx  @dptr, a        ; 显示一位八段管
+
+       mov   r6, #1            ;;将常数载入累加器
+       call  Delay
+
+       mov   a, r2           ; 显示下一位
+       rr    a
+       mov   r2, a          ;;将累加器的内容载入寄存器
+
+       inc   r0               ;;将寄存器的值加1
+
+       djnz  r1, Loop    ;;将寄存器的内容减1, 不等于0则跳至loop所指的相关地址
+
+       ret
+
+TestKey:
+       mov   dptr, #OUTBIT  ;;将16位的常数存入数据指针寄存器
+       mov   a, #0                ;;将常数载入累加器
+       movx  @dptr, a        ; 输出线置为0
+       mov   dptr, #IN         ;;将16位的常数存入数据指针寄存器
+       movx  a, @dptr        ; 读入键状态
+       cpl   a                       ;;将累加器的值反相
+       anl   a, #0fh             ; 高四位不用
+                                       ;;将累加器的值反相
+       ret
+
+KeyTable:                    ; 键码定义
+       db    16h, 15h, 14h, 0ffh
+       db    13h, 12h, 11h, 10h
+       db    0dh, 0ch, 0bh, 0ah
+       db    0eh, 03h, 06h, 09h
+       db    0fh, 02h, 05h, 08h
+       db    00h, 01h, 04h, 07h
+
+GetKey:
+       mov   dptr, #OUTBIT   ;;将16位的常数存入数据指针寄存器
+       mov   P2, dph
+       mov   r0, #Low(IN)
+       mov   r1, #00100000b
+       mov   r2, #6
+KLoop:
+       mov   a, r1           ; 找出键所在列
+       cpl   a                  ;;将累加器的值反相
+       movx  @dptr, a   ;;将累加器的内容写入数据指针所指定的外部存储器(16位地址)
+       cpl   a                  ;;将累加器的值反相
+       rr    a
+       mov   r1, a           ; 下一列
+
+       movx  a, @r0       ;;将间接地址所指定外部存储器的内容读入累加器(8位地址)
+       cpl   a                     ;;将累加器的值反相
+       anl   a, #0fh           ;高位取反;;将累加器的值与常数做AND的逻辑判断，结果存回累加器
+       jnz   Goon1           ; 该列有键入
+
+       djnz  r2, KLoop
+
+       mov   r2, #0ffh       ; 没有键按下, 返回 0ffh
+       sjmp  Exit
+Goon1:
+       mov   r1, a           ; 键值 = 列 X 4 + 行
+
+       mov   a, r2
+       dec   a                ;;将累加器的值减1
+       rl    a
+       rl    a
+       mov   r2, a           ; r2 = (r2-1)*4
+
+       mov   a, r1           ; r1中为读入的行值
+       mov   r1, #4
+LoopC:
+       rrc   a               ; 移位找出所在行
+       jc    Exit          ;;若进位C=1则跳至Exit相关地址
+       inc   r2              ; r2 = r2+ 行值
+       djnz  r1, LoopC
+Exit:
+       mov   a, r2              ; 取出键码
+       mov   dptr, #KeyTable
+       movc  a, @a+dptr   ;;(PC)←(PC)+1; (A)← ((A)+ (PC))
+       ;;累加器的值加程序计数器的值作为其所指定地址，将该地址的内容读入累加器
+
+       mov   r2, a
+
+WaitRelease:
+       mov   dptr, #OUTBIT  ; 等键释放
+       clr   a           ;;清除累加器的值为0
+       movx  @dptr, a  ;;将累加器的内容写入数据指针所指定的外部存储器(16位地址)
+
+       mov   r6, #10
+       call  Delay
+       call  TestKey
+       jnz   WaitRelease
+
+       mov   a, r2
+       ret
+
+Start:
+       mov   sp, #40h
+       mov   LEDBuf+0, #0ffh    ; 显示 8.8.8.8.
+       mov   LEDBuf+1, #0ffh
+       mov   LEDBuf+2, #0ffh
+       mov   LEDBuf+3, #0ffh
+       mov   LEDBuf+4, #0
+       mov   LEDBuf+5, #0
+MLoop:                          ;主函数
+       call  DisplayLED       ; 显示
+       call  TestKey          ; 有键入?
+       jz    MLoop            ; 无键入, 继续显示
+       call  GetKey           ; 读入键码
+       anl   a, #0fh          ; 显示键码
+       mov   dptr, #LEDMap  ;; 八段管显示码赋值给数据指针寄存器
+       movc  a, @a+dptr    ;;(a)<-(a)+(dptr) 累加器的值再加数据指针寄存器的值为其所指定地址，将该地址的内容读入累加器
+       mov   LEDBuf+5, a
+       ljmp  MLoop
+
+       end
+
+

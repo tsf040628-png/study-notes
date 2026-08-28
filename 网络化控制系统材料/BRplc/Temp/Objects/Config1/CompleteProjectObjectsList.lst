@@ -1,0 +1,945 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.6.106"?>
+<Objects>
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Package.pkg"
+    LogicalPath=""
+    Type="Package.ParentUnknown"
+    LastWriteTime="133757000160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Temp\Includes\AS_TempDecl\MpComponents.var"
+    LogicalPath="MpComponents.var"
+    Type="File"
+    LastWriteTime="133935964195418668"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Global.typ"
+    LogicalPath="Global.typ"
+    Type="File"
+    LastWriteTime="133732768840000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Global.var"
+    LogicalPath="Global.var"
+    Type="File"
+    LastWriteTime="133764973820000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\Package.pkg"
+    LogicalPath="Libraries"
+    Type="Package"
+    LastWriteTime="133763037640000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\operator\binary.lby"
+    LogicalPath="Libraries.operator"
+    Type="Library"
+    LastWriteTime="133573205480000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\operator\operator.fun"
+    LogicalPath="Libraries.operator.operator.fun"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\operator\operator.typ"
+    LogicalPath="Libraries.operator.operator.typ"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\operator\operator.var"
+    LogicalPath="Libraries.operator.operator.var"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\runtime\binary.lby"
+    LogicalPath="Libraries.runtime"
+    Type="Library"
+    LastWriteTime="133573205480000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\runtime\runtime.fun"
+    LogicalPath="Libraries.runtime.runtime.fun"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\runtime\runtime.typ"
+    LogicalPath="Libraries.runtime.runtime.typ"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\runtime\runtime.var"
+    LogicalPath="Libraries.runtime.runtime.var"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\astime\binary.lby"
+    LogicalPath="Libraries.astime"
+    Type="Library"
+    LastWriteTime="133573205480000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\astime\astime.fun"
+    LogicalPath="Libraries.astime.astime.fun"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\astime\astime.typ"
+    LogicalPath="Libraries.astime.astime.typ"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\astime\astime.var"
+    LogicalPath="Libraries.astime.astime.var"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\AsIecCon\binary.lby"
+    LogicalPath="Libraries.AsIecCon"
+    Type="Library"
+    LastWriteTime="133573205480000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\AsIecCon\AsIecCon.fun"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.fun"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\AsIecCon\AsIecCon.typ"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.typ"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\AsIecCon\AsIecCon.var"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.var"
+    Type="File"
+    LastWriteTime="133573205480000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpData\Binary.lby"
+    LogicalPath="Libraries.MpData"
+    Type="Library"
+    LastWriteTime="133762938560000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpData\MpData.typ"
+    LogicalPath="Libraries.MpData.MpData.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpData\MpDataError.typ"
+    LogicalPath="Libraries.MpData.MpDataError.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpData\MpDataAlarm.typ"
+    LogicalPath="Libraries.MpData.MpDataAlarm.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpData\MpData.fun"
+    LogicalPath="Libraries.MpData.MpData.fun"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\FileIO\binary.lby"
+    LogicalPath="Libraries.FileIO"
+    Type="Library"
+    LastWriteTime="133762938560000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\FileIO\FileIO.fun"
+    LogicalPath="Libraries.FileIO.FileIO.fun"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\FileIO\FileIO.typ"
+    LogicalPath="Libraries.FileIO.FileIO.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\FileIO\FileIO.var"
+    LogicalPath="Libraries.FileIO.FileIO.var"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\DataObj\binary.lby"
+    LogicalPath="Libraries.DataObj"
+    Type="Library"
+    LastWriteTime="133762938560000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\DataObj\DataObj.fun"
+    LogicalPath="Libraries.DataObj.DataObj.fun"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\DataObj\DataObj.typ"
+    LogicalPath="Libraries.DataObj.DataObj.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\DataObj\DataObj.var"
+    LogicalPath="Libraries.DataObj.DataObj.var"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpBase\Binary.lby"
+    LogicalPath="Libraries.MpBase"
+    Type="Library"
+    LastWriteTime="133762938560000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpBase\MpBase.var"
+    LogicalPath="Libraries.MpBase.MpBase.var"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpBase\MpBase.typ"
+    LogicalPath="Libraries.MpBase.MpBase.typ"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpBase\MpBase.fun"
+    LogicalPath="Libraries.MpBase.MpBase.fun"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\MpBase\Common_EventLog.tmx"
+    LogicalPath="Libraries.MpBase.Common_EventLog.tmx"
+    Type="File"
+    LastWriteTime="133762938560000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\standard\binary.lby"
+    LogicalPath="Libraries.standard"
+    Type="Library"
+    LastWriteTime="133763037640000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\standard\standard.fun"
+    LogicalPath="Libraries.standard.standard.fun"
+    Type="File"
+    LastWriteTime="133763037640000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\standard\standard.typ"
+    LogicalPath="Libraries.standard.standard.typ"
+    Type="File"
+    LastWriteTime="133763037640000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Libraries\standard\standard.var"
+    LogicalPath="Libraries.standard.standard.var"
+    Type="File"
+    LastWriteTime="133763037640000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\IEC.prg"
+    LogicalPath="Program"
+    Type="Program"
+    LastWriteTime="133732793140000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\Cyclic.st"
+    LogicalPath="Program.Cyclic.st"
+    Type="File"
+    LastWriteTime="133939261836229015"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\Init.st"
+    LogicalPath="Program.Init.st"
+    Type="File"
+    LastWriteTime="133935662160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\Exit.st"
+    LogicalPath="Program.Exit.st"
+    Type="File"
+    LastWriteTime="133732793140000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\Types.typ"
+    LogicalPath="Program.Types.typ"
+    Type="File"
+    LastWriteTime="133732793140000000"
+    Private="true" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program\Variables.var"
+    LogicalPath="Program.Variables.var"
+    Type="File"
+    LastWriteTime="133935646940000000"
+    Private="true" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program1\IEC.prg"
+    LogicalPath="Program1"
+    Type="Program"
+    LastWriteTime="133732808160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program1\Main.st"
+    LogicalPath="Program1.Main.st"
+    Type="File"
+    LastWriteTime="133766539420000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program1\Types.typ"
+    LogicalPath="Program1.Types.typ"
+    Type="File"
+    LastWriteTime="133732808160000000"
+    Private="true" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\Program1\Variables.var"
+    LogicalPath="Program1.Variables.var"
+    Type="File"
+    LastWriteTime="133766538960000000"
+    Private="true" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Package.pkg"
+    LogicalPath="mappView"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Layouts\Package.pkg"
+    LogicalPath="mappView.Layouts"
+    Type="Package"
+    LastWriteTime="133732851520000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Layouts\Layout.layout"
+    LogicalPath="mappView.Layouts.Layout.layout"
+    Type="File"
+    LastWriteTime="133765669920000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Layouts\Landscape16_9.layout"
+    LogicalPath="mappView.Layouts.Landscape16_9.layout"
+    Type="File"
+    LastWriteTime="133732851500000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Layouts\Mobile4_3.layout"
+    LogicalPath="mappView.Layouts.Mobile4_3.layout"
+    Type="File"
+    LastWriteTime="133732851520000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Widgets\Package.pkg"
+    LogicalPath="mappView.Widgets"
+    Type="Package"
+    LastWriteTime="133732826380000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Package.pkg"
+    LogicalPath="mappView.Resources"
+    Type="Package"
+    LastWriteTime="133732826380000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Texts\Package.pkg"
+    LogicalPath="mappView.Resources.Texts"
+    Type="Package"
+    LastWriteTime="133732826380000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Snippets\Package.pkg"
+    LogicalPath="mappView.Resources.Snippets"
+    Type="Package"
+    LastWriteTime="133732826380000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Themes\Package.pkg"
+    LogicalPath="mappView.Resources.Themes"
+    Type="Package"
+    LastWriteTime="133732826380000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Media\Package.pkg"
+    LogicalPath="mappView.Resources.Media"
+    Type="Package"
+    LastWriteTime="133765439320000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Resources\Media\1731843477181.png"
+    LogicalPath="mappView.Resources.Media.1731843477181.png"
+    Type="File"
+    LastWriteTime="133765439320000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Package.pkg"
+    LogicalPath="mappView.Visualization"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages"
+    Type="Package"
+    LastWriteTime="133936029715337482" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\AreaContents\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.AreaContents"
+    Type="Package"
+    LastWriteTime="133732831160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\AreaContents\Nav.content"
+    LogicalPath="mappView.Visualization.Pages.AreaContents.Nav.content"
+    Type="File"
+    LastWriteTime="133937336543833159"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageA\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.PageA"
+    Type="Package"
+    LastWriteTime="133764899160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageA\PageA.page"
+    LogicalPath="mappView.Visualization.Pages.PageA.PageA.page"
+    Type="File"
+    LastWriteTime="133732840180000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageA\content_A.content"
+    LogicalPath="mappView.Visualization.Pages.PageA.content_A.content"
+    Type="File"
+    LastWriteTime="133935890687710330"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\1\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.1"
+    Type="Package"
+    LastWriteTime="133765945200000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\1\PageB.page"
+    LogicalPath="mappView.Visualization.Pages.1.PageB.page"
+    Type="File"
+    LastWriteTime="133935994163075600"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\1\ContentB.content"
+    LogicalPath="mappView.Visualization.Pages.1.ContentB.content"
+    Type="File"
+    LastWriteTime="133940994792469821"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageC\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.PageC"
+    Type="Package"
+    LastWriteTime="133765453780000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageC\PageC.page"
+    LogicalPath="mappView.Visualization.Pages.PageC.PageC.page"
+    Type="File"
+    LastWriteTime="133765458620000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageC\ContentC.content"
+    LogicalPath="mappView.Visualization.Pages.PageC.ContentC.content"
+    Type="File"
+    LastWriteTime="133766369460000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageD\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.PageD"
+    Type="Package"
+    LastWriteTime="133765454540000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageD\PageD.page"
+    LogicalPath="mappView.Visualization.Pages.PageD.PageD.page"
+    Type="File"
+    LastWriteTime="133765458800000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageD\ContentD.content"
+    LogicalPath="mappView.Visualization.Pages.PageD.ContentD.content"
+    Type="File"
+    LastWriteTime="133936035707120631"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageE\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.PageE"
+    Type="Package"
+    LastWriteTime="133765454820000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageE\PageE.page"
+    LogicalPath="mappView.Visualization.Pages.PageE.PageE.page"
+    Type="File"
+    LastWriteTime="133936031195123700"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageE\ContentE.content"
+    LogicalPath="mappView.Visualization.Pages.PageE.ContentE.content"
+    Type="File"
+    LastWriteTime="133765963210000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\Page\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.Page"
+    Type="Package"
+    LastWriteTime="133765949430000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\Page\PageF.page"
+    LogicalPath="mappView.Visualization.Pages.Page.PageF.page"
+    Type="File"
+    LastWriteTime="133765949860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\Page\ContentF.content"
+    LogicalPath="mappView.Visualization.Pages.Page.ContentF.content"
+    Type="File"
+    LastWriteTime="133766619400000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageG\Package.pkg"
+    LogicalPath="mappView.Visualization.Pages.PageG"
+    Type="Package"
+    LastWriteTime="133936030224919511" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageG\PageG.page"
+    LogicalPath="mappView.Visualization.Pages.PageG.PageG.page"
+    Type="File"
+    LastWriteTime="133936035867906020"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Pages\PageG\Content.content"
+    LogicalPath="mappView.Visualization.Pages.PageG.Content.content"
+    Type="File"
+    LastWriteTime="133936037764874270"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Variables\Package.pkg"
+    LogicalPath="mappView.Visualization.Variables"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Expressions\Package.pkg"
+    LogicalPath="mappView.Visualization.Expressions"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Layouts\Package.pkg"
+    LogicalPath="mappView.Visualization.Layouts"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Dialogs\Package.pkg"
+    LogicalPath="mappView.Visualization.Dialogs"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Dialogs\AreaContents\Package.pkg"
+    LogicalPath="mappView.Visualization.Dialogs.AreaContents"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Resources\Package.pkg"
+    LogicalPath="mappView.Visualization.Resources"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Resources\Texts\Package.pkg"
+    LogicalPath="mappView.Visualization.Resources.Texts"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\mappView\Visualization\Resources\Snippets\Package.pkg"
+    LogicalPath="mappView.Visualization.Resources.Snippets"
+    Type="Package"
+    LastWriteTime="133732827260000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTBasics\binary.lby"
+    LogicalPath="MTBasics"
+    Type="Library"
+    LastWriteTime="133757000160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTBasics\MTBasics.fun"
+    LogicalPath="MTBasics.MTBasics.fun"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTBasics\MTBasics.typ"
+    LogicalPath="MTBasics.MTBasics.typ"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTBasics\MTBasics.var"
+    LogicalPath="MTBasics.MTBasics.var"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\brsystem\binary.lby"
+    LogicalPath="brsystem"
+    Type="Library"
+    LastWriteTime="133757000160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\brsystem\brsystem.fun"
+    LogicalPath="brsystem.brsystem.fun"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\brsystem\brsystem.typ"
+    LogicalPath="brsystem.brsystem.typ"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\brsystem\brsystem.var"
+    LogicalPath="brsystem.brsystem.var"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\sys_lib\binary.lby"
+    LogicalPath="sys_lib"
+    Type="Library"
+    LastWriteTime="133757000160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\sys_lib\sys_lib.fun"
+    LogicalPath="sys_lib.sys_lib.fun"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\sys_lib\sys_lib.typ"
+    LogicalPath="sys_lib.sys_lib.typ"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\sys_lib\sys_lib.var"
+    LogicalPath="sys_lib.sys_lib.var"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTTypes\binary.lby"
+    LogicalPath="MTTypes"
+    Type="Library"
+    LastWriteTime="133757000160000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTTypes\MTTypes.typ"
+    LogicalPath="MTTypes.MTTypes.typ"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Logical\MTTypes\MTTypes.var"
+    LogicalPath="MTTypes.MTTypes.var"
+    Type="File"
+    LastWriteTime="133757000160000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\Config.pkg"
+    LogicalPath="Config1"
+    Type="Configuration.ParentUnknown"
+    LastWriteTime="133732768920000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\Hardware.hw"
+    LogicalPath="Config1.Hardware.hw"
+    Type="File"
+    LastWriteTime="133939298432012705"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\Hardware.hwl"
+    LogicalPath="Config1.Hardware.hwl"
+    Type="File"
+    LastWriteTime="133939405901635393"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Cpu.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000"
+    Type="Cpu"
+    LastWriteTime="133941061946910385" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Cpu.sw"
+    LogicalPath="Config1.5PPC3100_KBU1_000.Cpu.sw"
+    Type="File"
+    LastWriteTime="133763037640000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Cpu.per"
+    LogicalPath="Config1.5PPC3100_KBU1_000.Cpu.per"
+    Type="File"
+    LastWriteTime="133732768860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\IoMap.iom"
+    LogicalPath="Config1.5PPC3100_KBU1_000.IoMap.iom"
+    Type="File"
+    LastWriteTime="133764973960000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\PvMap.vvm"
+    LogicalPath="Config1.5PPC3100_KBU1_000.PvMap.vvm"
+    Type="File"
+    LastWriteTime="133732768860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Connectivity\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.Connectivity"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Connectivity\OpcUA\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.Connectivity.OpcUA"
+    Type="Package"
+    LastWriteTime="133732855440000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\Connectivity\OpcUA\OpcUaMap.uad"
+    LogicalPath="Config1.5PPC3100_KBU1_000.Connectivity.OpcUA.OpcUaMap.uad"
+    Type="File"
+    LastWriteTime="133935973654430806"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\TextSystem\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.TextSystem"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\UnitSystem\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.UnitSystem"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\UserRoleSystem\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.UserRoleSystem"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\UserRoleSystem\Role.role"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.UserRoleSystem.Role.role"
+    Type="File"
+    LastWriteTime="133732768860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\UserRoleSystem\User.user"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.UserRoleSystem.User.user"
+    Type="File"
+    LastWriteTime="133732768860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\OwnCertificates\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.OwnCertificates"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\OwnCertificates\Certificates\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.OwnCertificates.Certificates"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\OwnCertificates\PrivateKeys\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.OwnCertificates.PrivateKeys"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\ThirdPartyCertificates\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.ThirdPartyCertificates"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\ThirdPartyCertificates\SoftwareCertificates\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.ThirdPartyCertificates.SoftwareCertificates"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\CertificateRevocationLists\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.CertificateRevocationLists"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\CertificateStore\CertificateSigningRequests\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.CertificateStore.CertificateSigningRequests"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\TransportLayerSecurity\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.TransportLayerSecurity"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\Firewall\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.Firewall"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\AccessAndSecurity\Firewall\Rules.firewallRules"
+    LogicalPath="Config1.5PPC3100_KBU1_000.AccessAndSecurity.Firewall.Rules.firewallRules"
+    Type="File"
+    LastWriteTime="133732768860000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappControl\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappControl"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappMotion\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappMotion"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappServices\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappServices"
+    Type="Package"
+    LastWriteTime="133762938540000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappServices\Config.mpdatarecorder"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappServices.Config.mpdatarecorder"
+    Type="File"
+    LastWriteTime="133762938540000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappSafety\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappSafety"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappSafety\SafeApplication\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappSafety.SafeApplication"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappSafety\SafeCommissioning\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappSafety.SafeCommissioning"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView"
+    Type="Package"
+    LastWriteTime="133936033294676506" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\Visualizat.vis"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.Visualizat.vis"
+    Type="File"
+    LastWriteTime="133936035867922997"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\Config.mappviewcfg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.Config.mappviewcfg"
+    Type="File"
+    LastWriteTime="133939335127268447"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_B.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_B.binding"
+    Type="File"
+    LastWriteTime="133940994792315396"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_A.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_A.binding"
+    Type="File"
+    LastWriteTime="133765858390000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_C.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_C.binding"
+    Type="File"
+    LastWriteTime="133765685200000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_D.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_D.binding"
+    Type="File"
+    LastWriteTime="133936035707200760"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_E.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_E.binding"
+    Type="File"
+    LastWriteTime="133765860580000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_F.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_F.binding"
+    Type="File"
+    LastWriteTime="133766619400000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappView\content_1.binding"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappView.content_1.binding"
+    Type="File"
+    LastWriteTime="133936037764883771"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappVision\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappVision"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\mappCockpit\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.mappCockpit"
+    Type="Package"
+    LastWriteTime="133732768860000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM"
+    Type="Package"
+    LastWriteTime="133732778080000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1"
+    Type="Package"
+    LastWriteTime="133732778080000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1.dtm"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1.dtm"
+    Type="File"
+    LastWriteTime="133732778080000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1_IF1\Package.pkg"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1_IF1"
+    Type="Package"
+    LastWriteTime="133732778080000000" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1_IF1\X20IF10E3_1_IF1.dtmdre"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1_IF1.X20IF10E3_1_IF1.dtmdre"
+    Type="File"
+    LastWriteTime="133732778080000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1_IF1\X20IF10E3_1_IF1.dtmdra"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1_IF1.X20IF10E3_1_IF1.dtmdra"
+    Type="File"
+    LastWriteTime="133732778080000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1_IF1\X20IF10E3_1_IF1.dtmtre"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1_IF1.X20IF10E3_1_IF1.dtmtre"
+    Type="File"
+    LastWriteTime="133732778080000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\5PPC3100_KBU1_000\DTM\X20IF10E3_1\X20IF10E3_1_IF1\X20IF10E3_1_IF1.dtmdri"
+    LogicalPath="Config1.5PPC3100_KBU1_000.DTM.X20IF10E3_1.X20IF10E3_1_IF1.X20IF10E3_1_IF1.dtmdri"
+    Type="File"
+    LastWriteTime="133732778080000000"
+    Private="false" />
+  <Object
+    Path="D:\Desktop\shixi\XXXXXXX\Physical\Config1\Hardware.jpg"
+    LogicalPath="Config1.Hardware.jpg"
+    Type="File"
+    LastWriteTime="133939405902185368"
+    Private="false" />
+</Objects>

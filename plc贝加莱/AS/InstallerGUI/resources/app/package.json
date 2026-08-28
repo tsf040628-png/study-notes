@@ -1,0 +1,22 @@
+{
+  "name": "br-sdk-installer",
+  "version": "1.0.0",
+  "description": "B&R Automation Studio Installer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "repository": "https://github.com/electron/electron-quick-start",
+  "author": "B&R Industrial Automation GmbH",
+  "license": "Proprietary",
+  "devDependencies": {
+    "electron": "^5.0.0",
+    "electron-packager": "^13.1.1",
+    "electron-rebuild": "^1.8.5"
+  },
+  "dependencies": {
+    "custom-electron-titlebar": "^3.0.8",
+    "electron-sudo": "^4.0.12",
+    "sudo-prompt": "^8.2.5"
+  }
+}

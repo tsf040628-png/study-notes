@@ -1,0 +1,486 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        04/28/2018  19:46:14  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE main.obj, gForceAdapter.obj TO usart
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  gForceAdapter.obj (GFORCEADAPTER)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?CLDOPTR)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  usart (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0001H     UNIT         ?DT?GFORCEADAPTER
+                    0009H     0007H                  *** GAP ***
+            REG     0010H     0008H     ABSOLUTE     "REG BANK 2"
+                    0018H     0008H                  *** GAP ***
+            BIT     0020H.0   0000H.4   UNIT         ?BI?MAIN
+                    0020H.4   0000H.4                *** GAP ***
+            DATA    0021H     003BH     UNIT         ?DT?MAIN
+            IDATA   005CH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     0010H     UNIT         ?PR?TIME0_INIT?MAIN
+                    001EH     0005H                  *** GAP ***
+            CODE    0023H     0003H     ABSOLUTE     
+            CODE    0026H     0123H     UNIT         ?PR?SERIAL_IRQHANDLER?MAIN
+            CODE    0149H     00DDH     UNIT         ?PR?MAIN?MAIN
+            CODE    0226H     008CH     UNIT         ?C_C51STARTUP
+            CODE    02B2H     002DH     UNIT         ?C?LIB_CODE
+            CODE    02DFH     002BH     UNIT         ?PR?_WHISTLE?MAIN
+            CODE    030AH     0028H     UNIT         ?PR?TIMER0?MAIN
+            CODE    0332H     0024H     UNIT         ?PR?_DELAY?MAIN
+            CODE    0356H     0024H     UNIT         ?PR?_COLOR_LED?MAIN
+            CODE    037AH     0020H     UNIT         ?C_INITSEG
+            CODE    039AH     001EH     UNIT         ?PR?PWM_OUT_LEFT_MOTOR?MAIN
+            CODE    03B8H     001EH     UNIT         ?PR?PWM_OUT_RIGHT_MOTOR?MAIN
+            CODE    03D6H     001CH     UNIT         ?PR?_GFORCEADAPTER?GFORCEADAPTER
+            CODE    03F2H     0017H     UNIT         ?PR?USARTCONFIGURATION?MAIN
+            CODE    0409H     000EH     UNIT         ?PR?_LEFT?MAIN
+            CODE    0417H     000EH     UNIT         ?PR?_RIGHT?MAIN
+            CODE    0425H     000DH     UNIT         ?PR?_RUN?MAIN
+            CODE    0432H     000DH     UNIT         ?PR?_BACK?MAIN
+            CODE    043FH     0009H     UNIT         ?PR?BRAKE?MAIN
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 2
+
+
+
+
+OVERLAY MAP OF MODULE:   usart (MAIN)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?PR?TIMER0?MAIN
+  +--> ?PR?PWM_OUT_LEFT_MOTOR?MAIN
+  +--> ?PR?PWM_OUT_RIGHT_MOTOR?MAIN
+
+*** NEW ROOT ***************************************************
+
+?PR?SERIAL_IRQHANDLER?MAIN
+  +--> ?PR?_GFORCEADAPTER?GFORCEADAPTER
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?TIME0_INIT?MAIN
+  +--> ?PR?USARTCONFIGURATION?MAIN
+  +--> ?PR?BRAKE?MAIN
+  +--> ?PR?_BACK?MAIN
+  +--> ?PR?_RUN?MAIN
+  +--> ?PR?_LEFT?MAIN
+  +--> ?PR?_RIGHT?MAIN
+  +--> ?PR?_COLOR_LED?MAIN
+  +--> ?PR?_WHISTLE?MAIN
+
+?PR?_WHISTLE?MAIN
+  +--> ?PR?_DELAY?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  usart (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:00B4H         PUBLIC        P4M0
+  D:00A0H         PUBLIC        P2
+  D:00B3H         PUBLIC        P4M1
+  B:0020H.0       PUBLIC        newLineReceived
+  D:00C0H         PUBLIC        P4
+  C:02DFH         PUBLIC        _whistle
+  B:00A8H.7       PUBLIC        EA
+  C:043FH         PUBLIC        brake
+  B:00C0H.3       PUBLIC        LED_R
+  D:0023H         PUBLIC        pwm_val_left
+  B:00A0H.3       PUBLIC        Right_motor_back
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 3
+
+
+  D:00A8H         PUBLIC        IE
+  C:0338H         PUBLIC        _delay
+  C:0432H         PUBLIC        _back
+  C:0026H         PUBLIC        serial_IRQHandler
+  B:00A0H.2       PUBLIC        Left_motor_back
+  B:00A8H.4       PUBLIC        ES
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  D:0024H         PUBLIC        Len
+  C:0417H         PUBLIC        _right
+  D:00D8H         PUBLIC        CCON
+  B:00A0H.7       PUBLIC        buzzer
+  C:0149H         PUBLIC        main
+  C:03B8H         PUBLIC        pwm_out_right_motor
+  C:0409H         PUBLIC        _left
+  D:0026H         PUBLIC        inputString
+  D:00BBH         PUBLIC        P4SW
+  D:0099H         PUBLIC        SBUF
+  D:0087H         PUBLIC        PCON
+  C:039AH         PUBLIC        pwm_out_left_motor
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:0356H         PUBLIC        _color_led
+  D:008EH         PUBLIC        AUXR
+  B:00A8H.1       PUBLIC        ET0
+  B:00A0H.5       PUBLIC        Right_motor_pwm
+  D:008CH         PUBLIC        TH0
+  B:00A0H.4       PUBLIC        Right_motor_go
+  D:008AH         PUBLIC        TL0
+  B:0020H.1       PUBLIC        startBit
+  C:030AH         PUBLIC        timer0
+  B:0020H.2       PUBLIC        Right_PWM_ON
+  C:0425H         PUBLIC        _run
+  B:0088H.4       PUBLIC        TR0
+  B:00A0H.0       PUBLIC        Left_motor_pwm
+  B:00A0H.1       PUBLIC        Left_motor_go
+  B:0020H.3       PUBLIC        Left_PWM_ON
+  D:009CH         PUBLIC        BRT
+  D:0058H         PUBLIC        push_val_right
+  D:0059H         PUBLIC        CarSpeedControl
+  C:03F2H         PUBLIC        UsartConfiguration
+  D:005AH         PUBLIC        push_val_left
+  C:000EH         PUBLIC        TIME0_init
+  B:00C0H.4       PUBLIC        LED_B
+  D:00D0H         PUBLIC        PSW
+  D:005BH         PUBLIC        pwm_val_right
+  B:00C0H.5       PUBLIC        LED_G
+  -------         PROC          TIME0_INIT
+  C:000EH         LINE#         65
+  C:000EH         LINE#         66
+  C:000EH         LINE#         67
+  C:0011H         LINE#         68
+  C:0014H         LINE#         69
+  C:0017H         LINE#         70
+  C:0019H         LINE#         71
+  C:001BH         LINE#         72
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 4
+
+
+  C:001DH         LINE#         73
+  -------         ENDPROC       TIME0_INIT
+  -------         PROC          USARTCONFIGURATION
+  C:03F2H         LINE#         88
+  C:03F2H         LINE#         89
+  C:03F2H         LINE#         90
+  C:03F5H         LINE#         91
+  C:03F8H         LINE#         92
+  C:03FBH         LINE#         93
+  C:03FEH         LINE#         94
+  C:0401H         LINE#         95
+  C:0404H         LINE#         96
+  C:0406H         LINE#         97
+  C:0408H         LINE#         98
+  -------         ENDPROC       USARTCONFIGURATION
+  -------         PROC          _RUN
+  D:0007H         SYMBOL        v_Carspeed
+  C:0425H         LINE#         110
+  C:0425H         LINE#         111
+  C:0425H         LINE#         113
+  C:0427H         LINE#         114
+  C:0429H         LINE#         116
+  C:042BH         LINE#         119
+  C:042DH         LINE#         120
+  C:042FH         LINE#         122
+  C:0431H         LINE#         125
+  -------         ENDPROC       _RUN
+  -------         PROC          BRAKE
+  C:043FH         LINE#         137
+  C:043FH         LINE#         138
+  C:043FH         LINE#         140
+  C:0441H         LINE#         141
+  C:0443H         LINE#         144
+  C:0445H         LINE#         145
+  C:0447H         LINE#         148
+  -------         ENDPROC       BRAKE
+  -------         PROC          _LEFT
+  D:0007H         SYMBOL        v_Carspeed
+  C:0409H         LINE#         160
+  C:0409H         LINE#         161
+  C:0409H         LINE#         163
+  C:040BH         LINE#         164
+  C:040DH         LINE#         166
+  C:0410H         LINE#         169
+  C:0412H         LINE#         170
+  C:0414H         LINE#         172
+  C:0416H         LINE#         175
+  -------         ENDPROC       _LEFT
+  -------         PROC          _RIGHT
+  D:0007H         SYMBOL        v_Carspeed
+  C:0417H         LINE#         187
+  C:0417H         LINE#         188
+  C:0417H         LINE#         190
+  C:0419H         LINE#         191
+  C:041BH         LINE#         193
+  C:041DH         LINE#         196
+  C:041FH         LINE#         197
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 5
+
+
+  C:0421H         LINE#         199
+  C:0424H         LINE#         202
+  -------         ENDPROC       _RIGHT
+  -------         PROC          _BACK
+  D:0007H         SYMBOL        v_Carspeed
+  C:0432H         LINE#         214
+  C:0432H         LINE#         215
+  C:0432H         LINE#         217
+  C:0434H         LINE#         218
+  C:0436H         LINE#         220
+  C:0438H         LINE#         223
+  C:043AH         LINE#         224
+  C:043CH         LINE#         226
+  C:043EH         LINE#         229
+  -------         ENDPROC       _BACK
+  -------         PROC          L?0081
+  -------         ENDPROC       L?0081
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0006H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0338H         LINE#         240
+  C:0338H         LINE#         241
+  C:0338H         LINE#         243
+  C:0341H         LINE#         244
+  C:0355H         LINE#         245
+  -------         ENDPROC       _DELAY
+  -------         PROC          _WHISTLE
+  D:0007H         SYMBOL        beepflag
+  C:02DFH         LINE#         257
+  C:02DFH         LINE#         258
+  C:02DFH         LINE#         259
+  C:02E2H         LINE#         260
+  C:02E2H         LINE#         261
+  C:02E2H         LINE#         262
+  C:02E5H         LINE#         263
+  C:02E7H         LINE#         264
+  C:02EEH         LINE#         266
+  C:02F0H         LINE#         267
+  C:02F7H         LINE#         268
+  C:02F9H         LINE#         269
+  C:02FBH         LINE#         270
+  C:02FDH         LINE#         272
+  C:02FDH         LINE#         273
+  C:02FDH         LINE#         274
+  C:0300H         LINE#         275
+  C:0302H         LINE#         276
+  C:0309H         LINE#         277
+  C:0309H         LINE#         279
+  -------         ENDPROC       _WHISTLE
+  -------         PROC          _COLOR_LED
+  D:0006H         SYMBOL        v_iRed
+  D:0004H         SYMBOL        v_iGreen
+  D:0002H         SYMBOL        v_iBlue
+  C:0356H         LINE#         292
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 6
+
+
+  C:0356H         LINE#         293
+  C:0356H         LINE#         295
+  C:0362H         LINE#         298
+  C:036EH         LINE#         301
+  C:0379H         LINE#         302
+  -------         ENDPROC       _COLOR_LED
+  -------         PROC          TIMER0
+  C:030AH         LINE#         314
+  C:0317H         LINE#         316
+  C:031AH         LINE#         317
+  C:031DH         LINE#         318
+  C:031FH         LINE#         319
+  C:0321H         LINE#         320
+  C:0324H         LINE#         321
+  C:0327H         LINE#         322
+  -------         ENDPROC       TIMER0
+  -------         PROC          PWM_OUT_LEFT_MOTOR
+  C:039AH         LINE#         333
+  C:039AH         LINE#         334
+  C:039AH         LINE#         335
+  C:039DH         LINE#         336
+  C:039DH         LINE#         337
+  C:03A4H         LINE#         338
+  C:03A4H         LINE#         339
+  C:03A6H         LINE#         340
+  C:03A8H         LINE#         342
+  C:03A8H         LINE#         343
+  C:03AAH         LINE#         344
+  C:03AAH         LINE#         345
+  C:03B1H         LINE#         346
+  C:03B4H         LINE#         347
+  C:03B5H         LINE#         349
+  C:03B5H         LINE#         350
+  C:03B7H         LINE#         351
+  C:03B7H         LINE#         352
+  -------         ENDPROC       PWM_OUT_LEFT_MOTOR
+  -------         PROC          PWM_OUT_RIGHT_MOTOR
+  C:03B8H         LINE#         363
+  C:03B8H         LINE#         364
+  C:03B8H         LINE#         365
+  C:03BBH         LINE#         366
+  C:03BBH         LINE#         367
+  C:03C2H         LINE#         368
+  C:03C2H         LINE#         369
+  C:03C4H         LINE#         370
+  C:03C6H         LINE#         372
+  C:03C6H         LINE#         373
+  C:03C8H         LINE#         374
+  C:03C8H         LINE#         375
+  C:03CFH         LINE#         376
+  C:03D2H         LINE#         377
+  C:03D3H         LINE#         379
+  C:03D3H         LINE#         380
+  C:03D5H         LINE#         381
+  C:03D5H         LINE#         382
+  -------         ENDPROC       PWM_OUT_RIGHT_MOTOR
+  -------         PROC          MAIN
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 7
+
+
+  C:0149H         LINE#         393
+  C:0149H         LINE#         394
+  C:0149H         LINE#         395
+  C:014CH         LINE#         396
+  C:014FH         LINE#         399
+  C:0152H         LINE#         400
+  C:0155H         LINE#         401
+  C:0158H         LINE#         404
+  C:015BH         LINE#         405
+  C:015EH         LINE#         406
+  C:0161H         LINE#         408
+  C:0164H         LINE#         409
+  C:0167H         LINE#         410
+  C:016AH         LINE#         413
+  C:016CH         LINE#         414
+  C:016EH         LINE#         415
+  C:0170H         LINE#         417
+  C:0170H         LINE#         418
+  C:0170H         LINE#         419
+  C:019AH         LINE#         420
+  C:019AH         LINE#         421
+  C:01A2H         LINE#         422
+  C:01B0H         LINE#         423
+  C:01BEH         LINE#         424
+  C:01CEH         LINE#         425
+  C:01E4H         LINE#         426
+  C:01FDH         LINE#         427
+  C:0216H         LINE#         428
+  -------         ENDPROC       MAIN
+  -------         PROC          SERIAL_IRQHANDLER
+  -------         DO            
+  D:0007H         SYMBOL        date
+  D:0021H         SYMBOL        num
+  -------         ENDDO         
+  C:0026H         LINE#         443
+  C:0043H         LINE#         447
+  C:0049H         LINE#         448
+  C:0049H         LINE#         449
+  C:004BH         LINE#         450
+  C:004DH         LINE#         453
+  C:0056H         LINE#         454
+  C:0056H         LINE#         455
+  C:005DH         LINE#         456
+  C:0068H         LINE#         458
+  C:0068H         LINE#         459
+  C:0073H         LINE#         460
+  C:0073H         LINE#         461
+  C:007AH         LINE#         462
+  C:0085H         LINE#         464
+  C:0085H         LINE#         467
+  C:008DH         LINE#         468
+  C:008DH         LINE#         469
+  C:0095H         LINE#         470
+  C:0095H         LINE#         471
+  C:009CH         LINE#         472
+  C:00A7H         LINE#         474
+  C:00A7H         LINE#         476
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 8
+
+
+  C:00A7H         LINE#         478
+  C:00A9H         LINE#         479
+  C:00B1H         LINE#         481
+  C:00B1H         LINE#         482
+  C:00B1H         LINE#         484
+  C:00B9H         LINE#         485
+  C:00B9H         LINE#         486
+  C:00BFH         LINE#         487
+  C:00C6H         LINE#         488
+  C:00CEH         LINE#         489
+  C:00D2H         LINE#         491
+  C:00D2H         LINE#         493
+  C:00E2H         LINE#         494
+  C:00E2H         LINE#         495
+  C:00E9H         LINE#         496
+  C:00F1H         LINE#         497
+  C:00F1H         LINE#         499
+  C:0102H         LINE#         500
+  C:0102H         LINE#         501
+  C:0104H         LINE#         502
+  C:010AH         LINE#         504
+  C:0113H         LINE#         505
+  C:0113H         LINE#         506
+  C:0120H         LINE#         507
+  C:0120H         LINE#         508
+  C:0126H         LINE#         509
+  C:0128H         LINE#         510
+  C:012EH         LINE#         511
+  C:012EH         LINE#         512
+  C:012EH         LINE#         513
+  -------         ENDPROC       SERIAL_IRQHANDLER
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        GFORCEADAPTER
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:03D6H         PUBLIC        _gForceAdapter
+  D:0008H         PUBLIC        g_enumGesture
+  -------         PROC          _GFORCEADAPTER
+  D:0001H         SYMBOL        Date
+  C:03D6H         LINE#         5
+  C:03D6H         LINE#         6
+  C:03D6H         LINE#         7
+  C:03E0H         LINE#         8
+  C:03E0H         LINE#         9
+  C:03E3H         LINE#         10
+  C:03E5H         LINE#         11
+  C:03E9H         LINE#         12
+  C:03E9H         LINE#         13
+  C:03F1H         LINE#         14
+  C:03F1H         LINE#         15
+  -------         ENDPROC       _GFORCEADAPTER
+  -------         ENDMOD        GFORCEADAPTER
+
+  -------         MODULE        ?C?CLDOPTR
+  C:02B2H         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+BL51 BANKED LINKER/LOCATER V6.22                                                      04/28/2018  19:46:14  PAGE 9
+
+
+Program Size: data=77.4 xdata=0 code=1083
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

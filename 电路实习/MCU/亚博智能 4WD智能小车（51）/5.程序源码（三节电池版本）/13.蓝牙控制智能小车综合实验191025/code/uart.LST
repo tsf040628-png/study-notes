@@ -1,0 +1,603 @@
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE UART
+OBJECT MODULE PLACED IN uart.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE uart.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         uart.c
+   4          * @author       liusen
+   5          * @version      V1.0
+   6          * @date         2017.10.18
+   7          * @brief        串口驱动接收源代码
+   8          * @details      
+   9          * @par History  见如下说明
+  10          *                 
+  11          * version:      liusen_20170717
+  12          */
+  13          
+  14          
+  15          #include "uart.h"
+  16          #include "STC12C5A60S2.H"
+  17          #include <stdio.h>
+  18          #include <intrins.h> // 包含nop等系统函数
+  19          #include <string.h>
+  20          #include <stdlib.h>
+  21          #include "motor.h"
+  22          #include "colorled.h"
+  23          #include "csb.h"
+  24          #include "sensor_test.h"
+  25          
+  26          
+  27          
+  28          //蜂鸣器引脚定义
+  29          sbit buzzer = P2^7;
+  30          
+  31          bit NewLineReceived = 0;       //串口接收完成标志位
+  32          bit StartBit  = 0;             //协议开始标志
+  33          int g_num=0;                               //定义变量
+  34          int g_packnum=0;
+  35          bit g_fanonoff = 0;                        //控制风扇开关
+  36          char InputString[50] = {0};    //用来储存接收到的内容
+  37          char ReturnTemp[50] = {0};     //存储返回值
+  38          unsigned char g_modeSelect = 0;
+  39          
+  40          /*小车运行状态枚举*/
+  41          enum
+  42                  {
+  43                          enSTOP = 0,
+  44                          enRUN,
+  45                          enBACK,
+  46                          enLEFT,
+  47                          enRIGHT,
+  48                          enTLEFT,
+  49                          enTRIGHT
+  50                  }enCarState;
+  51          
+  52          //宏定义
+  53          #define         run_car     '1'//按键前
+  54          #define         back_car    '2'//按键后
+  55          #define         left_car    '3'//按键左
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 2   
+
+  56          #define         right_car   '4'//按键右
+  57          #define         stop_car    '0'//按键停
+  58          
+  59          int g_CarState = enSTOP; //  1前2后3左4右0停止
+  60          
+  61          /**
+  62          * Function       whistle
+  63          * @author        Danny
+  64          * @date          2017.08.16
+  65          * @brief         小车鸣笛
+  66          * @param[in]     void
+  67          * @param[out]    void
+  68          * @retval        void
+  69          * @par History   无
+  70          */
+  71          void whistle()
+  72          {
+  73   1              buzzer=0;              //发声音
+  74   1              delay(100);            //延时100ms
+  75   1              buzzer=1;              //不发声音
+  76   1              delay(1);              //延时1ms
+  77   1      
+  78   1              buzzer=0;
+  79   1              delay(200);
+  80   1              buzzer=1;
+  81   1              delay(2); 
+  82   1      
+  83   1              return;
+  84   1      }
+  85          /**
+  86          * Function       BeepOnOffMode
+  87          * @author        liusen
+  88          * @date          2017.07.20    
+  89          * @brief         模式启动关闭声音
+  90          * @param[in]     void
+  91          * @param[out]    void
+  92          * @retval        void
+  93          * @par History   无
+  94          */
+  95          void BeepOnOffMode(void)
+  96          {
+  97   1              buzzer=0;         //发声音
+  98   1              delay(500);       //延时100ms
+  99   1              buzzer=1;         //不发声音
+ 100   1      }
+ 101          
+ 102          /**
+ 103          * Function       ModeBEEP
+ 104          * @author        liusen
+ 105          * @date          2017.08.17
+ 106          * @brief         模式指示声音
+ 107          * @param[in]     void
+ 108          * @param[out]    void
+ 109          * @retval        void
+ 110          * @par History   无
+ 111          */
+ 112          void ModeBEEP(int mode)
+ 113          {
+ 114   1              int i;
+ 115   1              for (i = 0; i < mode; i++)
+ 116   1              {
+ 117   2                      buzzer=0;        //发声音
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 3   
+
+ 118   2                      delay(50);           //延时50ms
+ 119   2                      buzzer=1;        //不发声音
+ 120   2                      delay(50);           //延时50ms
+ 121   2              }
+ 122   1              delay(100);
+ 123   1              buzzer=1;            //发声音
+ 124   1      }
+ 125          
+ 126          /**
+ 127          * Function       StringFind
+ 128          * @author        Danny
+ 129          * @date          2017.08.16    
+ 130          * @brief         字符串查找
+ 131          * @param[in]     pSrc:源字符串; pDst:查找的字符串; v_iStartPos:源字符串起始位置
+ 132          * @param[out]    void
+ 133          * @retval        void
+ 134          * @par History   无
+ 135          */
+ 136          int StringFind(const char *pSrc, const char *pDst, int v_iStartPos)  
+ 137          {  
+ 138   1              int i, j;  
+ 139   1          for (i = v_iStartPos; pSrc[i]!='\0'; i++)     //判断是否到了源字符串的结束符
+ 140   1          {  
+ 141   2              if(pSrc[i]!=pDst[0])                                      //与所要查找的字符串的第一个字节作比较
+ 142   2                      continue;         
+ 143   2              j = 0;  
+ 144   2              while(pDst[j] !='\0' && pSrc[i+j]!='\0')  //判断是否到了所要查找字符串以及源字符串的结束符
+ 145   2              {  
+ 146   3                  j++;  
+ 147   3                  if(pDst[j]!=pSrc[i+j])  
+ 148   3                  break;  
+ 149   3              }  
+ 150   2              if(pDst[j]=='\0')                                                 //判断是否到了所要查找字符串的结束符
+ 151   2                  return i;  
+ 152   2          }  
+ 153   1          return -1;  
+ 154   1      }
+ 155          
+ 156          /**
+ 157          * Function       serial_data_parse
+ 158          * @author        Danny
+ 159          * @date          2017.08.16
+ 160          * @brief         串口数据解析并指定相应的动作
+ 161          * @param[in]     void
+ 162          * @param[out]    void
+ 163          * @retval        void
+ 164          * @par History   无
+ 165          */
+ 166          void serial_data_parse()
+ 167          {
+ 168   1              /*解析模式切换*/
+ 169   1              //先判断是否是模式选择  
+ 170   1              if(StringFind((const char *)InputString, (const char *)"MODE", 0) > 0 
+ 171   1                      && StringFind((const char *)InputString, (const char *)"4WD", 0) > 0)
+ 172   1              {
+ 173   2                  if (InputString[10] == '0')          //停止模式
+ 174   2                  {
+ 175   3                      brake();
+ 176   3                              g_CarState = enSTOP;
+ 177   3                              g_modeSelect = 0;
+ 178   3                              BeepOnOffMode();                                 //调用控制开关闭声音模式函数
+ 179   3                  }
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 4   
+
+ 180   2                  else
+ 181   2                  {
+ 182   3                              switch (InputString[9])
+ 183   3                              {
+ 184   4                                      case '0': g_modeSelect = 0; ModeBEEP(0); break;
+ 185   4                                      case '1': g_modeSelect = 1; ModeBEEP(1); break;
+ 186   4                                      case '2': g_modeSelect = 2; ModeBEEP(2); break;
+ 187   4                                      case '3': g_modeSelect = 3; ModeBEEP(3); break;
+ 188   4                                      case '4': g_modeSelect = 4; ModeBEEP(4); break;
+ 189   4                                      case '5': g_modeSelect = 5; ModeBEEP(5); break;
+ 190   4                                      case '6': g_modeSelect = 6; ModeBEEP(6); break;
+ 191   4                                      default: g_modeSelect = 0; break;
+ 192   4                              }
+ 193   3                              BeepOnOffMode();                                 //调用控制开关闭声音模式函数
+ 194   3                  }
+ 195   2                  NewLineReceived = 0;  
+ 196   2                      memset(InputString, 0x00, sizeof(InputString));               //清空串口数据
+ 197   2                  return;
+ 198   2              }
+ 199   1      
+ 200   1              //解析蓝牙APP发来的舵机云台的控制指令并执行舵机旋转
+ 201   1              //如:$4WD,PTZ180# 舵机转动到180度
+ 202   1              if (StringFind((const char *)InputString, (const char *)"PTZ", 0) > 0)
+ 203   1              {
+ 204   2                      int m_kp, i, ii;
+ 205   2              
+ 206   2              //寻找以PTZ开头,#结束中间的字符
+ 207   2                      i = StringFind((const char *)InputString, (const char *)"PTZ", 0); //查找到字符串"PTZ"的位置赋值给i
+ 208   2                      ii = StringFind((const char *)InputString, (const char *)"#", i);  //查找到字符串"#"的位置赋值给ii
+ 209   2                      if (ii > i)                                                                                                                //判断ii与i的关系大小
+ 210   2                      {
+ 211   3                              char m_skp[5] = {0};
+ 212   3                              memcpy(m_skp, InputString + i + 3, ii - i -3);
+ 213   3                              //从InputString + i + 3所指的内存地址的起始位置开始拷贝(ii-i-3)个字节到m_skp所指的内存地址的起始位置中
+ 214   3                              m_kp = atoi(m_skp);                                   //将找到的字符串m_skp转换成整形数赋值给m_kp
+ 215   3      
+ 216   3                              servo_appointed_detection(180 - m_kp);                //转动到指定角度m_kp
+ 217   3                              NewLineReceived = 0;  
+ 218   3                              memset(InputString, 0x00, sizeof(InputString));       //清空串口数据
+ 219   3                              return;
+ 220   3                      }
+ 221   2              }
+ 222   1      
+ 223   1          //解析蓝牙APP发来的七彩探照灯指令并点亮相应的颜色
+ 224   1          //如:$4WD,CLR255,CLG000,CLB000# 七彩灯亮红色
+ 225   1              if (StringFind((const char *)InputString, (const char *)"CLR", 0) > 0) //判断是否查找到了字符串"CLR"
+ 226   1              {
+ 227   2                      int m_kp, i, ii, red, green, blue;                                                                 //定义变量
+ 228   2                      char m_skp[5] = {0};
+ 229   2      
+ 230   2                      //寻找以CLR开头,,结束中间的字符                                                                                    //定义数组存放数据
+ 231   2                      i = StringFind((const char *)InputString, (const char *)"CLR", 0); //查找到字符串"CLR"的位置赋值给i
+ 232   2                      ii = StringFind((const char *)InputString, (const char *)",", i);  //查找到字符串","的位置赋值给ii
+ 233   2                      if (ii > i)                                                                                                                //判断ii与i的关系大小
+ 234   2                      {                       
+ 235   3                              memcpy(m_skp, InputString + i + 3, ii - i -3);  
+ 236   3                              //从InputString + i + 3所指的内存地址的起始位置开始拷贝(ii-i-3)个字节到m_skp所指的内存地址的起始位置中
+ 237   3                              m_kp = atoi(m_skp);                                                                                        //将找到的字符串m_skp转换成整形数赋值给m_kp
+ 238   3                              red = m_kp;
+ 239   3                      }
+ 240   2      
+ 241   2                      //寻找以CLG开头,,结束中间的字符
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 5   
+
+ 242   2                      i = StringFind((const char *)InputString, (const char *)"CLG", 0); //查找到字符串"CLG"的位置赋值给i
+ 243   2                      ii = StringFind((const char *)InputString, (const char *)",", i);  //查找到字符串","的位置赋值给ii
+ 244   2                      if (ii > i)                                                                                                                //判断ii与i的关系大小
+ 245   2                      {
+ 246   3                              memset(m_skp, 0x00, sizeof(m_skp));                                                        //清空m_skp中的数据
+ 247   3                              memcpy(m_skp, InputString + i + 3, ii - i -3);
+ 248   3                              //从InputString + i + 3所指的内存地址的起始位置开始拷贝(ii-i-3)个字节到m_skp所指的内存地址的起始位置中
+ 249   3                              m_kp = atoi(m_skp);                                                                                        //将找到的字符串m_skp转换成整形数赋值给m_kp
+ 250   3                              green = m_kp;
+ 251   3                      }
+ 252   2      
+ 253   2                      //寻找以CLB开头,#结束中间的字符
+ 254   2                      i = StringFind((const char *)InputString, (const char *)"CLB", 0); //查找到字符串"CLB"的位置赋值给i
+ 255   2                      ii = StringFind((const char *)InputString, (const char *)"#", i);  //查找到字符串","的位置赋值给ii
+ 256   2                      if (ii > i)                                                                                                                //判断ii与i的关系大小
+ 257   2                      {
+ 258   3                              memset(m_skp, 0x00, sizeof(m_skp));                                                        //清空m_skp中的数据
+ 259   3                              memcpy(m_skp, InputString + i + 3, ii - i -3);
+ 260   3                              //从InputString + i + 3所指的内存地址的起始位置开始拷贝(ii-i-3)个字节到m_skp所指的内存地址的起始位置中
+ 261   3                              m_kp = atoi(m_skp);                                                                                        //将找到的字符串m_skp转换成整形数赋值给m_kp
+ 262   3                              blue = m_kp;
+ 263   3                              //sprintf(ReturnTemp, "%d", green);
+ 264   3                              //uart_send_string(ReturnTemp);
+ 265   3                              color_led_pwm(red, green, blue);                              //点亮相应颜色的灯
+ 266   3                              NewLineReceived = 0;  
+ 267   3                              memset(InputString, 0x00, sizeof(InputString));               //清空串口数据
+ 268   3                              return;
+ 269   3                      }
+ 270   2              }
+ 271   1      
+ 272   1              //解析蓝牙APP发来的通用协议指令,并执行相应的动作
+ 273   1              //如:$1,0,0,0,0,0,0,0,0,0#    小车前进
+ 274   1              if (StringFind((const char *)InputString, (const char *)"4WD", 0) == -1 )  //判断是否查找到了字符串"4WD"
+ 275   1              {
+ 276   2              //puts(InputString);
+ 277   2              //小车原地左旋右旋判断
+ 278   2              if (InputString[3] == '1')      //小车原地左旋
+ 279   2              {
+ 280   3                      g_CarState = enTLEFT;
+ 281   3              }
+ 282   2              else if (InputString[3] == '2') //小车原地右旋
+ 283   2              {
+ 284   3                      g_CarState = enTRIGHT;
+ 285   3              }
+ 286   2              else
+ 287   2              {
+ 288   3                      g_CarState = enSTOP;                //小车停止
+ 289   3              }
+ 290   2      
+ 291   2                      //小车鸣笛判断
+ 292   2              if (InputString[5] == '1')      //鸣笛
+ 293   2              {
+ 294   3                              whistle();
+ 295   3              }
+ 296   2      
+ 297   2              //小车加减速判断
+ 298   2              if (InputString[7] == '1')       //加速，每次加5
+ 299   2              {
+ 300   3                              CarSpeedControl += 50;
+ 301   3                      if (CarSpeedControl > 250)
+ 302   3                      {
+ 303   4                              CarSpeedControl = 250;
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 6   
+
+ 304   4                      }
+ 305   3                      }
+ 306   2              if (InputString[7] == '2')       //减速，每次减50
+ 307   2              {
+ 308   3                              CarSpeedControl -= 50;
+ 309   3                      if (CarSpeedControl < 50)
+ 310   3                      {
+ 311   4                              CarSpeedControl = 50;
+ 312   4                              }
+ 313   3              }
+ 314   2              
+ 315   2              //舵机左旋右旋判断
+ 316   2                      if (InputString[9] == '1')        //舵机旋转到180度
+ 317   2              {
+ 318   3                              servo_appointed_detection(180);
+ 319   3              }
+ 320   2              if (InputString[9] == '2')        //舵机旋转到0度
+ 321   2              {
+ 322   3                      servo_appointed_detection(0);
+ 323   3              }
+ 324   2      
+ 325   2              //点灯判断
+ 326   2              if (InputString[13] == '1')       //七彩灯亮白色
+ 327   2              {
+ 328   3                      color_led_pwm(255, 255, 255);
+ 329   3              }
+ 330   2              else if (InputString[13] == '2')  //七彩灯亮红色
+ 331   2              {
+ 332   3                      color_led_pwm(255, 0, 0);
+ 333   3              }
+ 334   2              else if (InputString[13] == '3')  //七彩灯亮绿灯
+ 335   2              {
+ 336   3                      color_led_pwm(0, 255, 0);
+ 337   3              }
+ 338   2              else if (InputString[13] == '4')  //七彩灯亮蓝灯
+ 339   2              {
+ 340   3                      color_led_pwm(0, 0, 255);
+ 341   3              }
+ 342   2                      else if (InputString[13] == '5')  //七彩灯亮青灯
+ 343   2              {
+ 344   3                      color_led_pwm(0, 255, 255);
+ 345   3              }
+ 346   2                      else if (InputString[13] == '6')  //七彩灯亮品红
+ 347   2              {
+ 348   3                      color_led_pwm(255, 0, 255);
+ 349   3              }
+ 350   2                      else if (InputString[13] == '7')  //七彩灯亮黄灯
+ 351   2              {
+ 352   3                      color_led_pwm(255, 255, 0);
+ 353   3              }
+ 354   2                      else if (InputString[13] == '8')  //七彩灯灭掉
+ 355   2              {
+ 356   3                      color_led_pwm(0, 0, 0);
+ 357   3              }
+ 358   2      
+ 359   2      
+ 360   2              //灭火判断
+ 361   2              if (InputString[15] == '1')       //灭火
+ 362   2              {
+ 363   3                              //OutfirePin = ~OutfirePin;
+ 364   3                              if(g_fanonoff == 0)
+ 365   3                              {
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 7   
+
+ 366   4                                      g_fanonoff = 1;
+ 367   4                                      push_val_fan = 80;  //速度可调，保证电池电源够用
+ 368   4                              }
+ 369   3                              else
+ 370   3                              {
+ 371   4                                      g_fanonoff = 0;
+ 372   4                                      push_val_fan = 0;
+ 373   4                              }
+ 374   3              }
+ 375   2      
+ 376   2              //舵机归为判断
+ 377   2              if (InputString[17] == '1')      //舵机旋转到90度
+ 378   2              {
+ 379   3                      servo_appointed_detection(90);
+ 380   3              }
+ 381   2      
+ 382   2              //小车的前进,后退,左转,右转,停止动作
+ 383   2              if (g_CarState != enTLEFT && g_CarState != enTRIGHT)
+ 384   2              {
+ 385   3                      switch (InputString[1])
+ 386   3                      {
+ 387   4                              case run_car:   g_CarState = enRUN;  break;
+ 388   4                              case back_car:  g_CarState = enBACK;  break;
+ 389   4                              case left_car:  g_CarState = enLEFT;  break;
+ 390   4                              case right_car: g_CarState = enRIGHT; break;
+ 391   4                              case stop_car:  g_CarState = enSTOP;  break;
+ 392   4                              default: g_CarState = enSTOP; break;
+ 393   4                      }
+ 394   3              }
+ 395   2              memset(InputString, 0x00, sizeof(InputString));                        //清空串口数据
+ 396   2              NewLineReceived = 0;                                                                                               //串口接收完成标志位
+ 397   2      
+ 398   2              //根据小车状态做相应的动作
+ 399   2              switch (g_CarState)
+ 400   2              {
+ 401   3                      case enSTOP: brake(); break;                                                                            //停止
+ 402   3                      case enRUN: run(CarSpeedControl); break;                                                        //前进
+ 403   3                      case enLEFT: left(CarSpeedControl); break;                                                      //左转
+ 404   3                      case enRIGHT: right(CarSpeedControl); break;                                            //右转
+ 405   3                      case enBACK: back(CarSpeedControl); break;                                                      //后退
+ 406   3                      case enTLEFT: spin_left(CarSpeedControl, CarSpeedControl); break;       //原地左转
+ 407   3                      case enTRIGHT: spin_right(CarSpeedControl, CarSpeedControl); break;     //原地右转
+ 408   3                      default: brake(); break;
+ 409   3              }
+ 410   2              }
+ 411   1      }
+ 412          
+ 413          
+ 414          /**
+ 415          * Function       serial_data_postback
+ 416          * @author        Danny
+ 417          * @date          2017.08.16
+ 418          * @brief         将采集的传感器数据通过串口传输给蓝牙APP显示
+ 419          * @param[in]     void
+ 420          * @retval        void
+ 421          * @par History   无
+ 422          */
+ 423          void serial_data_postback()
+ 424          {
+ 425   1              //小车超声波传感器采集的信息发给上位机显示
+ 426   1              //打包格式如:
+ 427   1              //          超声波 电压  灰度  巡线  红外避障 寻光
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 8   
+
+ 428   1              //$4WD,CSB120,PV8.3,GS214,LF1011,HW11,GM11#
+ 429   1              char *p= ReturnTemp;
+ 430   1              char str[10];
+ 431   1              unsigned int distance = 0;
+ 432   1      
+ 433   1              memset(ReturnTemp, 0, sizeof(ReturnTemp));         //初始化所定义的数组，用来存放返回值
+ 434   1              memset(str, 0x00, 10);     //相当于memset(str, 0, 10); 初始化所定义的数组，用来存放数据
+ 435   1      
+ 436   1              //超声波
+ 437   1              distance = measure_Distance();         // 调用超声波测距函数
+ 438   1              sprintf(str, "%d", distance);              //打印出字符串
+ 439   1              strcat(p, "$4WD,CSB");                         //将指针P所指的字符串与$4WD,CSB连接
+ 440   1              strcat(p, str);                                        //将指针P所指的字符串与数组str中的字符串连接
+ 441   1      
+ 442   1              //电压
+ 443   1              strcat(p, ",PV8.4");                               //将指针P所指的字符串与,PV8.4连接
+ 444   1      
+ 445   1              //灰度
+ 446   1              strcat(p, ",GS0");                                         //将指针P所指的字符串与,GS0连接
+ 447   1      
+ 448   1              //巡线
+ 449   1              strcat(p, ",LF");                                          //将指针P所指的字符串与,LF连接
+ 450   1              track_test();                                              // 调用循迹模式引脚测试函数
+ 451   1              strcat(p, infrared_track_value);           //将指针P所指的字符串与数组infrared_track_value中的字符串连接
+ 452   1                                                                                         
+ 453   1              //红外避障
+ 454   1              strcat(p, ",HW");                                          //将指针P所指的字符串与,HW连接
+ 455   1              infrared_avoid_test();                             // 调用红外避障模式引脚测试函数
+ 456   1              strcat(p,infrared_avoid_value);            //将指针P所指的字符串与数组infrared_avoid_value中的字符串连接
+ 457   1      
+ 458   1              //寻光
+ 459   1              strcat(p, ",GM");                                          //将指针P所指的字符串与,GM连接
+ 460   1              follow_light_test();                               // 调用寻光模式引脚测试函数
+ 461   1              strcat(p, LDR_value);                              //将指针P所指的字符串与数组LDR_value中的字符串连接
+ 462   1              strcat(p, "#");                                            //将指针P所指的字符串与#连接
+ 463   1      
+ 464   1              //将ReturnTemp所指的内容写入到串口设备中  
+ 465   1              return;
+ 466   1      }
+ 467          
+ 468          /**
+ 469          * Function       uart_send_byte
+ 470          * @author        Danny
+ 471          * @date          2017.08.16
+ 472          * @brief         串口发送一个字符
+ 473          * @param[in]     data:字符
+ 474          * @param[out]    void
+ 475          * @retval        void
+ 476          * @par History   无
+ 477          */
+ 478          void uart_send_byte(unsigned char dat)
+ 479          {
+ 480   1         SBUF = dat;            //把数据放到SBUF中
+ 481   1         while(TI == 0);            //未发送完毕就等待
+ 482   1         TI=0;                  //发送完毕后，要把TI重置0
+ 483   1      }
+ 484          
+ 485          /**
+ 486          * Function       uart_send_string
+ 487          * @author        Danny
+ 488          * @date          2017.08.16
+ 489          * @brief         串口发送一个字符串
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 9   
+
+ 490          * @param[in]     void
+ 491          * @param[out]    void
+ 492          * @retval        void
+ 493          * @par History   无
+ 494          */
+ 495          void uart_send_string(unsigned char *str)
+ 496          {
+ 497   1              while(*str != '\0')                  //判断指针str是否指向字符串的末尾
+ 498   1              {
+ 499   2                 uart_send_byte(*str);     //往串口上发送字符串
+ 500   2                 str++;                                        //指针自增，按照一个字节一个字节发送字符串
+ 501   2              }
+ 502   1      }
+ 503          
+ 504          /**
+ 505          * Function       Serial_Init
+ 506          * @author        Danny
+ 507          * @date          2017.08.16
+ 508          * @brief         串口初始化函数
+ 509          * @param         void
+ 510          * @retval        void
+ 511          * @par History   无
+ 512          */
+ 513          void Serial_Init()
+ 514          {
+ 515   1              SCON=0x50;      //[bit6:5]SM1 SM2 = 1 0;[bit4]REN=1
+ 516   1              AUXR=0x11;      //[bit4]BRTR=1,允许独立波特率发生器运行;[bit0]SIBRS=1,
+ 517   1                          //独立波特率作为串口1的波特率发生器，此时定时器1释放
+ 518   1              BRT=0XFD;       //独特波特率发生器定时器（产生波特率9600）
+ 519   1              ES=1;                   //开串口中断
+ 520   1              EA=1;                   //开总中断
+ 521   1      }
+ 522          
+ 523          /**
+ 524          * Function       serial_IRQHandler
+ 525          * @author        Danny
+ 526          * @date          2017.08.16
+ 527          * @brief         串口中断处理接收串口数据函数
+ 528          * @param         void
+ 529          * @retval        void
+ 530          * @par History   无
+ 531          */
+ 532          void serial_IRQHandler(void) interrupt 4 using 1  //串行口中断，第一组寄存器
+ 533          {
+ 534   1              unsigned char date = 0;
+ 535   1              if(RI)
+ 536   1              {
+ 537   2              RI=0;                                          //清除接收中断标志位
+ 538   2                      date=SBUF;                                     //串行口接收到的数据
+ 539   2                      if(date == '$')
+ 540   2                      {
+ 541   3                              StartBit = 1;                  //协议开始
+ 542   3                              g_num = 0;
+ 543   3                      }
+ 544   2                      if(StartBit == 1)
+ 545   2                      {
+ 546   3                              InputString[g_num]=date;   //将接收到的数据存储到定义的数组中
+ 547   3                      }
+ 548   2                      if(StartBit == 1 && date == '#')
+ 549   2                      {
+ 550   3                              NewLineReceived = 1;       //串口接收完成标志
+ 551   3                              StartBit = 0;                      //协议关闭
+C51 COMPILER V9.00   UART                                                                  06/06/2018 15:29:40 PAGE 10  
+
+ 552   3                              g_packnum = g_num;                 
+ 553   3                      }
+ 554   2                      g_num++;                                            //g_num自增
+ 555   2                      if(g_num >= 80)
+ 556   2                      {
+ 557   3                              g_num=0;                                    //将g_num清零
+ 558   3                              StartBit=0;
+ 559   3                              NewLineReceived=0;                  //串口接收完成标志
+ 560   3                      }
+ 561   2              }
+ 562   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   2310    ----
+   CONSTANT SIZE    =     75    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =    108      46
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      3    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

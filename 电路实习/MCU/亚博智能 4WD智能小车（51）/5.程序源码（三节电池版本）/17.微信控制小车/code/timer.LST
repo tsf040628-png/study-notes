@@ -1,0 +1,141 @@
+C51 COMPILER V9.00   TIMER                                                                 04/28/2018 19:58:48 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE TIMER
+OBJECT MODULE PLACED IN timer.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE timer.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "timer.h"
+   2          #include "STC12C5A60S2.H"
+   3          #include "colorled.h"
+   4          #include "motor.h"
+   5          #include "csb.h"
+   6          
+   7          
+   8          //定义舵机引脚
+   9          sbit ServoPin=P0^5;
+  10          
+  11          /**
+  12          * Function       timer0_init
+  13          * @author        Danny
+  14          * @date          2017.08.16
+  15          * @brief         定时器0初始化，用于电机控速，舵机控制角度，pwm控制led
+  16          * @param[in]     void
+  17          * @param[out]    void
+  18          * @retval        void
+  19          * @par History   无
+  20          */
+  21          void timer0_init()
+  22          {
+  23   1              TMOD|=0X01;  //定时器T0工作方式1，定时器T1工作方式2
+  24   1          TH0=0XFF;    //100us定时，装入初值
+  25   1          TL0=0XA4;
+  26   1              TR0=1;           //启动T0工作
+  27   1          ET0=1;               //允许T0中断
+  28   1              EA =1;       //开总中断 
+  29   1      }
+  30          
+  31          /**
+  32          * Function       timer1_init
+  33          * @author        Danny
+  34          * @date          2017.08.16
+  35          * @brief         定时器1初始化,主要用于超声波高电平的计时
+  36          * @param[in]     void
+  37          * @param[out]    void
+  38          * @retval        void
+  39          * @par History   无
+  40          */
+  41          void timer1_init()
+  42          {
+  43   1          //定时器1计算超声波echo脚高电平持续的时间
+  44   1              TMOD|=0X10;
+  45   1              TH1=0XFC;             //1000Us定时
+  46   1              TL1=0X66;
+  47   1          ET1=1;              //允许T1中断
+  48   1              EA =1;      //开总中断 
+  49   1      }
+  50          /**
+  51          * Function       timer0
+  52          * @author        Danny
+  53          * @date          2017.08.16
+  54          * @brief         TIMER0控制电机pwm，控制舵机pwm,控制led
+  55          * @param[in]     void
+C51 COMPILER V9.00   TIMER                                                                 04/28/2018 19:58:48 PAGE 2   
+
+  56          * @param[out]    void
+  57          * @retval        void
+  58          * @par History   无
+  59          */
+  60          void timer0() interrupt 1  
+  61          {
+  62   1           int PulseWidth;  
+  63   1           TH0=0XFF;   //100us定时，装入初值
+  64   1           TL0=0XA4;
+  65   1               //控制舵机
+  66   1           servocount++;
+  67   1               //控制pwmled
+  68   1               ledRnum++;
+  69   1               ledGnum++;
+  70   1               ledBnum++;
+  71   1               Update_ColorPWM();
+  72   1               //控制电机速度
+  73   1               pwm_val_left++;
+  74   1               pwm_val_right++;
+  75   1               pwm_out_left_motor();
+  76   1               pwm_out_right_motor();          //定义脉宽变量
+  77   1               //控制舵机
+  78   1           PulseWidth = (myangle + 10) >> 3;// 除以8;//将角度转化为500-2480 的脉宽值
+  79   1           if(servocount == PulseWidth)
+  80   1           {
+  81   2              ServoPin = 0;                //将舵机接口电平置高
+  82   2           }             
+  83   1           if(servocount == 170)
+  84   1           {
+  85   2              servocount = 0;
+  86   2              ServoPin = 1;                //将舵机接口电平置低
+  87   2            }
+  88   1       }
+  89          
+  90            /**
+  91          * Function       timer1
+  92          * @author        Danny
+  93          * @date          2017.08.16
+  94          * @brief         TIMER1中断服务子函数.
+  95          *                用于计算超声波高电平持续的时间
+  96          * @param[in]     void
+  97          * @param[out]    void
+  98          * @retval        void
+  99          * @par History   无
+ 100          */
+ 101          void timer1() interrupt 3  
+ 102          {
+ 103   1              TH1=0XFC;             //1000Us定时
+ 104   1              TL1=0X66;
+ 105   1              g_csbcount++;
+ 106   1              
+ 107   1              if(g_csbcount==30)        //这里的30定义相当于限制距离为5.1m
+ 108   1              {
+ 109   2                      TR1=0;                //禁止T1工作
+ 110   2                      TH1=0XFC;             //1000Us定时
+ 111   2                      TL1=0X66;
+ 112   2                      g_csbcount =0;
+ 113   2              }        
+ 114   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+C51 COMPILER V9.00   TIMER                                                                 04/28/2018 19:58:48 PAGE 3   
+
+   CODE SIZE        =    231    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

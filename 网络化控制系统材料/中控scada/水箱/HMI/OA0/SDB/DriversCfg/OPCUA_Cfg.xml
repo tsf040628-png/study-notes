@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OPCUAConfig version="2.0" driverName="OPC UA">
+<Device name="31" id="" serverUrl="opc.tcp://192.168.1.31:4840" redunServerUrl="" FilterType="1000000000" BrowseType="1" BrowseNodeID="" BrowseNodeBrowseName="" BrowseNodeDisplayName="" BrowseNodeType="0" authType="0" userName="" passWord="" codingFormat="1" subMode="1" NodePrefixType="1" NodePrefix="" StartRoot="" SecurityPolicy="0" SecurityMode="0" ClientCert="" ClientPrivateKey="" SessionName="">
+<TagList>
+<Tag path="6_S__PROGRAM_RFLOWMETERC" displayPath="6_S__PROGRAM_RFLOWMETERC" nodeIDPath="6.String.::Program:rFlowmeterC" browseName="rFlowmeterC" description="" dataType="Float" modifiedPath="" Alias="" accessLevel="0x3" userAccessLevel="0x3" unit=""/>
+<Tag path="6_S__PROGRAM_RFLOWMETERP" displayPath="6_S__PROGRAM_RFLOWMETERP" nodeIDPath="6.String.::Program:rFlowmeterP" browseName="rFlowmeterP" description="" dataType="Float" modifiedPath="" Alias="" accessLevel="0x3" userAccessLevel="0x3" unit=""/>
+<Tag path="6_S__PROGRAM_RLIQUIDMETERP" displayPath="6_S__PROGRAM_RLIQUIDMETERP" nodeIDPath="6.String.::Program:rLiquidmeterP" browseName="rLiquidmeterP" description="" dataType="Float" modifiedPath="" Alias="" accessLevel="0x3" userAccessLevel="0x3" unit=""/>
+<Tag path="6_S__PROGRAM_RSETCONVERTER" displayPath="6_S__PROGRAM_RSETCONVERTER" nodeIDPath="6.String.::Program:rSetConverter" browseName="rSetConverter" description="" dataType="Float" modifiedPath="" Alias="" accessLevel="0x3" userAccessLevel="0x3" unit=""/>
+</TagList>
+</Device>
+<Device name="49" id="" serverUrl="opc.tcp://192.168.1.49:4840" redunServerUrl="" FilterType="0" BrowseType="1" BrowseNodeID="" BrowseNodeBrowseName="" BrowseNodeDisplayName="" BrowseNodeType="0" authType="0" userName="" passWord="" codingFormat="1" subMode="1" NodePrefixType="1" NodePrefix="" StartRoot="" SecurityPolicy="0" SecurityMode="0" ClientCert="" ClientPrivateKey="" SessionName="">
+<TagList/>
+</Device>
+</OPCUAConfig>

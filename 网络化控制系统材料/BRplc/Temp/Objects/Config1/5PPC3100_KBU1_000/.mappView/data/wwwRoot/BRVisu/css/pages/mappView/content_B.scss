@@ -1,0 +1,55 @@
+@import "mixins.scss";
+#content_B_AlarmHistory1 {	@include elemWidth(600);
+}
+#content_B_AlarmHistory1 {	@include elemHeight(300);
+}
+#content_B_AlarmHistory1 {	@include elemTop(100);
+}
+#content_B_AlarmHistory1 {	@include elemLeft(160);
+}
+#content_B_AlarmHistory1 {	z-index: 0;
+}
+#content_B_AlarmHistory1 {	&.breaseTableWidget {
+		background-color: rgba(255, 245, 238, 1);
+	}
+}
+#content_B_AlarmHistory1 {	&.breaseTableWidget .dataTable tr:not(.disabled):nth-of-type(even) {
+		background-color: rgba(0, 255, 0, 1);
+	}
+}
+#content_B_AlarmHistory1 {	&.breaseTableWidget .dataTable tr:not(.disabled):nth-of-type(odd) {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_B_AlarmHistory1 {	&.breaseTableWidget .dataTable tr:nth-of-type(odd).disabled {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_B_AlarmHistory1 {	.breaseTableColumnWidget.disabled {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_B_AlarmHistoryItem1 {	@include elemWidth(160);
+}
+#content_B_AlarmHistoryItem1 {	z-index: 0;
+}
+#content_B_AlarmLine1 {	@include elemWidth(600);
+}
+#content_B_AlarmLine1 {	@include elemHeight(80);
+}
+#content_B_AlarmLine1 {	@include elemTop(100);
+}
+#content_B_AlarmLine1 {	@include elemLeft(180);
+}
+#content_B_AlarmLine1 {	z-index: 1;
+}
+#content_B_AlarmList1 {	@include elemWidth(600);
+}
+#content_B_AlarmList1 {	@include elemHeight(300);
+}
+#content_B_AlarmList1 {	@include elemTop(40);
+}
+#content_B_AlarmList1 {	@include elemLeft(160);
+}
+#content_B_AlarmList1 {	z-index: 2;
+}

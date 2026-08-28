@@ -1,0 +1,137 @@
+C51 COMPILER V9.00   MAIN                                                                  07/12/2024 19:42:39 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         ColorLED.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        七彩探照灯实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          */
+  11          #include "STC12C5A60S2.H"
+  12          
+  13          #define ON 1     //使能LED
+  14          #define OFF 0    //禁止LED
+  15          
+  16          //定义RGB七彩灯引脚
+  17          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  18          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  19          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  20          //灭火电机引脚设置
+  21          sbit OutfirePin = P0^0;
+  22          //蜂鸣器引脚定义
+  23          sbit buzzer = P2^7;
+  24          
+  25          
+  26          /**
+  27          * Function       delay
+  28          * @author        Danny
+  29          * @date          2017.08.16
+  30          * @brief         延时函数
+  31          * @param         xms：延时时间（ms）
+  32          * @retval        void
+  33          * @par History   无
+  34          */
+  35           void delay(unsigned int xms)                           
+  36          {
+  37   1              unsigned int i,j;
+  38   1              for(i=xms;i>0;i--)                   
+  39   1                      for(j=900;j>0;j--);
+  40   1      }
+  41          
+  42          /**
+  43          * Function       color_led
+  44          * @author        Danny
+  45          * @date          2017.08.16
+  46          * @brief         由R,G,B三色的不同组合形成7种不同的色彩
+  47          * @param[in1]    Red开关
+  48          * @param[in2]    Green开关
+  49          * @param[in3]    Blue开关
+  50          * @retval        void
+  51          * @par History   无
+  52          */
+  53          void color_led(int v_iRed, int v_iGreen, int v_iBlue)
+  54          {
+  55   1          //红色LED
+C51 COMPILER V9.00   MAIN                                                                  07/12/2024 19:42:39 PAGE 2   
+
+  56   1              v_iRed == ON ? (LED_R = 1): (LED_R = 0);
+  57   1       
+  58   1          //绿色LED
+  59   1              v_iGreen == ON ? (LED_G = 1): (LED_G = 0);
+  60   1        
+  61   1          //蓝色LED
+  62   1              v_iBlue == ON ? (LED_B = 1): (LED_B = 0);
+  63   1      }
+  64          
+  65          /**
+  66          * Function       main
+  67          * @author        Danny
+  68          * @date          2017.08.16
+  69          * @brief         循环显7色LED
+  70          * @param[in]     void
+  71          * @retval        void
+  72          * @par History   无
+  73          */
+  74          int main()
+  75          {     
+  76   1          //设置P4口作为普通的IO口使用
+  77   1              P4SW |= (1<<4);
+  78   1              P4SW |= (1<<5);
+  79   1              P4SW |= (1<<6);
+  80   1              
+  81   1              //设置P4口为强推挽输出模式
+  82   1              P4M1 &= ~(1<<4); 
+  83   1              P4M1 &= ~(1<<5);
+  84   1              P4M1 &= ~(1<<6);
+  85   1      
+  86   1              P4M0 |= (1<<4);
+  87   1              P4M0 |= (1<<5);
+  88   1              P4M0 |= (1<<6);
+  89   1              OutfirePin =0;
+  90   1              buzzer = 0;
+  91   1              while (1)
+  92   1              {                            // LED_R   LED_G    LED_B
+  93   2                      color_led(ON, OFF, OFF); //   1        0        0
+  94   2              delay(1000);
+  95   2              color_led(OFF, ON, OFF); //   0        1        0
+  96   2              delay(1000);
+  97   2              color_led(OFF, OFF, ON); //   0        0        1
+  98   2              delay(1000);
+  99   2              color_led(ON, ON, OFF);  //   1        1        0
+ 100   2              delay(1000);
+ 101   2              color_led(ON, OFF, ON);  //   1        0        1
+ 102   2              delay(1000);
+ 103   2              color_led(OFF, ON, ON);  //   0        1        1
+ 104   2              delay(1000);
+ 105   2              color_led(ON, ON, ON);   //   1        1        1
+ 106   2                      delay(1000);
+ 107   2                      color_led(OFF, OFF, OFF);   //   1        1        1    
+ 108   2              }                                               
+ 109   1              return 0;       
+ 110   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    177    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+C51 COMPILER V9.00   MAIN                                                                  07/12/2024 19:42:39 PAGE 3   
+
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

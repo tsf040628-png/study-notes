@@ -1,0 +1,5 @@
+#StructPinHead#
+@THIS@.COMMSTATE 通信状态:ON-通信故障,OFF-通信正常
+@THIS@.NORMALFAULT 轻故障标志:ON-有轻故障,OFF-无轻故障
+@THIS@.SERIOUSFAULT 重故障标志:ON-有重故障,OFF-无重故障
+@THIS@.WORKSATE 工作/备用状态:ON-模块处于工作状态,OFF-模块处于备用状态

@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<OpcUaSource FileVersion="9" ArVersion="G4.91">
+  <Aliases>
+    <ACLAliases />
+    <EURangeViolationAliases />
+    <EURangesAliases />
+    <EngineeringUnitAliases />
+  </Aliases>
+  <DefaultView>
+    <Module Name="&lt;Default&gt;">
+      <GlobalVariables Name="Global Variables">
+        <Variable Name="ai2" />
+        <Variable Name="ai3" />
+        <Variable Name="ai6" />
+      </GlobalVariables>
+      <Task Name="Program">
+        <Variable Name="rSetValve" />
+        <Variable Name="rSetConverter" />
+        <Variable Name="rLiquidmeterC" />
+        <Variable Name="rLevelSettingC" />
+        <Variable Name="rFlowmeterP" />
+        <Variable Name="rFlowmeterC" />
+        <Variable Name="ParaPID1">
+          <Variable Name="Gain" />
+          <Variable Name="IntegrationTime" />
+          <Variable Name="DerivativeTime" />
+        </Variable>
+        <Variable Name="ParaPID2">
+          <Variable Name="Gain" />
+          <Variable Name="IntegrationTime" />
+          <Variable Name="DerivativeTime" />
+        </Variable>
+        <Variable Name="ParaPID3">
+          <Variable Name="Gain" />
+          <Variable Name="IntegrationTime" />
+          <Variable Name="DerivativeTime" />
+        </Variable>
+        <Variable Name="ParaPID4">
+          <Variable Name="Gain" />
+          <Variable Name="IntegrationTime" />
+          <Variable Name="DerivativeTime" />
+        </Variable>
+        <Variable Name="manual" />
+        <Variable Name="" />
+        <Variable Name="feedforward" />
+        <Variable Name="DOUBLE" />
+        <Variable Name="cascade" />
+        <Variable Name="MpDataRecorder_0">
+          <Variable Name="Record" />
+        </Variable>
+        <Variable Name="single" />
+        <Variable Name="rLiquidmeterP" />
+        <Variable Name="fuzz_PID" />
+        <Variable Name="fuzz_PID_Params">
+          <Variable Name="Gain" />
+          <Variable Name="IntegrationTime" />
+          <Variable Name="DerivativeTime" />
+        </Variable>
+      </Task>
+    </Module>
+  </DefaultView>
+</OpcUaSource>

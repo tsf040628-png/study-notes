@@ -1,0 +1,71 @@
+@import "mixins.scss";
+#content_Nav_NavigationButton1 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton1 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton1 {	@include elemTop(40);
+}
+#content_Nav_NavigationButton1 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton1 {	z-index: 0;
+}
+#content_Nav_NavigationButton2 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton2 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton2 {	@include elemTop(120);
+}
+#content_Nav_NavigationButton2 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton2 {	z-index: 1;
+}
+#content_Nav_NavigationButton3 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton3 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton3 {	@include elemTop(180);
+}
+#content_Nav_NavigationButton3 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton3 {	z-index: 2;
+}
+#content_Nav_NavigationButton4 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton4 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton4 {	@include elemTop(260);
+}
+#content_Nav_NavigationButton4 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton4 {	z-index: 3;
+}
+#content_Nav_NavigationButton5 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton5 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton5 {	@include elemTop(320);
+}
+#content_Nav_NavigationButton5 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton5 {	z-index: 4;
+}
+#content_Nav_NavigationButton6 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton6 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton6 {	@include elemTop(380);
+}
+#content_Nav_NavigationButton6 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton6 {	z-index: 5;
+}
+#content_Nav_NavigationButton7 {	@include elemAutoWidth(100);
+}
+#content_Nav_NavigationButton7 {	@include elemAutoHeight(30);
+}
+#content_Nav_NavigationButton7 {	@include elemTop(440);
+}
+#content_Nav_NavigationButton7 {	@include elemLeft(20);
+}
+#content_Nav_NavigationButton7 {	z-index: 6;
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="_AI" desc="" arrayNum="1" elementType="">
+<elem name="PV" desc="工程量值" type="REAL"/>
+<elem name="PV_PCT" desc="百分量值" type="REAL"/>
+<elem name="STATE" desc="通道状态" type="BYTE"/>
+<elem name="ALARM" desc="报警状态" type="DWORD"/>
+<elem name="SWAM" desc="手自动：OFF=手动，ON=自动" type="BOOL"/>
+<elem name="MODE" desc="信号转换类型：0=线性转化，1=开方转化" type="USINT"/>
+<elem name="SWLCUT" desc="小信号切除：ON=切除，OFF=不切除" type="BOOL"/>
+<elem name="LCUT" desc="小信号切除值" type="REAL"/>
+<elem name="TFLT" desc="滤波时间常数(s)" type="REAL"/>
+<elem name="SCL" desc="工程量程下限" type="REAL"/>
+<elem name="SCH" desc="工程量程上限" type="REAL"/>
+<elem name="LORLIM" desc="扩展量程下限百分量(小于等于10)" type="REAL"/>
+<elem name="HORLIM" desc="扩展量程上限百分量(小于等于10)" type="REAL"/>
+<elem name="DLEN" desc="小数位数" type="USINT"/>
+<elem name="EU" desc="单位" type="BYTE"/>
+<elem name="SWFAULT" desc="故障预置值输出开关：OFF=保持，ON=输出故障预置值" type="BOOL"/>
+<elem name="FAULTVAL" desc="故障预置值" type="REAL"/>
+<elem name="SWDPV" desc="单周期速率限幅使能开关" type="BOOL"/>
+<elem name="DPV" desc="单周期速率限幅值" type="REAL"/>
+<elem name="ENHH" desc="报警高高限使能开关" type="BOOL"/>
+<elem name="HH" desc="报警高高限值" type="REAL"/>
+<elem name="ENH" desc="报警高限使能开关" type="BOOL"/>
+<elem name="H" desc="报警高限值" type="REAL"/>
+<elem name="ENL" desc="报警低限使能开关" type="BOOL"/>
+<elem name="L" desc="报警低限值" type="REAL"/>
+<elem name="ENLL" desc="报警低低限使能开关" type="BOOL"/>
+<elem name="LL" desc="报警低低限值" type="REAL"/>
+<elem name="HYS" desc="报警滞环值" type="REAL"/>
+</struct>
+</typelist>

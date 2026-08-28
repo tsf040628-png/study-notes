@@ -1,0 +1,12 @@
+VAR
+	ai6 : INT;
+	ai3 : INT;
+	ai2 : INT;
+	ai5 : INT;
+	ai4 : INT;
+	ao2 : INT;
+	ao1 : INT;
+	ai7 : INT;
+	ai1 : INT;
+	do1 : BOOL;
+END_VAR

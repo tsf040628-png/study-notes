@@ -1,0 +1,55 @@
+# ===== 安装包 / 压缩包（体积大户，单文件可达 1.6GB） =====
+*.exe
+*.msi
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.pak
+*.iso
+
+# ===== 编译 / 中间产物 =====
+*.o
+*.obj
+*.bak
+*.asv
+*.info
+*.slxc
+*.mex*
+*.tmp
+
+# ===== 图片 / 图像数据集 =====
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.pgm
+*.eye
+
+# ===== 科学 / 工程二进制 =====
+*.mat
+*.fig
+*.vi
+*.slx
+*.br
+*.typ
+*.state
+*.pkg
+*.swf
+*.ctl
+*.lvlps
+*.mexa64
+*.mexglx
+*.mexmaci
+
+# ===== 媒体文件 =====
+*.mp4
+*.wav
+*.avi
+*.mov
+*.mp3
+
+# ===== Office 临时文件 =====
+~$*

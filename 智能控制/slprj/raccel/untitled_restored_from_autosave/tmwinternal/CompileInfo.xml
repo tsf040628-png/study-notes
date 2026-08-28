@@ -1,0 +1,959 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/ci/19700101 http://schema.mathworks.com/mf0/sl_data_duplicateandconsistencycheck/R2022b http://schema.mathworks.com/mf0/sl_modelref_info/R2023b http://schema.mathworks.com/mf0/slexec_mm_sto/R2023a_202208151321 http://schema.mathworks.com/mf0/sltp_mm/R2023a_202209151115">
+  <ModelRefInfoRepo.ModelRefInfoRoot type="ModelRefInfoRepo.ModelRefInfoRoot" uuid="b4bd830b-8561-439e-b19c-b0a6fc17909f">
+    <JITEngines>sOvzN98OeNrVGJtVrCdgx3B</JITEngines>
+    <JITEngines>sb5wa4k0eaJg7u889rtG7FC</JITEngines>
+    <JITEngines>sro1wKIKb1vi7B4lgBDVQKC</JITEngines>
+    <childModelRefInfo type="ModelRefInfoRepo.ChildModelRefInfo" uuid="53324cd9-aa3d-464d-972f-17e1c48d887f">
+      <modelName>untitled_restored_from_autosave</modelName>
+      <modelPath>untitled_restored_from_autosave</modelPath>
+    </childModelRefInfo>
+    <compiledTFinal>5.0</compiledTFinal>
+    <dataSourceInfo type="ModelRefInfoRepo.DataSourceInfo" uuid="0a860689-d181-4de6-ab62-b181c00c9fe3">
+      <dataSources type="ModelRefInfoRepo.SourceInfo" uuid="87d1467f-8cb7-411e-a286-5d3de9a3969a">
+        <includeAllSections>true</includeAllSections>
+        <sourceName>base workspace</sourceName>
+        <type>BaseWorkspace</type>
+      </dataSources>
+      <modelName>untitled_restored_from_autosave</modelName>
+    </dataSourceInfo>
+    <dataTransferInfos>AAFJTQAAAAAOAAAAOAAAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAAAAAAABAAAAAQAAAAAAAAAFAAQAAQAAAAEAAAAAAAAA</dataTransferInfos>
+    <defaultsCMapping>{&quot;Inports&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;Outports&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;ParameterArguments&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;LocalParameters&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;GlobalParameters&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;InternalData&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;SharedLocalDataStores&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;GlobalDataStores&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;Constants&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;DataTransfers&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;ModelData&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;None\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;None\&quot;}&quot;,&quot;InitializeTerminate&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;Execution&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;,&quot;SharedUtility&quot;:&quot;{\&quot;Name\&quot;:\&quot;Default\&quot;,\&quot;Checksum\&quot;:\&quot;Default\&quot;,\&quot;PerInstancePropertiesChecksum\&quot;:\&quot;\&quot;,\&quot;MemorySectionName\&quot;:\&quot;\&quot;,\&quot;MemorySectionChecksum\&quot;:\&quot;\&quot;}&quot;}</defaultsCMapping>
+    <fastestNoncontSigFeedingDerivPorts>.1</fastestNoncontSigFeedingDerivPorts>
+    <globalVariables>tipper</globalVariables>
+    <hasBlockUsingZOHContinuousSampleTime>true</hasBlockUsingZOHContinuousSampleTime>
+    <hasBlockWithPeriodicDiscreteSampleTime>true</hasBlockWithPeriodicDiscreteSampleTime>
+    <hasBwsAccessed>true</hasBwsAccessed>
+    <hasBwsAccessedByAnyModel>true</hasBwsAccessedByAnyModel>
+    <hasContinuousSampleTime>true</hasContinuousSampleTime>
+    <hasInlineVariantBlock>true</hasInlineVariantBlock>
+    <hasNonVirtualParameterChangeEvents>true</hasNonVirtualParameterChangeEvents>
+    <hasNoncontSigFeedingDerivPorts>true</hasNoncontSigFeedingDerivPorts>
+    <hasVariantModelOrSubsystem>true</hasVariantModelOrSubsystem>
+    <loggingSaveFormat>2</loggingSaveFormat>
+    <massMatrixNzMax>7</massMatrixNzMax>
+    <maxFreqHz>.15915494309189535</maxFreqHz>
+    <needAbsoluteTimeDisallowInitPort>true</needAbsoluteTimeDisallowInitPort>
+    <numCStateRecs>5</numCStateRecs>
+    <numContinuousStates>7</numContinuousStates>
+    <numDataInputPorts>0</numDataInputPorts>
+    <numLoggableCStateRecs>5</numLoggableCStateRecs>
+    <numLoggableJacobianDStates>0</numLoggableJacobianDStates>
+    <runtimeNonFcnCallRateInfos type="ModelRefInfoRepo.RateInfo">
+      <compiled>true</compiled>
+      <needAbsoluteTime>true</needAbsoluteTime>
+      <period>0.0</period>
+      <priority>40</priority>
+      <rateIdx>0</rateIdx>
+    </runtimeNonFcnCallRateInfos>
+    <runtimeNonFcnCallRateInfos type="ModelRefInfoRepo.RateInfo">
+      <compiled>true</compiled>
+      <needAbsoluteTime>true</needAbsoluteTime>
+      <offset>1.0</offset>
+      <period>0.0</period>
+      <priority>40</priority>
+      <rateIdx>1</rateIdx>
+    </runtimeNonFcnCallRateInfos>
+    <runtimeNonFcnCallRateInfos type="ModelRefInfoRepo.RateInfo">
+      <compiled>true</compiled>
+      <nonFcnCallPartitionName>Cont</nonFcnCallPartitionName>
+      <period>.1</period>
+      <priority>40</priority>
+      <rateIdx>2</rateIdx>
+    </runtimeNonFcnCallRateInfos>
+    <sampleTimeInheritanceRule>2</sampleTimeInheritanceRule>
+    <solverStatusFlags>32781</solverStatusFlags>
+    <timingAndTaskingRegistry>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;slexec_sto version=&quot;1.1&quot; packageUris=&quot;http://schema.mathworks.com/mf0/slexec_mm_sto/R2023a_202208151321&quot;&gt;
+  &lt;sto.Registry type=&quot;sto.Registry&quot; uuid=&quot;cdd25ac4-608f-42fa-9a7b-4ff85ba83369&quot;&gt;
+    &lt;executionSpec&gt;Undetermined&lt;/executionSpec&gt;
+    &lt;identifier&gt;untitled_restored_from_autosave&lt;/identifier&gt;
+    &lt;clockRegistry type=&quot;sto.ClockRegistry&quot; uuid=&quot;410848b2-e8d4-4283-a0ad-7b39c6e10465&quot;&gt;
+      &lt;clocks type=&quot;sto.Timer&quot; uuid=&quot;51dd0272-eb66-4c6b-b407-8c9bc12fc01a&quot;&gt;
+        &lt;computedFundamentalDiscretePeriod&gt;.1&lt;/computedFundamentalDiscretePeriod&gt;
+        &lt;fastestDiscreteRate type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;999c2b9d-4176-485b-9a82-aa8cbb50dccc&quot;/&gt;
+        &lt;isDefaultTimer&gt;true&lt;/isDefaultTimer&gt;
+        &lt;identifier&gt;untitled_restored_from_autosave::defaultTimer&lt;/identifier&gt;
+        &lt;rates type=&quot;sto.ContinuousRate&quot; uuid=&quot;fc9ef98d-b1e3-476c-a6f4-4ae32aa34003&quot;&gt;
+          &lt;annotation&gt;Cont&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Continuous&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;1fcccd08-e644-413c-91f4-b4bc98b66e21&quot;/&gt;
+        &lt;/rates&gt;
+        &lt;rates type=&quot;sto.ZOHContinuousRate&quot; uuid=&quot;0b838b92-649d-46b4-b3a1-cc3a2dfa325d&quot;&gt;
+          &lt;annotation&gt;FiM&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Fixed in Minor Step&lt;/description&gt;
+          &lt;rateIdx&gt;1&lt;/rateIdx&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;ac4dc677-54fd-437f-8473-26d41930cc58&quot;&gt;
+            &lt;offset&gt;1.0&lt;/offset&gt;
+            &lt;rateType&gt;ZOHContinuous&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;rates type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;999c2b9d-4176-485b-9a82-aa8cbb50dccc&quot;&gt;
+          &lt;annotation&gt;D1&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;description&gt;Discrete 1&lt;/description&gt;
+          &lt;rateIdx&gt;2&lt;/rateIdx&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;1ee57fd6-15cc-478b-b943-368e09015a9a&quot;&gt;
+            &lt;period&gt;.1&lt;/period&gt;
+            &lt;rateType&gt;ClassicPeriodicDiscrete&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;baseRate type=&quot;sto.ContinuousRate&quot; uuid=&quot;40269b78-270e-44a1-917d-30877e176df3&quot;&gt;
+          &lt;annotation&gt;Cont&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Continuous&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;2efb4cde-38cc-46fd-b5b7-25b7116fd800&quot;/&gt;
+        &lt;/baseRate&gt;
+      &lt;/clocks&gt;
+      &lt;clocks type=&quot;sto.Event&quot; uuid=&quot;3bc94d7d-0658-4760-aae8-83cb0ac3b647&quot;&gt;
+        &lt;eventType&gt;PARAMETER_CHANGE_EVENT&lt;/eventType&gt;
+        &lt;cNum&gt;1&lt;/cNum&gt;
+        &lt;clockType&gt;Event&lt;/clockType&gt;
+        &lt;identifier&gt;ParameterChangeEvent&lt;/identifier&gt;
+        &lt;rates type=&quot;sto.ModelWideEventRate&quot; uuid=&quot;3649a8f4-c83b-419f-8eb9-d80cf26a05ab&quot;&gt;
+          &lt;annotation&gt;Inf&lt;/annotation&gt;
+          &lt;clockId&gt;ParameterChangeEvent&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Constant&lt;/description&gt;
+          &lt;rateIdx&gt;3&lt;/rateIdx&gt;
+          &lt;taskId&gt;ModelWideParameterChangeEvent&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;3b9ea3fe-6329-4b01-a6c7-bc191474b4d3&quot;&gt;
+            &lt;period&gt;inf&lt;/period&gt;
+            &lt;rateType&gt;ModelWideParameterChangeEvent&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+      &lt;/clocks&gt;
+    &lt;/clockRegistry&gt;
+    &lt;taskRegistry type=&quot;sto.TaskRegistry&quot; uuid=&quot;91514246-2f9b-4056-bb85-652dc6f2582e&quot;&gt;
+      &lt;hasUnknownEdges&gt;true&lt;/hasUnknownEdges&gt;
+      &lt;rootTaskHierarchyElements type=&quot;sto.Task&quot; uuid=&quot;f7ece984-31fe-4f60-914a-083957f8da92&quot;&gt;
+        &lt;isExecutable&gt;true&lt;/isExecutable&gt;
+        &lt;isExplicit&gt;true&lt;/isExplicit&gt;
+        &lt;rates type=&quot;sto.ModelWideEventRate&quot; uuid=&quot;3fa328e2-87af-4c19-b60d-89820ff009b1&quot;&gt;
+          &lt;annotation&gt;Inf&lt;/annotation&gt;
+          &lt;clockId&gt;ParameterChangeEvent&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Constant&lt;/description&gt;
+          &lt;rateIdx&gt;3&lt;/rateIdx&gt;
+          &lt;taskId&gt;ModelWideParameterChangeEvent&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;e145ab7b-60e7-4994-ad55-c9b03d123bb0&quot;&gt;
+            &lt;period&gt;inf&lt;/period&gt;
+            &lt;rateType&gt;ModelWideParameterChangeEvent&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;schedulingClockId&gt;ParameterChangeEvent&lt;/schedulingClockId&gt;
+        &lt;tNum&gt;1&lt;/tNum&gt;
+        &lt;timeKeeperClockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/timeKeeperClockId&gt;
+        &lt;elementType&gt;Task&lt;/elementType&gt;
+        &lt;identifier&gt;ModelWideParameterChangeEvent&lt;/identifier&gt;
+        &lt;priority&gt;-1&lt;/priority&gt;
+      &lt;/rootTaskHierarchyElements&gt;
+      &lt;rootTaskHierarchyElements type=&quot;sto.Task&quot; uuid=&quot;18f58128-4397-40b1-8c77-5713d94238bd&quot;&gt;
+        &lt;isExecutable&gt;true&lt;/isExecutable&gt;
+        &lt;orderIndex&gt;1&lt;/orderIndex&gt;
+        &lt;rates type=&quot;sto.ContinuousRate&quot; uuid=&quot;40ad3ff8-e662-4317-a4fc-2779d170bb65&quot;&gt;
+          &lt;annotation&gt;Cont&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Continuous&lt;/description&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;bb4173da-d80e-4166-a30b-aeb747f67574&quot;/&gt;
+        &lt;/rates&gt;
+        &lt;rates type=&quot;sto.ZOHContinuousRate&quot; uuid=&quot;e3cadbc0-25b9-444f-821c-d422f883eac0&quot;&gt;
+          &lt;annotation&gt;FiM&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;colorIndex&gt;-1&lt;/colorIndex&gt;
+          &lt;description&gt;Fixed in Minor Step&lt;/description&gt;
+          &lt;rateIdx&gt;1&lt;/rateIdx&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;c4fe0e21-a994-45e5-9eba-49335a1a70da&quot;&gt;
+            &lt;offset&gt;1.0&lt;/offset&gt;
+            &lt;rateType&gt;ZOHContinuous&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;rates type=&quot;sto.ClassicPeriodicDiscreteRate&quot; uuid=&quot;89b8c285-24a1-4ef2-9916-93bd4d540ce8&quot;&gt;
+          &lt;annotation&gt;D1&lt;/annotation&gt;
+          &lt;clockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockId&gt;
+          &lt;description&gt;Discrete 1&lt;/description&gt;
+          &lt;rateIdx&gt;2&lt;/rateIdx&gt;
+          &lt;taskId&gt;_task0&lt;/taskId&gt;
+          &lt;rateSpec type=&quot;sto.RateSpec&quot; uuid=&quot;c5bf8df6-600f-4a78-aad5-c02a8cda6648&quot;&gt;
+            &lt;period&gt;.1&lt;/period&gt;
+            &lt;rateType&gt;ClassicPeriodicDiscrete&lt;/rateType&gt;
+          &lt;/rateSpec&gt;
+        &lt;/rates&gt;
+        &lt;schedulingClockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/schedulingClockId&gt;
+        &lt;timeKeeperClockId&gt;untitled_restored_from_autosave::defaultTimer&lt;/timeKeeperClockId&gt;
+        &lt;elementType&gt;Task&lt;/elementType&gt;
+        &lt;identifier&gt;_task0&lt;/identifier&gt;
+        &lt;priority&gt;40&lt;/priority&gt;
+      &lt;/rootTaskHierarchyElements&gt;
+      &lt;taskDependencyGraph type=&quot;sto.SerializedTaskConnectionList&quot; uuid=&quot;053e72a3-97d9-43f7-80e5-e92ab08eb67c&quot;&gt;
+        &lt;clockIdentifier&gt;untitled_restored_from_autosave::defaultTimer&lt;/clockIdentifier&gt;
+        &lt;taskIdentifier&gt;_task0&lt;/taskIdentifier&gt;
+      &lt;/taskDependencyGraph&gt;
+      &lt;taskDependencyGraph type=&quot;sto.SerializedTaskConnectionList&quot; uuid=&quot;fcdb84d5-a728-4494-be76-17629648270c&quot;&gt;
+        &lt;clockIdentifier&gt;ParameterChangeEvent&lt;/clockIdentifier&gt;
+        &lt;serializedConnectionProperties type=&quot;sto.SerializedConnectionProperties&quot; uuid=&quot;5ca9249b-f019-4b49-91ff-428ce8c656a7&quot;&gt;
+          &lt;targetClockIdentifier&gt;untitled_restored_from_autosave::defaultTimer&lt;/targetClockIdentifier&gt;
+          &lt;targetTaskIdentifier&gt;_task0&lt;/targetTaskIdentifier&gt;
+        &lt;/serializedConnectionProperties&gt;
+        &lt;taskIdentifier&gt;ModelWideParameterChangeEvent&lt;/taskIdentifier&gt;
+      &lt;/taskDependencyGraph&gt;
+      &lt;taskPriorityDirection&gt;HighNumberLast&lt;/taskPriorityDirection&gt;
+    &lt;/taskRegistry&gt;
+  &lt;/sto.Registry&gt;
+&lt;/slexec_sto&gt;</timingAndTaskingRegistry>
+    <zeroCrossingInfo type="ModelRefInfoRepo.ZeroCrossingInfo" uuid="cada22e7-f5b9-4001-95b1-2d34ae3d8647">
+      <direction>7</direction>
+      <isDiscrete>false</isDiscrete>
+      <name>StepTime</name>
+      <tolerance>-1.0</tolerance>
+      <width>1</width>
+    </zeroCrossingInfo>
+    <FMUBlockMap type="ModelRefInfoRepo.FMUBlockInfo" uuid="e3b83c5f-4170-4ff2-ad72-8ddea93cc474"/>
+    <codeGenInfo type="ModelRefInfoRepo.CodeGenInformation" uuid="6724a2b8-d160-4825-a187-f19d54995c1c"/>
+    <compiledVariantInfos type="ModelRefInfoRepo.CompiledVariantInfoMap" uuid="d7b00fd8-0217-4581-a5c6-f6bb7bb92e8e"/>
+    <configSettingsForConsistencyChecks type="ModelRefInfoRepo.ConfigSettingsForConsistencyChecks" uuid="b47f0938-c661-4880-8682-18608c05f113">
+      <consistentOutportInitialization>true</consistentOutportInitialization>
+      <frameDiagnosticSetting>2</frameDiagnosticSetting>
+      <signalLoggingSaveFormat>2</signalLoggingSaveFormat>
+      <simSIMDOptimization>1</simSIMDOptimization>
+      <solverName>VariableStepAuto</solverName>
+      <hardwareSettings type="ModelRefInfoRepo.HardwareSettings" uuid="891654b5-21c3-4ba6-9b73-e21d570e30b2">
+        <prodBitPerChar>8</prodBitPerChar>
+        <prodBitPerDouble>64</prodBitPerDouble>
+        <prodBitPerFloat>32</prodBitPerFloat>
+        <prodBitPerInt>32</prodBitPerInt>
+        <prodBitPerLong>32</prodBitPerLong>
+        <prodBitPerLongLong>64</prodBitPerLongLong>
+        <prodBitPerPointer>64</prodBitPerPointer>
+        <prodBitPerPtrDiffT>64</prodBitPerPtrDiffT>
+        <prodBitPerShort>16</prodBitPerShort>
+        <prodBitPerSizeT>64</prodBitPerSizeT>
+        <prodEndianess>1</prodEndianess>
+        <prodShiftRight>true</prodShiftRight>
+        <prodWordSize>64</prodWordSize>
+      </hardwareSettings>
+    </configSettingsForConsistencyChecks>
+    <controllableInputRatesMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="77d08fd0-20b7-42d6-b88d-b83ef09cbd02"/>
+    <controllableOutputRatesMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="305f3117-5520-4945-acc4-7194c887f410"/>
+    <dataPortGroup type="ModelRefInfoRepo.DataPortGroup" uuid="71f11135-8cd7-414a-b7ea-fc5b510b9cb5"/>
+    <expFcnUnconnectedDataPortGroup type="ModelRefInfoRepo.DataPortGroup" uuid="205ea313-cc93-4a33-9fd7-be3a94ff1412"/>
+    <interfaceParameterInfo type="ModelRefInfoRepo.InterfaceParameterInfo" uuid="a019ee02-5e25-4056-b5c7-69653339189c"/>
+    <messageInfo type="ModelRefInfoRepo.MessageInformation" uuid="6978b25f-3bed-4948-98bb-5b4a4a439e85"/>
+    <methodInfo type="ModelRefInfoRepo.MethodExistenceInfo" uuid="7c83b4c6-1465-444f-b0be-171f293c55ed">
+      <hasDerivMethod>true</hasDerivMethod>
+      <hasDisableMethod>true</hasDisableMethod>
+      <hasForcingFunctionMethod>true</hasForcingFunctionMethod>
+      <hasSystemInitializeMethod>true</hasSystemInitializeMethod>
+      <hasSystemResetMethod>true</hasSystemResetMethod>
+      <hasTerminateMethod>true</hasTerminateMethod>
+      <hasUpdateMethod>true</hasUpdateMethod>
+    </methodInfo>
+    <periodicEventPortUnsupportedBlockInfo type="ModelRefInfoRepo.PeriodicEventPortUnsupportedBlockInfo" uuid="af18b5fa-eae4-4159-9b60-7d6fc4197886"/>
+    <portGroupsRequireSameRate type="ModelRefInfoRepo.PortGroupsRequireSameRate" uuid="782e8bdf-a575-4714-a3c3-993630277435">
+      <DSMPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="d9b068a6-4517-4c35-8a14-7bda0927d392"/>
+      <GlobalDSMPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="bb4204af-1fcc-4b74-954b-bffd516b11c9"/>
+      <mergedPortGroups type="ModelRefInfoRepo.NameToPortGroupIdxVectMap" uuid="6000b2d3-b5f3-40df-9af0-1116d0bcf10a"/>
+    </portGroupsRequireSameRate>
+    <rateBasedMdlGlobalDSMRateSpec type="ModelRefInfoRepo.GlobalDSMRateSpecMap" uuid="1788d566-59e4-48ec-8f13-4c8c4660d37e"/>
+    <rateSpecOfGlobalDSMAccessedByDescExpFcnMdlMap type="ModelRefInfoRepo.GlobalDSMRateSpecMap" uuid="8acca711-6ba3-40bb-9e37-1c2527b47fec"/>
+    <rootBlockDiagramInterface type="ci.Model" uuid="f81ce511-a400-4119-981c-3a63e704ce0f">
+      <p_RootComponentInterface type="ci.ComponentInterface" uuid="b00c7e3c-0038-4a3e-a57b-41f3c5aa7e36">
+        <p_Name>untitled_restored_from_autosave</p_Name>
+        <p_Type>ROOT</p_Type>
+      </p_RootComponentInterface>
+    </rootBlockDiagramInterface>
+    <simulinkFunctions type="ModelRefInfoRepo.SimulinkFunctions" uuid="21d2ef25-b771-4e3d-8c27-b163b06946f3">
+      <compSimulinkFunctionCatalog></compSimulinkFunctionCatalog>
+    </simulinkFunctions>
+    <sltpContext type="sltp.mm.core.Context" uuid="9163d92d-0590-41fc-b13d-3bf36253804b">
+      <priorityDirection>HighNumberLast</priorityDirection>
+      <defaultEventBehavior type="sltp.mm.core.EventBehavior" uuid="20acfb17-c6b5-4a78-9c36-261814a06c6d"/>
+      <editorState type="sltp.mm.core.EditorState" uuid="ef1cfea2-484a-420d-ae76-3d2ab30b0402">
+        <isSynchronized>true</isSynchronized>
+        <panelState type="sltp.mm.core.EditorPanelState" uuid="0bb34eb9-3f07-403c-a299-ffd7020be893"/>
+      </editorState>
+      <rootTask type="sltp.mm.core.Task" uuid="59365742-cebd-49a8-88f4-2a1a60c73799">
+        <context type="sltp.mm.core.Context" uuid="9163d92d-0590-41fc-b13d-3bf36253804b"/>
+        <explicit>false</explicit>
+        <name>Default</name>
+        <priority>-2147483648</priority>
+        <subgraph type="sltp.mm.core.Graph" uuid="8211f6f3-6456-4fdd-9fdd-6db8c05fb759">
+          <tasks type="sltp.mm.core.Task" uuid="f0c6a728-442b-48b7-b676-1108744e9d1a">
+            <baseTask>true</baseTask>
+            <context type="sltp.mm.core.Context" uuid="9163d92d-0590-41fc-b13d-3bf36253804b"/>
+            <explicit>false</explicit>
+            <id>1</id>
+            <isTimed>true</isTimed>
+            <name>Cont</name>
+            <priority>40</priority>
+            <rates type="sltp.mm.core.Rate" uuid="222b9943-1fc5-4132-826b-f2af0ed8b87e">
+              <annotation>Cont</annotation>
+              <color>255</color>
+              <hasBlocks>true</hasBlocks>
+              <identifier>Continuous00</identifier>
+              <rateIndex>0</rateIndex>
+              <rateSpec type="sltp.mm.core.RateSpec">
+                <period>0.0</period>
+              </rateSpec>
+              <sti>0</sti>
+            </rates>
+            <rates type="sltp.mm.core.Rate" uuid="28a36e39-6544-4a37-9a8d-733dc164b924">
+              <annotation>FiM</annotation>
+              <color>255</color>
+              <hasBlocks>true</hasBlocks>
+              <rateIndex>1</rateIndex>
+              <rateSpec type="sltp.mm.core.RateSpec">
+                <offset>1.0</offset>
+                <period>0.0</period>
+              </rateSpec>
+              <sti>1</sti>
+            </rates>
+            <rates type="sltp.mm.core.Rate" uuid="03eb7ab1-3110-4147-b37a-7c5442b1d494">
+              <annotation>D1</annotation>
+              <color>-12240129</color>
+              <hasBlocks>true</hasBlocks>
+              <rateIndex>2</rateIndex>
+              <rateSpec type="sltp.mm.core.RateSpec">
+                <period>.1</period>
+              </rateSpec>
+              <sti>2</sti>
+            </rates>
+          </tasks>
+        </subgraph>
+      </rootTask>
+    </sltpContext>
+    <stateWriterToOwnerMap type="ModelRefInfoRepo.StateWriterInfo" uuid="bd062ef5-0b22-4314-a45f-65090d4278c4"/>
+    <stoClientDataRegistry type="sto.ClientDataRegistry" uuid="feb88e64-a9de-409f-b58f-09f5195aff10">
+      <dataSets type="sto.ClientClockNamedDataSet" uuid="1eddb16c-9e82-410e-afba-6c566d0100c8">
+        <tag>sltpEvents</tag>
+      </dataSets>
+      <dataSets type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="7a7344dc-bd74-4007-9310-c69f7ded9847">
+        <tag>sltpTaskGroups</tag>
+      </dataSets>
+      <dataSets type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="a0705d7c-9018-46c9-9733-f06e29aa00b9">
+        <dSet type="ModelRefInfoRepo.SltpTaskData" uuid="58fef5a9-f718-42ef-a7da-c928a254a0d6"/>
+        <tSet type="ModelRefInfoRepo.SltpTaskData" uuid="58fef5a9-f718-42ef-a7da-c928a254a0d6">
+          <dataName>Cont</dataName>
+          <linkedSet type="sto.ClientTaskHierarchyElementNamedDataSet" uuid="a0705d7c-9018-46c9-9733-f06e29aa00b9"/>
+          <id type="sto.TaskHierarchyElementId">
+            <clockId>untitled_restored_from_autosave::defaultTimer</clockId>
+            <id>_task0</id>
+          </id>
+        </tSet>
+        <tag>sltpTasks</tag>
+      </dataSets>
+    </stoClientDataRegistry>
+    <typeTable type="type_info.TypeTable" uuid="4c44ab78-c79d-4a3c-8f3b-dc2ed643c0e5">
+      <Types type="type_info.Type" uuid="e9a43fab-1039-4bcc-b893-f7642b545d51">
+        <Name>action</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="7003b62e-6e21-4b7d-a38a-a75e14d3ae0b">
+        <MxClassId>3</MxClassId>
+        <Size>1</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>boolean</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5">
+        <DataTypeId>1</DataTypeId>
+        <MxClassId>6</MxClassId>
+        <Size>8</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>double</Name>
+      </Types>
+      <Types type="type_info.Type" uuid="6f8ee0d2-d6e3-431a-ad7a-fb0e079acbcb">
+        <Name>fcn_call</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="737533d9-648f-4f81-ba19-6506c2cb8104">
+        <MxClassId>10</MxClassId>
+        <Size>2</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>int16</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd">
+        <MxClassId>12</MxClassId>
+        <Size>4</Size>
+        <Name>int32</Name>
+      </Types>
+      <Types type="type_info.FixedPointType" uuid="f75baafc-99bc-4471-968d-a18e7bf55101">
+        <DataTypeId>15</DataTypeId>
+        <Size>8</Size>
+        <typeEnum>FIXPOINT</typeEnum>
+        <Name>int64</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="7066db2d-d96a-4d92-8ba7-07e1b79802b4">
+        <MxClassId>8</MxClassId>
+        <Size>1</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>int8</Name>
+      </Types>
+      <Types type="type_info.Type" uuid="714229e9-c2a9-4e16-945d-96f1d1bab024">
+        <Name>integer</Name>
+      </Types>
+      <Types type="type_info.Type" uuid="37344008-bd0e-4a41-988d-c1c502b7b6aa">
+        <Name>physical_connection</Name>
+      </Types>
+      <Types type="type_info.Type" uuid="5d88f1dc-3feb-41a6-ab6e-ca4cc4766bdc">
+        <Name>pointer</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="bb05c92e-3b96-44ae-beca-78d06e0b7ef8">
+        <MxClassId>7</MxClassId>
+        <Size>4</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>single</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="855307b0-a935-41cf-b72a-87f390a5b8db">
+        <Elements type="type_info.StructElement" uuid="39f57e5f-a0b0-4615-8539-4e6e706d80a8">
+          <Dimensions>1</Dimensions>
+          <Dimensions>7</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>type</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="79fad203-bf27-47ff-a29c-fa9aca80e51d">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>andMethod</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="296873d5-0197-4fe8-86f8-1c3f4984b44b">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>orMethod</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="d19b07a8-1c4e-4afa-9dac-ff75615c0dc2">
+          <Dimensions>1</Dimensions>
+          <Dimensions>8</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>defuzzMethod</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="fc16395f-f921-43be-8c8d-6f1858900957">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>impMethod</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="879019ec-711c-41fc-a941-882b942832a4">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>aggMethod</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="5d2548ef-d29e-4811-ad5e-1f8e2c0d4e2c">
+          <Dimensions>2</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>inputRange</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="03fd9386-436f-44d2-82a4-c89c7d9c553e">
+          <Dimensions>3</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>outputRange</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="1f5bc0f4-4863-4c60-b07d-a4720754a0f7">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NonVirtualBusType" uuid="0744da08-f91d-48ec-9ba7-d9bca9da6feb"/>
+          <Name>inputMF</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="2497d9dc-6eed-4460-9ce9-fe1743cbc8f3">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NonVirtualBusType" uuid="e887f6c1-de23-4ea3-acaf-de0fecb852e4"/>
+          <Name>outputMF</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="c5c9be48-7a60-40af-8034-268252330e32">
+          <Dimensions>25</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>antecedent</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="f3309944-a820-46c9-ae00-c69dcfe5ed13">
+          <Dimensions>25</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>consequent</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="086aa175-7cde-45a2-abb6-292b602e6db6">
+          <Dimensions>25</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>connection</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="f49f95f4-a82c-4204-b2ce-77b89dea7c0c">
+          <Dimensions>25</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>weight</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="4007d61f-fd2a-4bf7-81f7-ab2e55696156">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numSamples</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="9e74427e-6d24-4677-9fe3-0dae8e4e3a84">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numInputs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="37d8bfe2-f46c-4553-b9c9-94da8a770627">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numOutputs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="4f5f4380-cf97-47ad-9562-4cad54f842f8">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numRules</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="12de8a56-a229-4c16-81be-149446b89767">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numInputMFs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="6fddcfb1-dd38-453c-8a2b-1b314fd5aad3">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numCumInputMFs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="bf626374-d6ad-44bc-8fe3-3810745d0b12">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numOutputMFs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="3fb8ab4c-bbf4-4f14-80a5-4fcf6fb62419">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>numCumOutputMFs</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="6891a90c-5e02-4b29-a4c2-07af7d4ffc3d">
+          <Dimensions>3</Dimensions>
+          <Dimensions>101</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>outputSamplePoints</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="e9faeb13-ed04-43d2-8b9f-91d30fe1dae7">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>orrSize</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="b02fad56-eb5c-47cd-a65f-b16e56c1e75c">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>aggSize</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="7ebe602b-d7d7-4667-9b04-88708612994b">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>irrSize</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="796e4133-f4b5-4b2f-a9a5-77da76ef8bfb">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>rfsSize</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="699117a5-f828-42b7-a878-f5c373cc068f">
+          <Dimensions>1</Dimensions>
+          <Dimensions>2</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>sumSize</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="4412a2f5-4ef5-401d-a582-68775f258c42">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>inputFuzzySetType</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>7</LeafOffsets>
+        <LeafOffsets>10</LeafOffsets>
+        <LeafOffsets>13</LeafOffsets>
+        <LeafOffsets>21</LeafOffsets>
+        <LeafOffsets>24</LeafOffsets>
+        <LeafOffsets>32</LeafOffsets>
+        <LeafOffsets>64</LeafOffsets>
+        <LeafOffsets>112</LeafOffsets>
+        <LeafOffsets>120</LeafOffsets>
+        <LeafOffsets>128</LeafOffsets>
+        <LeafOffsets>160</LeafOffsets>
+        <LeafOffsets>168</LeafOffsets>
+        <LeafOffsets>176</LeafOffsets>
+        <LeafOffsets>184</LeafOffsets>
+        <LeafOffsets>216</LeafOffsets>
+        <LeafOffsets>224</LeafOffsets>
+        <LeafOffsets>232</LeafOffsets>
+        <LeafOffsets>240</LeafOffsets>
+        <LeafOffsets>272</LeafOffsets>
+        <LeafOffsets>280</LeafOffsets>
+        <LeafOffsets>288</LeafOffsets>
+        <LeafOffsets>296</LeafOffsets>
+        <LeafOffsets>328</LeafOffsets>
+        <LeafOffsets>336</LeafOffsets>
+        <LeafOffsets>344</LeafOffsets>
+        <LeafOffsets>352</LeafOffsets>
+        <LeafOffsets>384</LeafOffsets>
+        <LeafOffsets>392</LeafOffsets>
+        <LeafOffsets>400</LeafOffsets>
+        <LeafOffsets>408</LeafOffsets>
+        <LeafOffsets>416</LeafOffsets>
+        <LeafOffsets>448</LeafOffsets>
+        <LeafOffsets>456</LeafOffsets>
+        <LeafOffsets>464</LeafOffsets>
+        <LeafOffsets>472</LeafOffsets>
+        <LeafOffsets>504</LeafOffsets>
+        <LeafOffsets>512</LeafOffsets>
+        <LeafOffsets>520</LeafOffsets>
+        <LeafOffsets>528</LeafOffsets>
+        <LeafOffsets>560</LeafOffsets>
+        <LeafOffsets>568</LeafOffsets>
+        <LeafOffsets>576</LeafOffsets>
+        <LeafOffsets>584</LeafOffsets>
+        <LeafOffsets>616</LeafOffsets>
+        <LeafOffsets>624</LeafOffsets>
+        <LeafOffsets>632</LeafOffsets>
+        <LeafOffsets>640</LeafOffsets>
+        <LeafOffsets>672</LeafOffsets>
+        <LeafOffsets>680</LeafOffsets>
+        <LeafOffsets>688</LeafOffsets>
+        <LeafOffsets>696</LeafOffsets>
+        <LeafOffsets>704</LeafOffsets>
+        <LeafOffsets>728</LeafOffsets>
+        <LeafOffsets>736</LeafOffsets>
+        <LeafOffsets>744</LeafOffsets>
+        <LeafOffsets>752</LeafOffsets>
+        <LeafOffsets>776</LeafOffsets>
+        <LeafOffsets>784</LeafOffsets>
+        <LeafOffsets>792</LeafOffsets>
+        <LeafOffsets>800</LeafOffsets>
+        <LeafOffsets>824</LeafOffsets>
+        <LeafOffsets>832</LeafOffsets>
+        <LeafOffsets>840</LeafOffsets>
+        <LeafOffsets>848</LeafOffsets>
+        <LeafOffsets>872</LeafOffsets>
+        <LeafOffsets>880</LeafOffsets>
+        <LeafOffsets>888</LeafOffsets>
+        <LeafOffsets>896</LeafOffsets>
+        <LeafOffsets>920</LeafOffsets>
+        <LeafOffsets>928</LeafOffsets>
+        <LeafOffsets>936</LeafOffsets>
+        <LeafOffsets>944</LeafOffsets>
+        <LeafOffsets>952</LeafOffsets>
+        <LeafOffsets>976</LeafOffsets>
+        <LeafOffsets>984</LeafOffsets>
+        <LeafOffsets>992</LeafOffsets>
+        <LeafOffsets>1000</LeafOffsets>
+        <LeafOffsets>1024</LeafOffsets>
+        <LeafOffsets>1032</LeafOffsets>
+        <LeafOffsets>1040</LeafOffsets>
+        <LeafOffsets>1048</LeafOffsets>
+        <LeafOffsets>1072</LeafOffsets>
+        <LeafOffsets>1080</LeafOffsets>
+        <LeafOffsets>1088</LeafOffsets>
+        <LeafOffsets>1096</LeafOffsets>
+        <LeafOffsets>1120</LeafOffsets>
+        <LeafOffsets>1128</LeafOffsets>
+        <LeafOffsets>1136</LeafOffsets>
+        <LeafOffsets>1144</LeafOffsets>
+        <LeafOffsets>1168</LeafOffsets>
+        <LeafOffsets>1176</LeafOffsets>
+        <LeafOffsets>1184</LeafOffsets>
+        <LeafOffsets>1192</LeafOffsets>
+        <LeafOffsets>1200</LeafOffsets>
+        <LeafOffsets>1224</LeafOffsets>
+        <LeafOffsets>1232</LeafOffsets>
+        <LeafOffsets>1240</LeafOffsets>
+        <LeafOffsets>1248</LeafOffsets>
+        <LeafOffsets>1272</LeafOffsets>
+        <LeafOffsets>1280</LeafOffsets>
+        <LeafOffsets>1288</LeafOffsets>
+        <LeafOffsets>1296</LeafOffsets>
+        <LeafOffsets>1320</LeafOffsets>
+        <LeafOffsets>1328</LeafOffsets>
+        <LeafOffsets>1336</LeafOffsets>
+        <LeafOffsets>1344</LeafOffsets>
+        <LeafOffsets>1368</LeafOffsets>
+        <LeafOffsets>1376</LeafOffsets>
+        <LeafOffsets>1384</LeafOffsets>
+        <LeafOffsets>1392</LeafOffsets>
+        <LeafOffsets>1416</LeafOffsets>
+        <LeafOffsets>1424</LeafOffsets>
+        <LeafOffsets>1432</LeafOffsets>
+        <LeafOffsets>1832</LeafOffsets>
+        <LeafOffsets>2432</LeafOffsets>
+        <LeafOffsets>2632</LeafOffsets>
+        <LeafOffsets>2832</LeafOffsets>
+        <LeafOffsets>2836</LeafOffsets>
+        <LeafOffsets>2840</LeafOffsets>
+        <LeafOffsets>2844</LeafOffsets>
+        <LeafOffsets>2848</LeafOffsets>
+        <LeafOffsets>2856</LeafOffsets>
+        <LeafOffsets>2864</LeafOffsets>
+        <LeafOffsets>2876</LeafOffsets>
+        <LeafOffsets>2888</LeafOffsets>
+        <LeafOffsets>5312</LeafOffsets>
+        <LeafOffsets>5320</LeafOffsets>
+        <LeafOffsets>5328</LeafOffsets>
+        <LeafOffsets>5336</LeafOffsets>
+        <LeafOffsets>5344</LeafOffsets>
+        <LeafOffsets>5352</LeafOffsets>
+        <DataTypeId>22</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>5360</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_99XE2S2bwAbmwGRM2FBzbH</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="0744da08-f91d-48ec-9ba7-d9bca9da6feb">
+        <Elements type="type_info.StructElement" uuid="4fb47c8d-d4fe-4942-9122-4688eedcc713">
+          <Dimensions>1</Dimensions>
+          <Dimensions>5</Dimensions>
+          <Type type="type_info.NonVirtualBusType" uuid="e01e05be-27a4-42cf-a37f-6b01e7a88664"/>
+          <Name>mf</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="d0ec4eeb-35dc-4a27-a3b6-ff7752664101">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origNumMF</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>8</LeafOffsets>
+        <LeafOffsets>16</LeafOffsets>
+        <LeafOffsets>48</LeafOffsets>
+        <LeafOffsets>56</LeafOffsets>
+        <LeafOffsets>64</LeafOffsets>
+        <LeafOffsets>72</LeafOffsets>
+        <LeafOffsets>104</LeafOffsets>
+        <LeafOffsets>112</LeafOffsets>
+        <LeafOffsets>120</LeafOffsets>
+        <LeafOffsets>128</LeafOffsets>
+        <LeafOffsets>160</LeafOffsets>
+        <LeafOffsets>168</LeafOffsets>
+        <LeafOffsets>176</LeafOffsets>
+        <LeafOffsets>184</LeafOffsets>
+        <LeafOffsets>216</LeafOffsets>
+        <LeafOffsets>224</LeafOffsets>
+        <LeafOffsets>232</LeafOffsets>
+        <LeafOffsets>240</LeafOffsets>
+        <LeafOffsets>272</LeafOffsets>
+        <LeafOffsets>280</LeafOffsets>
+        <DataTypeId>19</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>288</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_CkkyJlJR1tClO5r7TICQpH</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="e887f6c1-de23-4ea3-acaf-de0fecb852e4">
+        <Elements type="type_info.StructElement" uuid="cc506c28-ba16-44b5-9a2f-16fdcd8f2046">
+          <Dimensions>1</Dimensions>
+          <Dimensions>5</Dimensions>
+          <Type type="type_info.NonVirtualBusType" uuid="55a43b5d-de95-42ea-856e-18a1115d9fb2"/>
+          <Name>mf</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="5076c3a3-d22e-4777-b70b-66ad7f37e6be">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origNumMF</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>8</LeafOffsets>
+        <LeafOffsets>16</LeafOffsets>
+        <LeafOffsets>40</LeafOffsets>
+        <LeafOffsets>48</LeafOffsets>
+        <LeafOffsets>56</LeafOffsets>
+        <LeafOffsets>64</LeafOffsets>
+        <LeafOffsets>88</LeafOffsets>
+        <LeafOffsets>96</LeafOffsets>
+        <LeafOffsets>104</LeafOffsets>
+        <LeafOffsets>112</LeafOffsets>
+        <LeafOffsets>136</LeafOffsets>
+        <LeafOffsets>144</LeafOffsets>
+        <LeafOffsets>152</LeafOffsets>
+        <LeafOffsets>160</LeafOffsets>
+        <LeafOffsets>184</LeafOffsets>
+        <LeafOffsets>192</LeafOffsets>
+        <LeafOffsets>200</LeafOffsets>
+        <LeafOffsets>208</LeafOffsets>
+        <LeafOffsets>232</LeafOffsets>
+        <LeafOffsets>240</LeafOffsets>
+        <DataTypeId>21</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>248</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_FOoMlVQ4d9OgoZkrIa8vkE</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="e691b0a1-34df-4549-911d-29590b3c09df">
+        <Elements type="type_info.StructElement" uuid="ac927e83-d84b-4ab2-ade8-10ac3be3ca43">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>SimulinkDiagnostic</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="d0e58bfb-a180-43cb-8863-59c1810e2c82">
+          <Dimensions>1</Dimensions>
+          <Dimensions>31</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>Model</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="cae67855-478f-440b-bb68-c6ccbbeb918d">
+          <Dimensions>1</Dimensions>
+          <Dimensions>55</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>Block</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="10f69c41-61d3-4c8c-9bff-19967f83a92e">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>OutOfRangeInputValue</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="14966673-a1b1-4ca5-8b23-6dfec65b9b82">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>NoRuleFired</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="257dabaf-33e1-428e-872c-f8a02c517f29">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>EmptyOutputFuzzySet</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>1</LeafOffsets>
+        <LeafOffsets>32</LeafOffsets>
+        <LeafOffsets>87</LeafOffsets>
+        <LeafOffsets>88</LeafOffsets>
+        <LeafOffsets>89</LeafOffsets>
+        <DataTypeId>17</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>96</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_KSzUF3ZKX11R2nG5BR9DVE</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="55a43b5d-de95-42ea-856e-18a1115d9fb2">
+        <Elements type="type_info.StructElement" uuid="fb4b7a99-ceee-4e3a-b150-5f79c3a49903">
+          <Dimensions>1</Dimensions>
+          <Dimensions>5</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>type</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="38e14296-2c7e-445e-8b5d-068513898976">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origTypeLength</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="4a51c34d-5c47-4d22-8630-678c89e019f7">
+          <Dimensions>1</Dimensions>
+          <Dimensions>3</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>params</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="89191962-6940-4f17-bc45-7c365042c9a4">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origParamLength</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>8</LeafOffsets>
+        <LeafOffsets>16</LeafOffsets>
+        <LeafOffsets>40</LeafOffsets>
+        <DataTypeId>20</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>48</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_RCP1oovUDF2zF6C9vcJmtG</Name>
+      </Types>
+      <Types type="type_info.NonVirtualBusType" uuid="e01e05be-27a4-42cf-a37f-6b01e7a88664">
+        <Elements type="type_info.StructElement" uuid="9fd19634-50f0-4ada-8536-f281a2cad6e2">
+          <Dimensions>1</Dimensions>
+          <Dimensions>8</Dimensions>
+          <Type type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507"/>
+          <Name>type</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="9b3c17ea-7692-4aca-a783-361f1d485f15">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origTypeLength</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="12561af7-159b-40ef-9b5e-983931171749">
+          <Dimensions>1</Dimensions>
+          <Dimensions>4</Dimensions>
+          <Type type="type_info.NumericType" uuid="07acd6a3-bb4d-45dd-8253-2f3eb85d71e5"/>
+          <Name>params</Name>
+        </Elements>
+        <Elements type="type_info.StructElement" uuid="ee4542df-0516-4b7d-8729-a4c4f3f2220a">
+          <Dimensions>1</Dimensions>
+          <Dimensions>1</Dimensions>
+          <Type type="type_info.NumericType" uuid="323ed5f0-cc4b-4a95-afaf-feda38e0c9dd"/>
+          <Name>origParamLength</Name>
+        </Elements>
+        <LeafOffsets>0</LeafOffsets>
+        <LeafOffsets>8</LeafOffsets>
+        <LeafOffsets>16</LeafOffsets>
+        <LeafOffsets>48</LeafOffsets>
+        <DataTypeId>18</DataTypeId>
+        <MxClassId>2</MxClassId>
+        <Size>56</Size>
+        <typeEnum>STRUCT</typeEnum>
+        <Name>struct_nzio95uOTTdCwjTfdOIlUG</Name>
+      </Types>
+      <Types type="type_info.Type" uuid="1813b78b-01e4-4bc0-bde7-bf7b771c5b91">
+        <Name>timer_uint32_pair</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="f7e31aab-5c0e-4bc9-8e29-9f908a4b3a3e">
+        <MxClassId>11</MxClassId>
+        <Size>2</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>uint16</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="b1d9508c-bb54-4386-9bc3-5976205814c4">
+        <MxClassId>13</MxClassId>
+        <Size>4</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>uint32</Name>
+      </Types>
+      <Types type="type_info.FixedPointType" uuid="b0646041-eb15-41a7-96fd-f0e77fddb81b">
+        <DataTypeId>16</DataTypeId>
+        <Size>8</Size>
+        <typeEnum>FIXPOINT</typeEnum>
+        <Name>uint64</Name>
+      </Types>
+      <Types type="type_info.NumericType" uuid="9230998e-8491-43aa-8f43-50937aae2507">
+        <MxClassId>9</MxClassId>
+        <Size>1</Size>
+        <typeEnum>NUMERIC</typeEnum>
+        <Name>uint8</Name>
+      </Types>
+      <isInitialized>true</isInitialized>
+    </typeTable>
+    <varTsUIDMap type="ModelRefInfoRepo.VarTsUIDMap" uuid="0ecdc8e0-702a-4c4e-9979-1ced3151bb46"/>
+  </ModelRefInfoRepo.ModelRefInfoRoot>
+</MF0>

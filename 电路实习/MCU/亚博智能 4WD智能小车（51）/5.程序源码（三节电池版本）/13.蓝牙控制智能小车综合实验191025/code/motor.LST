@@ -1,0 +1,378 @@
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MOTOR
+OBJECT MODULE PLACED IN motor.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE motor.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          #include "motor.h"
+   2          #include "STC12C5A60S2.H"
+   3          
+   4          
+   5          unsigned char pwm_val_left  = 0;//变量定义
+   6          unsigned char pwm_val_right = 0;
+   7          
+   8          //速度调节变量 0-255,0最小,255最大
+   9          unsigned char push_val_left  = 200;  //左电机占空比push_val_left/255
+  10          unsigned char push_val_right = 200;  //右电机占空比push_val_right/255
+  11          
+  12          //灭火风扇调速
+  13          unsigned char pwm_val_fan  = 0;         //变量定义 
+  14          unsigned char push_val_fan  = 0;  //风扇电机占空比push_val_fan/255
+  15          
+  16          bit Right_PWM_ON = 1;                //右电机PWM开关
+  17          bit Left_PWM_ON = 1;                         //左电机PWM开关
+  18          
+  19          //定义电机引脚
+  20          sbit Left_motor_go=P2^1;                 //左电机前进AIN2
+  21          sbit Left_motor_back=P2^2;               //左电机后退AIN1
+  22          sbit Right_motor_go=P2^4;                //右电机前进BIN2
+  23          sbit Right_motor_back=P2^3;              // 右电机后退BIN1
+  24          sbit Left_motor_pwm=P2^0;                //左电机控速PWMA
+  25          sbit Right_motor_pwm=P2^5;               //右电机控速PWMB
+  26          
+  27          //灭火电机引脚设置
+  28          sbit OutfirePin = P0^0;
+  29          
+  30          //定义变量
+  31          unsigned char servocount=0;        
+  32          unsigned char myangle = 90;
+  33          unsigned int CarSpeedControl = 100;
+  34          
+  35          /**
+  36          * Function       pwm_out_left_motor
+  37          * @author        Danny
+  38          * @date          2017.08.16
+  39          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+  40          * @param         void
+  41          * @retval        void
+  42          * @par History   无
+  43          */                                        
+  44          void pwm_out_left_motor(void)
+  45          {  
+  46   1           if(Left_PWM_ON)
+  47   1           {
+  48   2                if(pwm_val_left<=push_val_left)
+  49   2                    {
+  50   3                        Left_motor_pwm =1; 
+  51   3                    }
+  52   2                    else 
+  53   2                    {
+  54   3                         Left_motor_pwm=0;
+  55   3                }
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 2   
+
+  56   2                if(pwm_val_left>=255) 
+  57   2                    pwm_val_left=0;
+  58   2           }
+  59   1           else    
+  60   1           {
+  61   2                Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+  62   2           }
+  63   1      }
+  64          
+  65          /**
+  66          * Function       pwm_out_right_motor
+  67          * @author        Danny
+  68          * @date          2017.08.16
+  69          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+  70          * @param         void
+  71          * @retval        void
+  72          * @par History   无
+  73          */  
+  74          void pwm_out_right_motor(void)
+  75          { 
+  76   1          if(Right_PWM_ON)
+  77   1          { 
+  78   2              if(pwm_val_right<=push_val_right)       
+  79   2                  {
+  80   3                      Right_motor_pwm=1;                                                      
+  81   3              }
+  82   2                  else 
+  83   2                  {
+  84   3                      Right_motor_pwm=0;
+  85   3              }
+  86   2                  if(pwm_val_right>=255) //这里的20代表的是pwm为20ms即50hz
+  87   2                  pwm_val_right=0;
+  88   2          }
+  89   1          else    
+  90   1          {
+  91   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+  92   2          }
+  93   1      }
+  94          
+  95          /**
+  96          * Function       pwm_out_left_motor
+  97          * @author        liusen
+  98          * @date          2017.12.26
+  99          * @brief         调节风扇速度
+ 100          * @param         void
+ 101          * @retval        void
+ 102          * @par History   无
+ 103          */                                        
+ 104          void pwm_out_fan_motor(void)
+ 105          {  
+ 106   1      
+ 107   1            if(pwm_val_fan <= push_val_fan)
+ 108   1            {
+ 109   2                OutfirePin = 0; 
+ 110   2            }
+ 111   1            else 
+ 112   1            {
+ 113   2                OutfirePin = 1;
+ 114   2            }
+ 115   1            if(pwm_val_fan >= 255) 
+ 116   1            pwm_val_fan=0;
+ 117   1      
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 3   
+
+ 118   1      }
+ 119          
+ 120          /**
+ 121          * Function       run
+ 122          * @author        Danny
+ 123          * @date          2017.08.16
+ 124          * @brief         小车前进
+ 125          * @param[in]     void
+ 126          * @param[out]    void
+ 127          * @retval        void
+ 128          * @par History   无
+ 129          */
+ 130          void run(unsigned int v_iCarSpeed)
+ 131          {
+ 132   1              //左电机前进
+ 133   1              Left_motor_go = 1;   //左电机前进使能
+ 134   1              Left_motor_back = 0;   //左电机后退禁止
+ 135   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 136   1              push_val_left=v_iCarSpeed;
+ 137   1               
+ 138   1              //右电机前进
+ 139   1              Right_motor_go=1;   //右电机前进使能
+ 140   1              Right_motor_back=0;  //右电机后退禁止
+ 141   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 142   1              push_val_right=v_iCarSpeed;
+ 143   1        
+ 144   1              return;
+ 145   1      }
+ 146          
+ 147          /**
+ 148          * Function       brake
+ 149          * @author        Danny
+ 150          * @date          2017.08.16
+ 151          * @brief         小车刹车
+ 152          * @param[in]     void
+ 153          * @param[out]    void
+ 154          * @retval        void
+ 155          * @par History   无
+ 156          */
+ 157          void brake()
+ 158          {
+ 159   1              //左电机停止
+ 160   1              Left_motor_go = 0;   //左电机前进禁止
+ 161   1              Left_motor_back = 0; //左电机后退禁止
+ 162   1               
+ 163   1              //右电机停止
+ 164   1              Right_motor_go=0;   //右电机前进禁止
+ 165   1              Right_motor_back=0;  //右电机后退禁止
+ 166   1       
+ 167   1              return;
+ 168   1      }
+ 169          
+ 170          /**
+ 171          * Function       left
+ 172          * @author        Danny
+ 173          * @date          2017.08.16
+ 174          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 175          * @param[in1]    left_speed:左轮速度
+ 176          * @param[in2]    right_speed:右轮速度
+ 177          * @param[out]    void
+ 178          * @retval        void
+ 179          * @par History   无
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 4   
+
+ 180          */
+ 181          void left(unsigned int v_iCarSpeed)
+ 182          {
+ 183   1              //左电机停止
+ 184   1              Left_motor_go = 0;   //左电机前进禁止
+ 185   1              Left_motor_back = 0;   //左电机后退禁止
+ 186   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 187   1              push_val_left=0;
+ 188   1               
+ 189   1              //右电机前进
+ 190   1              Right_motor_go=1;   //右电机前进使能
+ 191   1              Right_motor_back=0;  //右电机后退禁止
+ 192   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 193   1              push_val_right=v_iCarSpeed;
+ 194   1        
+ 195   1              return;
+ 196   1      }
+ 197          
+ 198          /**
+ 199          * Function       right
+ 200          * @author        Danny
+ 201          * @date          2017.08.16
+ 202          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 203          * @param[in1]    left_speed:左轮速度
+ 204          * @param[in2]    right_speed:右轮速度
+ 205          * @param[out]    void
+ 206          * @retval        void
+ 207          * @par History   无
+ 208          */
+ 209          void right(unsigned int v_iCarSpeed)
+ 210          {
+ 211   1              //左电机前进
+ 212   1              Left_motor_go = 1;   //左电机前进使能
+ 213   1              Left_motor_back = 0;   //左电机后退禁止
+ 214   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 215   1              push_val_left=v_iCarSpeed;
+ 216   1               
+ 217   1              //右电机停止
+ 218   1              Right_motor_go=0;   //右电机前进禁止
+ 219   1              Right_motor_back=0;  //右电机后退禁止
+ 220   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 221   1              push_val_right=0;
+ 222   1        
+ 223   1        return;
+ 224   1      }
+ 225          
+ 226          /**
+ 227          * Function       spin_left
+ 228          * @author        Danny
+ 229          * @date          2017.08.16
+ 230          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 231          * @param[in1]    left_speed:左轮速度
+ 232          * @param[in2]    right_speed:右轮速度
+ 233          * @param[out]    void
+ 234          * @retval        void
+ 235          * @par History   无
+ 236          */
+ 237          void spin_left(unsigned int v_iCarSpeed1, unsigned int v_iCarSpeed2)
+ 238          {
+ 239   1              //左电机后退
+ 240   1              Left_motor_go = 0;   //左电机前进禁止
+ 241   1              Left_motor_back = 1;   //左电机后退使能
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 5   
+
+ 242   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 243   1              push_val_left=v_iCarSpeed1;
+ 244   1               
+ 245   1              //右电机前进
+ 246   1              Right_motor_go=1;   //右电机前进使能
+ 247   1              Right_motor_back=0;  //右电机后退禁止
+ 248   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 249   1              push_val_right=v_iCarSpeed2;
+ 250   1        
+ 251   1              return;
+ 252   1      }
+ 253          
+ 254          /**
+ 255          * Function       spin_right
+ 256          * @author        Danny
+ 257          * @date          2017.08.16
+ 258          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 259          * @param[in1]    left_speed:左轮速度
+ 260          * @param[in2]    right_speed:右轮速度
+ 261          * @param[out]    void
+ 262          * @retval        void
+ 263          * @par History   无
+ 264          */
+ 265          void spin_right(unsigned int v_iCarSpeed1, unsigned int v_iCarSpeed2)
+ 266          {
+ 267   1              //左电机前进
+ 268   1              Left_motor_go = 1;   //左电机前进使能
+ 269   1              Left_motor_back = 0;  //左电机后退禁止
+ 270   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 271   1              push_val_left=v_iCarSpeed1;
+ 272   1               
+ 273   1              //右电机后退
+ 274   1              Right_motor_go=0;   //右电机前进禁止
+ 275   1              Right_motor_back=1;  //右电机后退使能
+ 276   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 277   1              push_val_right=v_iCarSpeed2;
+ 278   1        
+ 279   1              return;
+ 280   1      }
+ 281          
+ 282          /**
+ 283          * Function       back
+ 284          * @author        Danny
+ 285          * @date          2017.08.16
+ 286          * @brief         小车后退 
+ 287          * @param[in1]    left_speed:左轮速度
+ 288          * @param[in2]    right_speed:右轮速度
+ 289          * @param[out]    void
+ 290          * @retval        void
+ 291          * @par History   无
+ 292          */
+ 293          void back(unsigned int v_iCarSpeed)
+ 294          {
+ 295   1              //左电机后退
+ 296   1              Left_motor_go = 0;   //左电机前进禁止
+ 297   1              Left_motor_back = 1; //左电机后退使能
+ 298   1              //更新指定管脚的PWM值，更改可实现控速（0-255）
+ 299   1              push_val_left=v_iCarSpeed;
+ 300   1               
+ 301   1              //右电机后退
+ 302   1              Right_motor_go=0;   //右电机前进禁止
+ 303   1              Right_motor_back=1; //右电机后退使能(0-255）
+C51 COMPILER V9.00   MOTOR                                                                 06/06/2018 15:29:41 PAGE 6   
+
+ 304   1              push_val_right=v_iCarSpeed;
+ 305   1        
+ 306   1              return;
+ 307   1      }
+ 308          
+ 309          /*舵机控制*/
+ 310          
+ 311          /**
+ 312          * Function       delay
+ 313          * @author        Danny
+ 314          * @date          2017.08.16
+ 315          * @brief         延时函数
+ 316          * @param         xms：延时时间（ms）
+ 317          * @retval        void
+ 318          * @par History   无
+ 319          */
+ 320          void delay(unsigned int xms)                            
+ 321          {
+ 322   1              unsigned int i,j;
+ 323   1              for(i=xms;i>0;i--)                    
+ 324   1              for(j=900;j>0;j--);
+ 325   1      }
+ 326          
+ 327          /**
+ 328          * Function       servo_appointed_detection
+ 329          * @author        Danny
+ 330          * @date          2017.08.16
+ 331          * @brief         舵机旋转到指定角度
+ 332          * @param[in]     pos：指定的角度
+ 333          * @param[out]    void
+ 334          * @retval        void
+ 335          * @par History   无
+ 336          */
+ 337          void servo_appointed_detection(int pos)
+ 338          {
+ 339   1              int i = 0;
+ 340   1              for (i = 0; i <= 1; i++)        //产生PWM个数，等效延时以保证能转到响应角度
+ 341   1              {
+ 342   2              myangle= pos;                           //模拟产生PWM
+ 343   2                      //delay(20);
+ 344   2              }
+ 345   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    261    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =     10    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

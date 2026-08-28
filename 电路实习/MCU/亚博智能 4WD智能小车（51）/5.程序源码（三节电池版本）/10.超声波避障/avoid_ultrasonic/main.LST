@@ -1,0 +1,508 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         avoid_ultrasonic.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        超声波避障实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          #include <intrins.h>           //包含nop等系统函数
+  14          #include <stdio.h>
+  15          
+  16          //定义电机引脚
+  17          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  18          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  19          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  20          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  21          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  22          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  23          
+  24          //按键引脚定义
+  25          sbit key = P2^7;
+  26          
+  27          //超声波引脚定义
+  28          sbit EchoPin=P3^6;
+  29          sbit TrigPin=P3^7;
+  30          
+  31          //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+  32          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  33          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  34          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  35          
+  36          
+  37          //超声波距离
+  38          unsigned int distance ;
+  39          unsigned int count;
+  40          
+  41          unsigned char pwm_val_left  =0;//变量定义
+  42          unsigned char pwm_val_right =0;
+  43          
+  44          //速度调节变量 0-20,0最小,20最大
+  45          unsigned char push_val_left =15;//左电机占空比push_val_left/20
+  46          unsigned char push_val_right=15;//右电机占空比push_val_right/20 
+  47          
+  48          bit Right_PWM_ON=1;                 //右电机PWM开关
+  49          bit Left_PWM_ON =1;                         //左电机PWM开关
+  50          
+  51          /**
+  52          * Function       delay
+  53          * @author        Danny
+  54          * @date          2017.08.16
+  55          * @brief         延时函数
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 2   
+
+  56          * @param         xms：延时时间（ms）
+  57          * @retval        void
+  58          * @par History   无
+  59          */
+  60          void delay(unsigned int xms)                            
+  61          {
+  62   1          unsigned int i,j;
+  63   1              for(i=xms;i>0;i--)                    
+  64   1          for(j=900;j>0;j--);
+  65   1      }
+  66          
+  67          /**
+  68          * Function       pwm_out_left_motor
+  69          * @author        Danny
+  70          * @date          2017.08.16
+  71          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+  72          * @param         void
+  73          * @retval        void
+  74          * @par History   无
+  75          */                                        
+  76          void pwm_out_left_motor(void)
+  77          {  
+  78   1           if(Left_PWM_ON)
+  79   1           {
+  80   2                if(pwm_val_left<=push_val_left)
+  81   2                    {  
+  82   3                        Left_motor_pwm =1; 
+  83   3                    }
+  84   2                    else 
+  85   2                    {
+  86   3                         Left_motor_pwm=0;
+  87   3                }
+  88   2                if(pwm_val_left>=20) //这里的20代表的是pwm为20ms即50hz
+  89   2                    pwm_val_left=0;
+  90   2           }
+  91   1           else    
+  92   1           {
+  93   2                Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+  94   2           }
+  95   1      }
+  96          
+  97          /**
+  98          * Function       pwm_out_right_motor
+  99          * @author        Danny
+ 100          * @date          2017.08.16
+ 101          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 102          * @param         void
+ 103          * @retval        void
+ 104          * @par History   无
+ 105          */  
+ 106          void pwm_out_right_motor(void)
+ 107          { 
+ 108   1          if(Right_PWM_ON)
+ 109   1          { 
+ 110   2              if(pwm_val_right<=push_val_right)       
+ 111   2                  {
+ 112   3                      Right_motor_pwm=1;                                                      
+ 113   3              }
+ 114   2                  else 
+ 115   2                  {
+ 116   3                      Right_motor_pwm=0;
+ 117   3              }
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 3   
+
+ 118   2                  if(pwm_val_right>=20) //这里的20代表的是pwm为20ms即50hz
+ 119   2                  pwm_val_right=0;
+ 120   2          }
+ 121   1          else    
+ 122   1          {
+ 123   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 124   2          }
+ 125   1      }
+ 126          
+ 127          /**
+ 128          * Function       run
+ 129          * @author        Danny
+ 130          * @date          2017.08.16
+ 131          * @brief         小车前进
+ 132          * @param[in1]    left_speed:左轮速度
+ 133          * @param[in2]    right_speed:右轮速度
+ 134          * @param[out]    void
+ 135          * @retval        void
+ 136          * @par History   无
+ 137          */
+ 138          void run(unsigned char left_speed,unsigned char right_speed)
+ 139          {
+ 140   1              //左电机前进
+ 141   1              Left_motor_go = 1;     //左电机前进使能
+ 142   1              Left_motor_back = 0;   //左电机后退禁止
+ 143   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 144   1              push_val_left=left_speed;
+ 145   1               
+ 146   1              //右电机前进
+ 147   1              Right_motor_go=1;      //右电机前进使能
+ 148   1              Right_motor_back=0;    //右电机后退禁止
+ 149   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 150   1              push_val_right=right_speed;
+ 151   1        
+ 152   1              return;
+ 153   1      }
+ 154          
+ 155          /**
+ 156          * Function       brake
+ 157          * @author        Danny
+ 158          * @date          2017.08.16
+ 159          * @brief         小车刹车
+ 160          * @param[in]     time
+ 161          * @param[out]    void
+ 162          * @retval        void
+ 163          * @par History   无
+ 164          */
+ 165          void brake(unsigned int time)
+ 166          {
+ 167   1              //左电机停止
+ 168   1              Left_motor_go = 0;   //左电机前进禁止
+ 169   1              Left_motor_back = 0; //左电机后退禁止
+ 170   1               
+ 171   1              //右电机停止
+ 172   1              Right_motor_go=0;   //右电机前进禁止
+ 173   1              Right_motor_back=0; //右电机后退禁止
+ 174   1       
+ 175   1              //延时
+ 176   1              delay(time * 100);
+ 177   1              return;
+ 178   1      }
+ 179          
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 4   
+
+ 180          /**
+ 181          * Function       spin_left
+ 182          * @author        Danny
+ 183          * @date          2017.08.16
+ 184          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 185          * @param[in1]    time:延时时间
+ 186          * @param[out]    void
+ 187          * @retval        void
+ 188          * @par History   无
+ 189          */
+ 190          void spin_left(unsigned int time)
+ 191          {
+ 192   1              //左电机后退
+ 193   1              Left_motor_go = 0;     //左电机前进禁止
+ 194   1              Left_motor_back = 1;   //左电机后退使能
+ 195   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 196   1              push_val_left=10;
+ 197   1               
+ 198   1              //右电机前进
+ 199   1              Right_motor_go=1;     //右电机前进使能
+ 200   1              Right_motor_back=0;   //右电机后退禁止
+ 201   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 202   1              push_val_right=10;
+ 203   1      
+ 204   1              delay(time);
+ 205   1              return;
+ 206   1      }
+ 207          
+ 208          /**
+ 209          * Function       spin_right
+ 210          * @author        Danny
+ 211          * @date          2017.08.16
+ 212          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 213          * @param[in1]    time:延时时间
+ 214          * @param[out]    void
+ 215          * @retval        void
+ 216          * @par History   无
+ 217          */
+ 218          void spin_right(unsigned int time)
+ 219          {
+ 220   1              //左电机前进
+ 221   1              Left_motor_go = 1;    //左电机前进使能
+ 222   1              Left_motor_back = 0;  //左电机后退禁止
+ 223   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 224   1              push_val_left=10;
+ 225   1               
+ 226   1              //右电机后退
+ 227   1              Right_motor_go=0;     //右电机前进禁止
+ 228   1              Right_motor_back=1;   //右电机后退使能
+ 229   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 230   1              push_val_right=10;
+ 231   1      
+ 232   1              delay(time);
+ 233   1              return;
+ 234   1      }
+ 235          
+ 236          /**
+ 237          * Function       key_scan
+ 238          * @author        Danny
+ 239          * @date          2017.08.16
+ 240          * @brief         按键检测(包含软件按键去抖)
+ 241          * @param[in]     void
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 5   
+
+ 242          * @param[out]    void
+ 243          * @retval        void
+ 244          * @par History   无
+ 245          */
+ 246          void key_scan(void)
+ 247          {
+ 248   1              while (key!=0);         //当按键没有被按下一直循环
+ 249   1              while (key==0)          //当按键被按下时
+ 250   1              {
+ 251   2              delay(10);              //延时10ms
+ 252   2              if (key==0)         //第二次判断按键是否被按下
+ 253   2              {    
+ 254   3                      delay(100);   
+ 255   3                      while (key==0); //判断按键是否被松开    
+ 256   3              }    
+ 257   2              }
+ 258   1      }
+ 259          
+ 260          /**
+ 261          * Function       timer0
+ 262          * @author        Danny
+ 263          * @date          2017.08.16
+ 264          * @brief         TIMER0中断服务子函数产生PWM信号,用于电机控速
+ 265          * @param[in]     void
+ 266          * @param[out]    void
+ 267          * @retval        void
+ 268          * @par History   无
+ 269          */
+ 270          void timer0()interrupt 1  
+ 271          {
+ 272   1           TH0=0XFC;        //1Ms定时
+ 273   1               TL0=0X66;
+ 274   1               
+ 275   1               pwm_val_left++;
+ 276   1               pwm_val_right++;
+ 277   1               pwm_out_left_motor();
+ 278   1               pwm_out_right_motor();
+ 279   1      }
+ 280          
+ 281           /**
+ 282          * Function       timer1
+ 283          * @author        Danny
+ 284          * @date          2017.08.16
+ 285          * @brief         TIMER1中断服务子函数.
+ 286          *                用于计算超声波高电平持续的时间
+ 287          * @param[in]     void
+ 288          * @param[out]    void
+ 289          * @retval        void
+ 290          * @par History   无
+ 291          */
+ 292          void timer1() interrupt 3  
+ 293          {
+ 294   1           TH1=0XFC;            //1000Us定时
+ 295   1               TL1=0X66;
+ 296   1               count++;
+ 297   1              
+ 298   1              if(count==18)
+ 299   1              {
+ 300   2                      TR1=0;                //禁止T1工作
+ 301   2                      TH1=0XFC;             //1000Us定时
+ 302   2                      TL1=0X66;
+ 303   2                      count =0;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 6   
+
+ 304   2              }        
+ 305   1      }
+ 306          
+ 307          /**
+ 308          * Function       Delay10us
+ 309          * @author        Danny
+ 310          * @date          2017.08.16
+ 311          * @brief         延时函数
+ 312          * @param         i：延时时间（us）
+ 313          * @retval        void
+ 314          * @par History   无
+ 315          */
+ 316           void Delay10us()   //10us延时函数 触发超声波测距时使用
+ 317          { 
+ 318   1              unsigned char i = 5;
+ 319   1          while(i--)
+ 320   1              {
+ 321   2              _nop_(); 
+ 322   2              _nop_(); 
+ 323   2              _nop_(); 
+ 324   2              _nop_(); 
+ 325   2              }
+ 326   1      } 
+ 327          
+ 328          /**
+ 329          * Function       ultrasonic_trigger
+ 330          * @author        Danny
+ 331          * @date          2017.08.16
+ 332          * @brief         超声波触发函数
+ 333          * @param         void
+ 334          * @retval        void
+ 335          * @par History   无
+ 336          */
+ 337          void ultrasonic_trigger()
+ 338          {
+ 339   1              TrigPin = 1;
+ 340   1              Delay10us();
+ 341   1              TrigPin = 0;
+ 342   1              Delay10us();
+ 343   1      }
+ 344          
+ 345          /**
+ 346          * Function       measure_Distance
+ 347          * @author        Danny
+ 348          * @date          2017.08.16
+ 349          * @brief         超声波测距函数
+ 350          * @param         void
+ 351          * @retval        void
+ 352          * @par History   无
+ 353          */
+ 354          void measure_Distance()
+ 355          {
+ 356   1              unsigned char l;
+ 357   1              unsigned int h,y;
+ 358   1         
+ 359   1              ultrasonic_trigger();
+ 360   1              while(!EchoPin);           //触发超声波测距后，等待电平变成高电平，计时开始
+ 361   1              TR1 =1;
+ 362   1              while(EchoPin);    //超声波回波之后，等待电平变成低电平，计时结束
+ 363   1              TR1=0;
+ 364   1              l=TL1;
+ 365   1              h=TH1;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 7   
+
+ 366   1              y=(h<<8) +l;
+ 367   1              y=y-0xfc66;                //us部分
+ 368   1              distance=y+1000*count;  //计算总时间，us部分+定时器计数的次数（每次1000us）
+ 369   1              TL1=0x66;
+ 370   1              TH1=0xfc;
+ 371   1              distance= 0.017*distance;//换算公式：us/58=cm 即0.017*us=cm
+ 372   1              TrigPin =0;                             
+ 373   1              count=0;
+ 374   1         
+ 375   1              return;
+ 376   1      }
+ 377          
+ 378          /**
+ 379          * Function       main
+ 380          * @author        Danny
+ 381          * @date          2017.08.16
+ 382          * @brief         先调用按键扫描函数，
+ 383          *                超声波避障模式开启
+ 384          * @param[in]     void
+ 385          * @retval        void
+ 386          * @par History   无
+ 387          */
+ 388          void main()
+ 389          {       
+ 390   1      
+ 391   1      //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+ 392   1      
+ 393   1          //设置P4口作为普通的IO口使用
+ 394   1              P4SW |= (1<<4);
+ 395   1              P4SW |= (1<<5);
+ 396   1              P4SW |= (1<<6);
+ 397   1              
+ 398   1              //设置P4口为强推挽输出模式
+ 399   1              P4M1 &= ~(1<<4); 
+ 400   1              P4M1 &= ~(1<<5);
+ 401   1              P4M1 &= ~(1<<6);
+ 402   1      
+ 403   1              P4M0 |= (1<<4);
+ 404   1              P4M0 |= (1<<5);
+ 405   1              P4M0 |= (1<<6);
+ 406   1      
+ 407   1              LED_R=0;
+ 408   1              LED_G=0;   
+ 409   1              LED_B=0;
+ 410   1      
+ 411   1      
+ 412   1              TMOD|=0X01;  //定时器0工作方式1
+ 413   1          TH0=0XFC;    //1ms定时，装入初值
+ 414   1          TL0=0X66;
+ 415   1          TR0=1;               //启动T0工作
+ 416   1          ET0=1;               //允许T0中断
+ 417   1      
+ 418   1              TMOD|=0X10;      //定时器1工作方式1
+ 419   1              TH1=0XFC;    //1ms定时，装入初值
+ 420   1          TL1=0X66;
+ 421   1          ET1=1;           //允许T1中断
+ 422   1              EA =1;       //开总中断 
+ 423   1      
+ 424   1              //初始化超声波管脚      
+ 425   1              TrigPin=0;
+ 426   1      
+ 427   1              //调用按键扫描函数
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 17:04:38 PAGE 8   
+
+ 428   1          key_scan(); 
+ 429   1      
+ 430   1              while(1)
+ 431   1              {
+ 432   2                      measure_Distance();
+ 433   2                      delay(100);
+ 434   2              if (distance > 35)
+ 435   2              {
+ 436   3                      run(10, 10);            //当距离障碍物较远时全速前进
+ 437   3              }
+ 438   2              else if (distance >= 25 && distance <= 35)
+ 439   2              {
+ 440   3                      run(5, 5);            //当快靠近障碍物时慢速前进
+ 441   3              }
+ 442   2              else if (distance < 25)
+ 443   2              {
+ 444   3                      spin_right(400);        //当靠近障碍物时原地右转大约90度
+ 445   3                      brake(1);
+ 446   3      
+ 447   3                      measure_Distance();     //再次测试判断前方距离
+ 448   3                              delay(100);
+ 449   3                      if (distance >= 25)
+ 450   3                      {         
+ 451   4                              run(5, 5);        //转弯后当前方距离大于25cm时前进
+ 452   4                      }
+ 453   3                      else if (distance < 25)
+ 454   3                      { 
+ 455   4                              spin_left(800);     //转弯后前方距离小于25cm时向左原地转弯180度
+ 456   4                              brake(1);
+ 457   4                              measure_Distance(); //再次测试判断前方距离
+ 458   4                                      delay(100);
+ 459   4                              if (distance >= 25)
+ 460   4                              {
+ 461   5                                      run(5, 5);     //转弯后当前方距离大于25cm时前进
+ 462   5                              }
+ 463   4                                      else if (distance < 25)
+ 464   4                              {
+ 465   5                                      spin_left(400);  //转弯后前方距离小于25cm时向左原地转弯90度
+ 466   5                                      brake(1);
+ 467   5                              }
+ 468   4                      }
+ 469   3                      }
+ 470   2              }
+ 471   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    677    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =      8    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

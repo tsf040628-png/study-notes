@@ -1,0 +1,5 @@
+VAR_CONFIG
+	::ai2 AT %IW."X20AI8321".AnalogInput02;
+	::ai3 AT %IW."X20AI8321".AnalogInput03;
+	::ai6 AT %IW."X20AI8321".AnalogInput06;
+END_VAR

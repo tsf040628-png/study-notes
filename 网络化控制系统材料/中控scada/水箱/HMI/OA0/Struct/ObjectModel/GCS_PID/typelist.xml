@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="_PID" desc="" arrayNum="1" elementType="">
+<elem name="PV" desc="测量值" type="REAL"/>
+<elem name="CSV" desc="外环给定值" type="REAL"/>
+<elem name="SWTR" desc="跟踪开关" type="BOOL"/>
+<elem name="TV" desc="跟踪值" type="REAL"/>
+<elem name="OA" desc="输出补偿值" type="REAL"/>
+<elem name="MV" desc="输出阀位" type="REAL"/>
+<elem name="FLAG" desc="质量码" type="UDINT"/>
+<elem name="SV" desc="设定值" type="REAL"/>
+<elem name="SWAM" desc="手自动开关：ON=自动，OFF=手动" type="BOOL"/>
+<elem name="SWSV" desc="内外给定选择：ON=外给定，OFF=内给定" type="BOOL"/>
+<elem name="PNSEL" desc="正反作用：ON=反作用，OFF=正作用" type="BOOL"/>
+<elem name="MODE" desc="工作模式值：3=TRACK，4=MAN，5=AUTO，6=CAS" type="USINT"/>
+<elem name="PB" desc="比例带大小" type="REAL"/>
+<elem name="TI" desc="积分时间(s)" type="REAL"/>
+<elem name="TD" desc="微分时间(s)" type="REAL"/>
+<elem name="KD" desc="微分滤波系数" type="REAL"/>
+<elem name="MANMV" desc="手动输出值" type="REAL"/>
+<elem name="EI" desc="偏差" type="REAL"/>
+<elem name="MVH" desc="输出限幅高限值" type="REAL"/>
+<elem name="MVL" desc="输出限幅低限值" type="REAL"/>
+<elem name="HORLIM" desc="输出扩展量程上限(小于等于10)" type="REAL"/>
+<elem name="LORLIM" desc="输出扩展量程下限(小于等于10)" type="REAL"/>
+<elem name="PVHH" desc="测量值高高限报警" type="REAL"/>
+<elem name="PVH" desc="测量值高限报警" type="REAL"/>
+<elem name="PVLL" desc="测量值低低限报警" type="REAL"/>
+<elem name="PVL" desc="测量值低限报警" type="REAL"/>
+<elem name="PVHYS" desc="测量值报警滞环值" type="REAL"/>
+<elem name="DMVLIM" desc="输出速率限幅值" type="REAL"/>
+<elem name="DL" desc="偏差报警限" type="REAL"/>
+<elem name="IA" desc="输入补偿值" type="REAL"/>
+<elem name="DB" desc="死区带大小" type="REAL"/>
+<elem name="DBHYS" desc="死区带滞环值" type="REAL"/>
+<elem name="MVSCH" desc="输出工程量上限" type="REAL"/>
+<elem name="MVSCL" desc="输出工程量下限" type="REAL"/>
+<elem name="SVSCH" desc="设定值工程量上限" type="REAL"/>
+<elem name="SVSCL" desc="设定值工程量下限" type="REAL"/>
+<elem name="STOPP" desc="比例停止开关" type="BOOL"/>
+<elem name="STOPI" desc="积分停止开关" type="BOOL"/>
+<elem name="NGN_OPT" desc="非线性模式：OFF=偏差平方根作用，ON=间隙作用" type="BOOL"/>
+<elem name="KN" desc="非线性增益系数[0,1]" type="REAL"/>
+<elem name="GW" desc="非线性增益范围" type="REAL"/>
+<elem name="SWDB" desc="死区开关" type="BOOL"/>
+<elem name="PID_OPT" desc="PID控制类型：0=普通，1=微分先行，2=比例微分先行" type="USINT"/>
+</struct>
+</typelist>

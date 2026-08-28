@@ -1,0 +1,966 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c ROM(COMPACT) BROWSE INCDIR(..\PS_2(2)) DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         PS2_control.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        PS2手柄控制小车综合实验
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          
+  13          #include "STC12C5A60S2.h"
+  14          #include "stdio.h"
+  15          #include "ps2.h"
+  16          
+  17          #define ON 1     //使能LED
+  18          #define OFF 0    //禁止LED
+  19                                                                                                                  
+  20          //定义电机引脚
+  21          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  22          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  23          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  24          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  25          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  26          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  27          
+  28          unsigned char pwm_val_left  =0; //变量定义
+  29          unsigned char pwm_val_right =0;
+  30          
+  31          //速度调节变量 0-200,0最小,200最大
+  32          unsigned char push_val_left =150;  // 左电机占空比push_val_left/200 
+  33          unsigned char push_val_right=150;  // 右电机占空比push_val_right/200 
+  34          
+  35          //蜂鸣器引脚定义
+  36          sbit FM=P2^7;
+  37          
+  38          //定义舵机引脚
+  39          sbit ServoPin=P0^5;
+  40          
+  41          
+  42          //舵机定时计数
+  43          int servocount=0;
+  44          
+  45          //定义舵机角度值
+  46          int myangle = 0;
+  47          
+  48          //定义RGB七彩灯引脚
+  49          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  50          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  51          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  52          
+  53          //电机控速开关                    
+  54          bit Left_PWM_ON=1;
+  55          bit Right_PWM_ON=1;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 2   
+
+  56          
+  57          //时间变量和小车速度，小车状态变量定义
+  58          unsigned char  time;             
+  59          int g_carstate = 0;
+  60          int g_ServoState = 0;     //1左摇 2 右摇
+  61          //小车速度档位
+  62          int g_volume = 0;
+  63          
+  64          //小车运行状态枚举
+  65          enum{
+  66                  enSTOP = 0,
+  67                  enRUN,
+  68                  enBACK,
+  69                  enLEFT,
+  70                  enRIGHT,
+  71                  enUPLEFT,
+  72                  enUPRIGHT,
+  73                  enDOWNLEFT,
+  74                  enDOWNRIGHT,
+  75                  enSPINLEFT,
+  76                  enSPINRIGHT
+  77          }enCarState;
+  78          
+  79          //宏定义电机速度档位
+  80          #define         enMinMin() do{\
+  81                                 push_val_left =50; \
+  82                                                     push_val_right =50;\
+  83                                                     }while(0)
+  84          
+  85          #define         enMin() do{\
+  86                                 push_val_left =100; \
+  87                                                     push_val_right =100;\
+  88                                                     }while(0)
+  89          
+  90          #define         enMidle() do{\
+  91                                 push_val_left =150; \
+  92                                                     push_val_right =150;\
+  93                                                     }while(0)
+  94          
+  95          #define         enMax() do{\
+  96                                 push_val_left =200; \
+  97                                                     push_val_right =200;\
+  98                                                     }while(0)
+  99                                                                                             
+ 100          /**
+ 101          * Function       delay
+ 102          * @author        Danny
+ 103          * @date          2017.08.16
+ 104          * @brief         延时函数
+ 105          * @param         xms：延时时间（ms）
+ 106          * @retval        void
+ 107          * @par History   无
+ 108          */      
+ 109          void delay(unsigned int xms)                            
+ 110          {
+ 111   1          unsigned int i,j;
+ 112   1              for(i=xms;i>0;i--)                    
+ 113   1          for(j=850;j>0;j--);
+ 114   1      }
+ 115          
+ 116          /**
+ 117          * Function       pwm_out_left_motor
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 3   
+
+ 118          * @author        Danny
+ 119          * @date          2017.08.16
+ 120          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+ 121          * @param         void
+ 122          * @retval        void
+ 123          * @par History   无
+ 124          */                         
+ 125          void pwm_out_left_motor(void)           
+ 126          {  
+ 127   1           if(Left_PWM_ON)
+ 128   1           {
+ 129   2                if(pwm_val_left<=push_val_left)
+ 130   2                    {
+ 131   3                        Left_motor_pwm =1; 
+ 132   3                    }
+ 133   2                    else 
+ 134   2                    {
+ 135   3                         Left_motor_pwm=0;
+ 136   3                }
+ 137   2                if(pwm_val_left>=200) //这里的200代表的是pwm为20ms即50hz
+ 138   2                    pwm_val_left=0;
+ 139   2           }
+ 140   1           else    
+ 141   1           {
+ 142   2                Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+ 143   2           }
+ 144   1      }
+ 145          
+ 146          
+ 147          /**
+ 148          * Function       pwm_out_right_motor
+ 149          * @author        Danny
+ 150          * @date          2017.08.16
+ 151          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 152          * @param         void
+ 153          * @retval        void
+ 154          * @par History   无
+ 155          */
+ 156          void pwm_out_right_motor(void)            
+ 157          { 
+ 158   1          if(Right_PWM_ON)
+ 159   1          { 
+ 160   2              if(pwm_val_right<=push_val_right)       
+ 161   2                  {
+ 162   3                      Right_motor_pwm=1;                                                      
+ 163   3              }
+ 164   2                  else 
+ 165   2                  {
+ 166   3                      Right_motor_pwm=0;
+ 167   3              }
+ 168   2                  if(pwm_val_right>=200) //这里的200代表的是pwm为20ms即50hz
+ 169   2                  pwm_val_right=0;
+ 170   2          }
+ 171   1          else    
+ 172   1          {
+ 173   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 174   2          }
+ 175   1      }
+ 176          
+ 177            /**
+ 178          * Function       servo_appointed_detection
+ 179          * @author        Danny
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 4   
+
+ 180          * @date          2017.08.16
+ 181          * @brief         舵机旋转到指定角度
+ 182          * @param[in]     pos：指定的角度
+ 183          * @param[out]    void
+ 184          * @retval        void
+ 185          * @par History   无
+ 186          */
+ 187          void servo_appointed_detection(int pos)
+ 188          {
+ 189   1              int i = 0;
+ 190   1              for (i = 0; i <= 15; i++) //产生PWM个数，等效延时以保证能转到响应角度
+ 191   1              {
+ 192   2              myangle = pos;          //模拟产生PWM
+ 193   2                      delay(20);
+ 194   2              }
+ 195   1      }
+ 196          
+ 197          /**
+ 198          * Function       run
+ 199          * @author        Danny
+ 200          * @date          2017.08.16
+ 201          * @brief         小车前进
+ 202          * @param[in1]    time :延时时间
+ 203          * @param[out]    void
+ 204          * @retval        void
+ 205          * @par History   无
+ 206          */
+ 207          void run(unsigned int time)
+ 208          {
+ 209   1              //左电机前进
+ 210   1              Left_motor_go = 1;   //左电机前进使能
+ 211   1              Left_motor_back = 0; //左电机后退禁止
+ 212   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 213   1              // push_val_left=CarSpeed;
+ 214   1               
+ 215   1              //右电机前进
+ 216   1              Right_motor_go=1;   //右电机前进使能
+ 217   1              Right_motor_back=0; //右电机后退禁止
+ 218   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 219   1              //push_val_right=CarSpeed;
+ 220   1        
+ 221   1              //延时
+ 222   1              delay(time * 100);
+ 223   1              return;
+ 224   1      }
+ 225          
+ 226          /**
+ 227          * Function       brake
+ 228          * @author        Danny
+ 229          * @date          2017.08.16
+ 230          * @brief         小车刹车
+ 231          * @param[in]     time
+ 232          * @param[out]    void
+ 233          * @retval        void
+ 234          * @par History   无
+ 235          */
+ 236          void brake(unsigned int time)
+ 237          {
+ 238   1              //左电机停止
+ 239   1              Left_motor_go = 0;   //左电机前进禁止
+ 240   1              Left_motor_back = 0; //左电机后退禁止
+ 241   1               
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 5   
+
+ 242   1              //右电机停止
+ 243   1              Right_motor_go=0;   //右电机前进禁止
+ 244   1              Right_motor_back=0;  //右电机后退禁止
+ 245   1       
+ 246   1              //延时
+ 247   1              delay(time * 100);
+ 248   1              return;
+ 249   1      }
+ 250          
+ 251          /**
+ 252          * Function       left
+ 253          * @author        Danny
+ 254          * @date          2017.08.16
+ 255          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 256          * @param[in]     time :延时时间
+ 257          * @param[out]    void
+ 258          * @retval        void
+ 259          * @par History   无
+ 260          */
+ 261          void left(unsigned int time)
+ 262          {
+ 263   1              //左电机停止
+ 264   1              Left_motor_go = 0;   //左电机前进禁止
+ 265   1              Left_motor_back = 0;   //左电机后退禁止
+ 266   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 267   1              // push_val_left=0;
+ 268   1               
+ 269   1              //右电机前进
+ 270   1              Right_motor_go=1;   //右电机前进使能
+ 271   1              Right_motor_back=0;  //右电机后退禁止
+ 272   1              //更新指定管脚的PWM值，更改可实现控速（0-200）
+ 273   1              //push_val_right=CarSpeed;
+ 274   1      
+ 275   1              //延时
+ 276   1              delay(time * 100);
+ 277   1              return;
+ 278   1      }
+ 279          
+ 280          /**
+ 281          * Function       right
+ 282          * @author        Danny
+ 283          * @date          2017.08.16
+ 284          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 285          * @param[in]     time:延时时间
+ 286          * @param[out]    void
+ 287          * @retval        void
+ 288          * @par History   无
+ 289          */
+ 290          void right(unsigned int time)
+ 291          {
+ 292   1              //左电机前进
+ 293   1              Left_motor_go = 1;   //左电机前进使能
+ 294   1              Left_motor_back = 0;   //左电机后退禁止
+ 295   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 296   1              //push_val_left=CarSpeed;
+ 297   1               
+ 298   1              //右电机停止
+ 299   1              Right_motor_go=0;   //右电机前进禁止
+ 300   1              Right_motor_back=0;  //右电机后退禁止
+ 301   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 302   1              push_val_right=0;
+ 303   1      
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 6   
+
+ 304   1              //延时
+ 305   1              delay(time * 100);  
+ 306   1              return;
+ 307   1      }
+ 308          
+ 309          /**
+ 310          * Function       spin_left
+ 311          * @author        Danny
+ 312          * @date          2017.08.16
+ 313          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 314          * @param[in]     time:延时时间
+ 315          * @param[out]    void
+ 316          * @retval        void
+ 317          * @par History   无
+ 318          */
+ 319          void spin_left(unsigned int time)
+ 320          {
+ 321   1              //左电机后退
+ 322   1              Left_motor_go = 0;   //左电机前进禁止
+ 323   1              Left_motor_back = 1;   //左电机后退使能
+ 324   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 325   1              // push_val_left=CarSpeed;
+ 326   1               
+ 327   1              //右电机前进
+ 328   1              Right_motor_go=1;   //右电机前进使能
+ 329   1              Right_motor_back=0;  //右电机后退禁止
+ 330   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 331   1              // push_val_right=CarSpeed;
+ 332   1      
+ 333   1              //延时
+ 334   1              delay(time * 100);  
+ 335   1              return;
+ 336   1      }
+ 337          
+ 338          /**
+ 339          * Function       spin_right
+ 340          * @author        Danny
+ 341          * @date          2017.08.16
+ 342          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 343          * @param[in]     time:延时时间
+ 344          * @param[out]    void
+ 345          * @retval        void
+ 346          * @par History   无
+ 347          */
+ 348          void spin_right(unsigned int time)
+ 349          {
+ 350   1              //左电机前进
+ 351   1              Left_motor_go = 1;   //左电机前进使能
+ 352   1              Left_motor_back = 0;  //左电机后退禁止
+ 353   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 354   1              //push_val_left=CarSpeed;
+ 355   1               
+ 356   1              //右电机后退
+ 357   1              Right_motor_go=0;   //右电机前进禁止
+ 358   1              Right_motor_back=1;  //右电机后退使能
+ 359   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 360   1              //push_val_right=CarSpeed;
+ 361   1      
+ 362   1              //延时
+ 363   1              delay(time * 100);  
+ 364   1              return;
+ 365   1      }
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 7   
+
+ 366          
+ 367          /**
+ 368          * Function       up_right
+ 369          * @author        Danny
+ 370          * @date          2017.08.16
+ 371          * @brief         小车往右上方转
+ 372          * @param[in]     time:延时时间
+ 373          * @param[out]    void
+ 374          * @retval        void
+ 375          * @par History   无
+ 376          */
+ 377          void up_right(unsigned int time)        //右上
+ 378          {
+ 379   1              Left_motor_go=1;
+ 380   1              Left_motor_back=0;
+ 381   1              //push_val_left=CarSpeed+50;
+ 382   1              push_val_left=18;
+ 383   1      
+ 384   1              Right_motor_go=1;
+ 385   1              Right_motor_back=0;
+ 386   1              //push_val_right=CarSpeed;
+ 387   1              push_val_right=10;
+ 388   1          //延时
+ 389   1          delay(time * 100);
+ 390   1          return;
+ 391   1      }
+ 392          
+ 393          /**
+ 394          * Function       down_right
+ 395          * @author        Danny
+ 396          * @date          2017.08.16
+ 397          * @brief         小车往右下方转
+ 398          * @param[in]     time:延时时间
+ 399          * @param[out]    void
+ 400          * @retval        void
+ 401          * @par History   无
+ 402          */
+ 403          void down_right(unsigned int time)  //右下
+ 404          {       
+ 405   1              Left_motor_go=0;
+ 406   1              Left_motor_back=1;
+ 407   1              //push_val_left=CarSpeed+50;
+ 408   1          push_val_left=18;
+ 409   1              Right_motor_go=0;
+ 410   1              Right_motor_back=1;
+ 411   1              //push_val_right=CarSpeed;
+ 412   1              push_val_right=10;
+ 413   1              delay(time * 100);
+ 414   1              return;
+ 415   1      }
+ 416          
+ 417          /**
+ 418          * Function       up_left
+ 419          * @author        Danny
+ 420          * @date          2017.08.16
+ 421          * @brief         小车往左上方转
+ 422          * @param[in]     time:延时时间
+ 423          * @param[out]    void
+ 424          * @retval        void
+ 425          * @par History   无
+ 426          */
+ 427          void up_left(unsigned int time)   
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 8   
+
+ 428          {
+ 429   1              Left_motor_go=1;
+ 430   1              Left_motor_back=0;
+ 431   1              //push_val_left=CarSpeed;
+ 432   1              push_val_left=10;
+ 433   1              Right_motor_go=1;
+ 434   1              Right_motor_back=0;
+ 435   1              //push_val_right=CarSpeed+50;
+ 436   1              push_val_right=18;
+ 437   1              delay(time * 100);
+ 438   1          return;
+ 439   1      }
+ 440          
+ 441          /**
+ 442          * Function       down_left
+ 443          * @author        Danny
+ 444          * @date          2017.08.16
+ 445          * @brief         小车往左下方转
+ 446          * @param[in]     time :延时时间
+ 447          * @param[out]    void
+ 448          * @retval        void
+ 449          * @par History   无
+ 450          */
+ 451          void down_left(unsigned int time)       
+ 452          {
+ 453   1              Left_motor_go=0;
+ 454   1              Left_motor_back=1;
+ 455   1              //push_val_left=CarSpeed;
+ 456   1              push_val_left=10;
+ 457   1              Right_motor_go=0;
+ 458   1              Right_motor_back=1;
+ 459   1              //push_val_right=CarSpeed+50;
+ 460   1              push_val_right=18;
+ 461   1              delay(time * 100);
+ 462   1              return;
+ 463   1      }
+ 464          
+ 465          /**
+ 466          * Function       back
+ 467          * @author        Danny
+ 468          * @date          2017.08.16
+ 469          * @brief         小车后退 
+ 470          * @param[in]     time ：延时时间
+ 471          * @param[out]    void
+ 472          * @retval        void
+ 473          * @par History   无
+ 474          */
+ 475          void back(unsigned int time)
+ 476          {
+ 477   1              //左电机后退
+ 478   1              Left_motor_go = 0;   //左电机前进禁止
+ 479   1              Left_motor_back = 1; //左电机后退使能
+ 480   1               
+ 481   1              //右电机后退
+ 482   1              Right_motor_go=0;    //右电机前进禁止
+ 483   1              Right_motor_back=1;  //右电机后退使能
+ 484   1        
+ 485   1              //延时
+ 486   1              delay(time * 100);
+ 487   1              return;
+ 488   1      }
+ 489          
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 9   
+
+ 490          /**
+ 491          * Function       timer0
+ 492          * @author        Danny
+ 493          * @date          2017.08.16
+ 494          * @brief         TIMER0中断服务子函数产生PWM信号，用于控制电机速度和控制舵机的转动
+ 495          * @param[in]     void
+ 496          * @param[out]    void
+ 497          * @retval        void
+ 498          * @par History   无
+ 499          */
+ 500          void timer0()interrupt 1 
+ 501          {
+ 502   1              int PulseWidth;
+ 503   1          TH0=0Xff;         //100us定时
+ 504   1              TL0=0Xa4;
+ 505   1              servocount++;
+ 506   1                                                     //定义脉宽变量
+ 507   1          PulseWidth = ((myangle*11)+500)/100 ;  //为了将0-180度转换为相应的脉宽值
+ 508   1          if(servocount == PulseWidth)
+ 509   1          {
+ 510   2                      ServoPin=0;                //将舵机接口电平置高
+ 511   2          }              
+ 512   1          if(servocount == 190)                  //190为最终调试获得的一个最佳值
+ 513   1          {
+ 514   2              servocount = 0;
+ 515   2              ServoPin=1;                //将舵机接口电平置低
+ 516   2          }
+ 517   1              pwm_val_left++;
+ 518   1              pwm_val_right++;
+ 519   1              pwm_out_left_motor();
+ 520   1              pwm_out_right_motor();
+ 521   1      }
+ 522          
+ 523          /**
+ 524          * Function       TIME0_Init
+ 525          * @author        Danny
+ 526          * @date          2017.08.16
+ 527          * @brief         定时器0初始化
+ 528          * @param[in]     void
+ 529          * @param[out]    void
+ 530          * @retval        void
+ 531          * @par History   无
+ 532          */
+ 533          void TIME0_Init(void)
+ 534          {
+ 535   1              TMOD |=0X01;    //定时器工作方式1
+ 536   1              TH0= 0Xff;      //100Us定时
+ 537   1          TL0= 0Xa4;
+ 538   1              TR0= 1;             //启动T0工作
+ 539   1              ET0= 1;             //允许T0中断
+ 540   1              EA = 1;         //开总中断
+ 541   1      }
+ 542          
+ 543          /**
+ 544          * Function       color_led
+ 545          * @author        Danny
+ 546          * @date          2017.08.16
+ 547          * @brief         由R,G,B三色的不同组合形成7种不同的色彩
+ 548          * @param[in1]    Red开关
+ 549          * @param[in2]    Green开关
+ 550          * @param[in3]    Blue开关
+ 551          * @retval        void
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 10  
+
+ 552          * @par History   无
+ 553          */
+ 554          void color_led(int v_iRed, int v_iGreen, int v_iBlue)
+ 555          {
+ 556   1              //红色LED
+ 557   1              v_iRed == ON ? (LED_R = 1): (LED_R = 0);
+ 558   1       
+ 559   1              //绿色LED
+ 560   1              v_iGreen == ON ? (LED_G = 1): (LED_G = 0);
+ 561   1        
+ 562   1              //蓝色LED
+ 563   1              v_iBlue == ON ? (LED_B = 1): (LED_B = 0);
+ 564   1      }
+ 565          
+ 566          
+ 567          /**
+ 568          * Function       UartInit
+ 569          * @author        Danny
+ 570          * @date          2017.08.16
+ 571          * @brief         串口初始化
+ 572          *                定时器工作方式2：
+ 573          *                实现的是自动重载：波特率的计算为：
+ 574          *                (2的SMOD次方/32)*(sysclk(单片机内部时钟频率)/12)/(256-TH1)
+ 575                           (系统默认下的SMOD是0，T1X12也是为0的)
+ 576                                           1/32*((11059200/12)/(256-FD))=9600 
+ 577          * @param[in]     void
+ 578          * @retval        void
+ 579          * @par History   无
+ 580          */
+ 581          
+ 582          void UartInit(void)   
+ 583          {
+ 584   1          SCON|=0x50;          //串行口工作在方式1，允许串行接收
+ 585   1          TMOD|=0x20;          //定时器1工作方式2，自动重载初值，TL1：初始值，TH1：重载值
+ 586   1          TH1=0xfd;            //初始化波特率为9600
+ 587   1              TL1=0xfd;
+ 588   1          TI=1;                        //发送标志位置1，表示发送完一个字节
+ 589   1          TR1=1;                       //定时器1开始工作
+ 590   1      }
+ 591          
+ 592          /**
+ 593          * Function       PS2_control
+ 594          * @author        Danny
+ 595          * @date          2017.07.25
+ 596          * @brief         PS2控制小车
+ 597          * @param[in]     void
+ 598          * @param[out]    void
+ 599          * @retval        void
+ 600          * @par History   无
+ 601          */
+ 602          void PS2_control()
+ 603          {
+ 604   1              //PS2按键变量定义
+ 605   1              stPS2KeyValue * PS2;
+ 606   1              
+ 607   1              PS2 = ReadPS2KeyValue();            //检测手柄按键之后获得的值
+ 608   1              //由data[3]和data[4]返回来的组合成16位的数组
+ 609   1              //如data[4]data[3]:当select按下时
+ 610   1              //FunBtn：0x1111 1111 1111 1110
+ 611   1              if((PS2->FunBtn & PSB_SELECT) == 0)
+ 612   1              {
+ 613   2                       printf("PSB_SELECT!\n");
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 11  
+
+ 614   2              }
+ 615   1                      
+ 616   1              if((PS2->FunBtn & PSB_START) == 0)
+ 617   1              {
+ 618   2                       printf("PSB_START!\n");
+ 619   2              }
+ 620   1                       
+ 621   1              if((PS2->FunBtn & PSB_L3) == 0)
+ 622   1              {
+ 623   2                      printf("PSB_L3!\n");
+ 624   2                      g_carstate = enSTOP;      //将小车定义为停止状态
+ 625   2              }
+ 626   1      
+ 627   1              if((PS2->FunBtn & PSB_R3) == 0)
+ 628   1              {
+ 629   2                      printf("PSB_R3!\n");
+ 630   2                      g_carstate = enSTOP;      //将小车定义为停止状态
+ 631   2              }
+ 632   1      
+ 633   1              if((PS2->FunBtn & PSB_PAD_UP) == 0)
+ 634   1              {
+ 635   2                      printf("PSB_PAD_UP!\n");
+ 636   2                      g_carstate = enRUN;       //将小车定义为前进状态
+ 637   2              }
+ 638   1      
+ 639   1              else if((PS2->FunBtn & PSB_PAD_RIGHT) == 0)
+ 640   1              {
+ 641   2                      printf("PSB_PAD_RIGHT!\n");
+ 642   2                      g_carstate = enRIGHT;     //将小车定义为状态右转
+ 643   2              }
+ 644   1              else if((PS2->FunBtn & PSB_PAD_DOWN) == 0)
+ 645   1              {
+ 646   2                      printf("PSB_PAD_DOWN!\n");
+ 647   2                      g_carstate = enBACK;       //将小车定义为后退状态
+ 648   2              }
+ 649   1              else if((PS2->FunBtn & PSB_PAD_LEFT) == 0)
+ 650   1              {
+ 651   2                      printf("PSB_PAD_LEFT!\n");
+ 652   2                      g_carstate = enLEFT;       //将小车定义为左转状态
+ 653   2              }
+ 654   1                 
+ 655   1              else                           //去掉则按下一直执行，加此段则放开停止
+ 656   1              {
+ 657   2                       g_carstate = enSTOP;        //将小车定义为停止状态
+ 658   2              }
+ 659   1                        
+ 660   1              if((PS2->FunBtn & PSB_L2) == 0)                  //加速
+ 661   1              {
+ 662   2                      printf("PSB_L2!\n");
+ 663   2                      //CarSpeed=CarSpeed+40;
+ 664   2                      //if(CarSpeed>=200)                       
+ 665   2                      //{
+ 666   2                      //        CarSpeed = 200;
+ 667   2                      //}
+ 668   2              g_volume++;
+ 669   2                      if(g_volume>=4)                          //将速度设置了四个等级
+ 670   2                      {
+ 671   3                              g_volume = 4;
+ 672   3                      }
+ 673   2              }
+ 674   1                       
+ 675   1              if((PS2->FunBtn & PSB_R2) == 0)                  //减速
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 12  
+
+ 676   1              {
+ 677   2                      printf("PSB_R2!\n");
+ 678   2                      //CarSpeed=CarSpeed-40;
+ 679   2                      //if(CarSpeed<0)                       
+ 680   2                      //{
+ 681   2              //    CarSpeed = 50;
+ 682   2              //}
+ 683   2                      g_volume--;
+ 684   2                      if(g_volume <= 0)
+ 685   2                      {
+ 686   3                              g_volume = 1;
+ 687   3                      }
+ 688   2              } 
+ 689   1                      //当手柄的L1键被按下后，且有左侧有摇杆数据（X1，Y1）之后处理
+ 690   1                      //左侧摇杆控制小车的运行状态                    
+ 691   1              if((PS2->FunBtn & PSB_L1) == 0)
+ 692   1              {
+ 693   2                      printf("PSB_L1!\n"); 
+ 694   2                               
+ 695   2                      if (PS2->Y1 < 5 && PS2->X1 > 80 && PS2->X1 < 180) //上
+ 696   2                      {
+ 697   3                              g_carstate = enRUN;
+ 698   3                              printf("enRUN\n");
+ 699   3                      }
+ 700   2                      else if (PS2->Y1 > 230 && PS2->X1 > 80 && PS2->X1 < 180) //下
+ 701   2                      {
+ 702   3                              g_carstate = enBACK;
+ 703   3                              printf("enBACK\n");
+ 704   3                      }
+ 705   2                      else if (PS2->X1 < 5 && PS2->Y1 > 80 && PS2->Y1 < 180) //左
+ 706   2                      {
+ 707   3                           g_carstate = enLEFT;
+ 708   3                               printf("enLEFT\n");
+ 709   3                      }
+ 710   2                      else if (PS2->Y1 > 80 && PS2->Y1 < 180 && PS2->X1 > 230)//右
+ 711   2                      {
+ 712   3                            g_carstate = enRIGHT;
+ 713   3                                printf("enRIGHT\n");
+ 714   3                      }
+ 715   2                      else if (PS2->Y1 <= 80 && PS2->X1 <= 80) //左上
+ 716   2                      {
+ 717   3                            g_carstate = enUPLEFT;
+ 718   3                                printf("enUPLEFT\n");
+ 719   3                      }
+ 720   2                      else if (PS2->Y1 <= 80 && PS2->X1 >= 180) //右上
+ 721   2                      {
+ 722   3                            g_carstate = enUPRIGHT;
+ 723   3                                printf("enUPRIGHT\n");
+ 724   3                      }
+ 725   2                      else if (PS2->X1 <= 80 && PS2->Y1 >= 180) // 左下
+ 726   2                      {
+ 727   3                            g_carstate = enDOWNLEFT;
+ 728   3                                printf("enDOWNLEFT\n");
+ 729   3                      }
+ 730   2                      else if (PS2->Y1 >= 180 && PS2->X1 >= 180) //右下
+ 731   2                      {
+ 732   3                            g_carstate = enDOWNRIGHT;
+ 733   3                                printf("enDOWNRIGHT\n");
+ 734   3                      }
+ 735   2                      else//停
+ 736   2                      {
+ 737   3                            g_carstate = enSTOP;
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 13  
+
+ 738   3                      }
+ 739   2              } 
+ 740   1              //当R1被按下之后，且有右侧摇杆数据来临时。
+ 741   1              //右侧摇杆控制小车的舵机的运行状态
+ 742   1              if((PS2->FunBtn & PSB_R1) == 0)
+ 743   1              {
+ 744   2                      printf("PSB_R1!\n"); 
+ 745   2                      //右摇杆
+ 746   2                      if (PS2->X2 < 5 && PS2->Y2 > 80 && PS2->Y2 < 180)    //左
+ 747   2              {
+ 748   3                              g_ServoState = 1;
+ 749   3                      }
+ 750   2                      else if (PS2->Y2 > 80 && PS2->Y2 < 180 &&PS2->X2 > 230)//右
+ 751   2              {
+ 752   3                              g_ServoState = 2;
+ 753   3              }
+ 754   2              else                                      //归位
+ 755   2              {
+ 756   3                   g_ServoState = 0;
+ 757   3              }
+ 758   2              }        
+ 759   1                             
+ 760   1              if((PS2->FunBtn & PSB_TRIANGLE) == 0) // 控制灯
+ 761   1              {
+ 762   2                      printf("PSB_TRIANGLE!\n");
+ 763   2                      color_led(ON, OFF, ON);
+ 764   2                      // ReadPS2KeyValue();
+ 765   2              } 
+ 766   1                       
+ 767   1              if((PS2->FunBtn & PSB_CIRCLE) == 0)     // 控制左旋
+ 768   1              {
+ 769   2                      printf("PSB_CIRCLE!\n");
+ 770   2                      g_carstate = enLEFT;  
+ 771   2                      // ReadPS2KeyValue();
+ 772   2              }  
+ 773   1              
+ 774   1              if((PS2->FunBtn & PSB_CROSS) == 0) // 鸣笛
+ 775   1              {
+ 776   2                      printf("PSB_CROSS!\n");
+ 777   2                      FM = 0;
+ 778   2                      delay(500);
+ 779   2                      FM = 1;
+ 780   2                      //      ReadPS2KeyValue();
+ 781   2              } 
+ 782   1                       
+ 783   1              if((PS2->FunBtn & PSB_SQUARE) == 0)       //控制右旋
+ 784   1              {
+ 785   2                      printf("PSB_SQUARE!\n");
+ 786   2                      g_carstate = enRIGHT; 
+ 787   2                      // ReadPS2KeyValue();
+ 788   2              }
+ 789   1      }
+ 790          
+ 791          
+ 792          /**
+ 793          * Function       main
+ 794          * @author        Danny
+ 795          * @date          2017.08.16
+ 796          * @brief         主函数
+ 797          * @param[in]     void
+ 798          * @retval        void
+ 799          * @par History   无
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 14  
+
+ 800          */
+ 801          void main()
+ 802          {
+ 803   1              int flag=0;
+ 804   1              int g_oldcarstate=20;
+ 805   1              UartInit();                             //串口初始化    
+ 806   1              TIME0_Init();                   //定时器0初始化
+ 807   1              PS2_Init();                             //PS2初始化
+ 808   1      
+ 809   1          //舵机引脚初始化为高电平
+ 810   1              ServoPin=1;
+ 811   1              
+ 812   1              //初始化舵机位置向前
+ 813   1          servo_appointed_detection(90);
+ 814   1      
+ 815   1          //设置P4口作为普通的IO口使用
+ 816   1          P4SW |= (1<<4);
+ 817   1          P4SW |= (1<<5);
+ 818   1          P4SW |= (1<<6);
+ 819   1      
+ 820   1              //设置P4口为强推挽输出模式
+ 821   1              P4M1 &= ~(1<<4); 
+ 822   1              P4M1 &= ~(1<<5);
+ 823   1              P4M1 &= ~(1<<6);
+ 824   1      
+ 825   1              P4M0 |= (1<<4);
+ 826   1              P4M0 |= (1<<5);
+ 827   1              P4M0 |= (1<<6);
+ 828   1      
+ 829   1              color_led(OFF, OFF, OFF);
+ 830   1              while(1)        
+ 831   1              { 
+ 832   2                  PS2_control();
+ 833   2                                                 
+ 834   2                      //根据小车状态做相应的动作
+ 835   2                  if(g_carstate != g_oldcarstate)
+ 836   2                      {
+ 837   3                              switch(g_carstate)
+ 838   3                              {
+ 839   4                                      case enSTOP: brake(0); break;              //小车刹车
+ 840   4                                      case enRUN:     run(0);  break;                //小车前进                               
+ 841   4                                      case enLEFT: left(0); break;                   //小车左转
+ 842   4                                      case enRIGHT: right(0); break;             //小车右转
+ 843   4                                      case enBACK: back(0); break;                   //小车后退
+ 844   4                                      case enUPLEFT: up_left(0); break;          //小车左上转
+ 845   4                              case enUPRIGHT: up_right(0); break;        //小车右上转
+ 846   4                              case enDOWNLEFT: down_left(0); break;      //小车左下转
+ 847   4                              case enDOWNRIGHT: down_right(0); break;    //小车右下转
+ 848   4                                      case enSPINLEFT: spin_left(0); break;      //小车原地左转
+ 849   4                                      case enSPINRIGHT: spin_right(0); break;    //小车原地右转
+ 850   4                                      default: break;                             
+ 851   4                              }
+ 852   3                              g_oldcarstate= g_carstate;
+ 853   3                      }
+ 854   2      
+ 855   2                      //根据小车舵机的状态做出相应的动作
+ 856   2                      switch (g_ServoState)
+ 857   2              {
+ 858   3                  case 0: if (flag != 0) 
+ 859   3                                              {
+ 860   4                              flag = 0;
+ 861   4                              servo_appointed_detection(90);
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 15  
+
+ 862   4                          }   
+ 863   3                                              break;
+ 864   3      
+ 865   3                  case 1: if (flag != 1) 
+ 866   3                                              {
+ 867   4                              flag = 1;
+ 868   4                              servo_appointed_detection(180);
+ 869   4                          } 
+ 870   3                                              break;
+ 871   3      
+ 872   3                  case 2: if (flag != 2) 
+ 873   3                                              {
+ 874   4                              flag = 2;
+ 875   4                              servo_appointed_detection(0);
+ 876   4                                              } 
+ 877   3                                              break;
+ 878   3      
+ 879   3                  default: 
+ 880   3                                              break;
+ 881   3              }
+ 882   2      
+ 883   2                      switch(g_volume)
+ 884   2                      {
+ 885   3                              case 1:
+ 886   3                              printf("push_val_left = %d\n",push_val_left); 
+ 887   3                              enMinMin();                                                //最小速度
+ 888   3                              break;
+ 889   3      
+ 890   3                              case 2:
+ 891   3                              printf("push_val_left = %d\n",push_val_left);  
+ 892   3                              enMin();                                                        //较小速度
+ 893   3                              break;
+ 894   3      
+ 895   3                              case 3:
+ 896   3                              printf("push_val_left = %d\n",push_val_left);  
+ 897   3                              enMidle();                                                      //中等速度
+ 898   3                              printf("PSB_l2_4_2 !\n");
+ 899   3                              break;
+ 900   3                                                                                        
+ 901   3                              case 4: 
+ 902   3                              printf("push_val_left = %d\n",push_val_left); 
+ 903   3                              enMax();                                                          //最大速度
+ 904   3                              printf("PSB_l2_4_3 !\n");
+ 905   3                              break;
+ 906   3      
+ 907   3                              default:
+ 908   3                              enMin();         //默认情况下小车处于较小速度，也就是前面设置的push_val_left =10;   push_val_right=10; 
+ 909   3                              break;
+ 910   3                      }
+ 911   2                      delay(50);   
+ 912   2              }         
+ 913   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1801    ----
+   CONSTANT SIZE    =    317    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     16       7
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 19:44:33 PAGE 16  
+
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

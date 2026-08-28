@@ -1,0 +1,450 @@
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE main.c BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         keysacnStart.c
+   4          * @author       Danny
+   5          * @version      V1.0
+   6          * @date         2017.08.16
+   7          * @brief        按键控制小车的启动
+   8          * @details
+   9          * @par History  见如下说明
+  10          *
+  11          */
+  12          #include "STC12C5A60S2.H"
+  13          
+  14          //定义电机引脚
+  15          sbit Left_motor_go=P2^1;           //左电机前进AIN2
+  16          sbit Left_motor_back=P2^2;         //左电机后退AIN1
+  17          sbit Right_motor_go=P2^4;          //右电机前进BIN2
+  18          sbit Right_motor_back=P2^3;        //右电机后退BIN1
+  19          sbit Left_motor_pwm=P2^0;          //左电机控速PWMA
+  20          sbit Right_motor_pwm=P2^5;         //右电机控速PWMB
+  21          
+  22          //按键引脚定义
+  23          sbit key = P2^7;
+  24          
+  25          unsigned char pwm_val_left  =0;//变量定义
+  26          unsigned char pwm_val_right =0;
+  27          
+  28          //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+  29          sbit LED_R = P4^6;      //LED_R接在STC12C5A60S2的EA（P4^6）管脚
+  30          sbit LED_G = P4^5;  //LED_G接在STC12C5A60S2的ALE（P4^5）管脚
+  31          sbit LED_B = P4^4;      //LED_B接在STC12C5A60S2的PSEN（P4^4）管脚
+  32          
+  33          
+  34          //速度调节变量 0-20,0最小,20最大
+  35          unsigned char push_val_left =5;// 左电机占空比push_val_left/20 
+  36          unsigned char push_val_right=5;// 右电机占空比push_val_right/20 
+  37          
+  38          bit Right_PWM_ON=1;                //右电机PWM开关
+  39          bit Left_PWM_ON =1;                        //左电机PWM开关
+  40          
+  41          /**
+  42          * Function       delay
+  43          * @author        Danny
+  44          * @date          2017.08.16
+  45          * @brief         延时函数
+  46          * @param         xms：延时时间（ms）
+  47          * @retval        void
+  48          * @par History   无
+  49          */      
+  50          void delay(unsigned int xms)                            
+  51          {
+  52   1          unsigned int i,j;
+  53   1              for(i=xms;i>0;i--)                    
+  54   1          for(j=900;j>0;j--);
+  55   1      }
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 2   
+
+  56          
+  57          /**
+  58          * Function       key_scan
+  59          * @author        Danny
+  60          * @date          2017.08.16
+  61          * @brief         按键检测(包含软件按键去抖)
+  62          * @param[in]     void
+  63          * @param[out]    void
+  64          * @retval        void
+  65          * @par History   无
+  66          */
+  67          void key_scan(void)
+  68          {
+  69   1        while (key!=0);       //当按键没有被按下一直循环
+  70   1        while (key==0)        //当按键被按下时
+  71   1        {
+  72   2          delay(10);          //延时10ms
+  73   2          if (key==0)         //第二次判断按键是否被按下
+  74   2          {    
+  75   3            delay(100);   
+  76   3            while (key==0);   //判断按键是否被松开    
+  77   3          }    
+  78   2        }
+  79   1      }
+  80          
+  81          /**
+  82          * Function       pwm_out_left_motor
+  83          * @author        Danny
+  84          * @date          2017.08.16
+  85          * @brief         左电机调速     ,调节push_val_left的值改变电机转速,占空比
+  86          * @param         void
+  87          * @retval        void
+  88          * @par History   无
+  89          */                                        
+  90          void pwm_out_left_motor(void)
+  91          {  
+  92   1           if(Left_PWM_ON)
+  93   1           {
+  94   2                if(pwm_val_left<=push_val_left)
+  95   2                    {
+  96   3                        Left_motor_pwm =1; 
+  97   3                    }
+  98   2                    else 
+  99   2                    {
+ 100   3                         Left_motor_pwm=0;
+ 101   3                }
+ 102   2                if(pwm_val_left>=20) //这里的20代表的是pwm为20ms即50hz
+ 103   2                    pwm_val_left=0;
+ 104   2           }
+ 105   1           else    
+ 106   1           {
+ 107   2                Left_motor_pwm=0;   //若未开启PWM则PWMA=0 左电机停止
+ 108   2           }
+ 109   1      }
+ 110          
+ 111          /**
+ 112          * Function       pwm_out_right_motor
+ 113          * @author        Danny
+ 114          * @date          2017.08.16
+ 115          * @brief         右电机调速     ,调节pwm_val_right的值改变电机转速,占空比
+ 116          * @param         void
+ 117          * @retval        void
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 3   
+
+ 118          * @par History   无
+ 119          */  
+ 120          void pwm_out_right_motor(void)
+ 121          { 
+ 122   1          if(Right_PWM_ON)
+ 123   1          { 
+ 124   2              if(pwm_val_right<=push_val_right)       
+ 125   2                  {
+ 126   3                      Right_motor_pwm=1;                                                      
+ 127   3              }
+ 128   2                  else 
+ 129   2                  {
+ 130   3                      Right_motor_pwm=0;
+ 131   3              }
+ 132   2                  if(pwm_val_right>=20) //这里的20代表的是pwm为20ms即50hz
+ 133   2                  pwm_val_right=0;
+ 134   2          }
+ 135   1          else    
+ 136   1          {
+ 137   2              Right_motor_pwm=0;        //若未开启PWM则PWMB=0右电机停止
+ 138   2          }
+ 139   1      }
+ 140          
+ 141          /**
+ 142          * Function       run
+ 143          * @author        Danny
+ 144          * @date          2017.08.16
+ 145          * @brief         小车前进
+ 146          * @param[in]     time:延时时间
+ 147          * @param[out]    void
+ 148          * @retval        void
+ 149          * @par History   无
+ 150          */
+ 151          void run(unsigned int time)
+ 152          {
+ 153   1        //左电机前进
+ 154   1        Left_motor_go = 1;     //左电机前进使能
+ 155   1        Left_motor_back = 0;   //左电机后退禁止
+ 156   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 157   1        push_val_left=10;
+ 158   1               
+ 159   1        //右电机前进
+ 160   1        Right_motor_go=1;     //右电机前进使能
+ 161   1        Right_motor_back=0;   //右电机后退禁止
+ 162   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 163   1        push_val_right=10;
+ 164   1        
+ 165   1        //延时
+ 166   1        delay(time * 100);
+ 167   1        return;
+ 168   1      }
+ 169          
+ 170          /**
+ 171          * Function       brake
+ 172          * @author        Danny
+ 173          * @date          2017.08.16
+ 174          * @brief         小车刹车
+ 175          * @param[in]     time
+ 176          * @param[out]    void
+ 177          * @retval        void
+ 178          * @par History   无
+ 179          */
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 4   
+
+ 180          void brake(unsigned int time)
+ 181          {
+ 182   1        //左电机停止
+ 183   1        Left_motor_go = 0;   //左电机前进禁止
+ 184   1        Left_motor_back = 0; //左电机后退禁止
+ 185   1               
+ 186   1        //右电机停止
+ 187   1        Right_motor_go=0;    //右电机前进禁止
+ 188   1        Right_motor_back=0;  //右电机后退禁止
+ 189   1       
+ 190   1        //延时
+ 191   1        delay(time * 100);
+ 192   1        return;
+ 193   1      }
+ 194          
+ 195          /**
+ 196          * Function       left
+ 197          * @author        Danny
+ 198          * @date          2017.08.16
+ 199          * @brief         小车左转 左转(左轮不动,右轮前进)
+ 200          * @param[in]     time
+ 201          * @param[out]    void
+ 202          * @retval        void
+ 203          * @par History   无
+ 204          */
+ 205          void left(unsigned int time)
+ 206          {
+ 207   1        //左电机停止
+ 208   1        Left_motor_go = 0;     //左电机前进禁止
+ 209   1        Left_motor_back = 0;   //左电机后退禁止
+ 210   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 211   1        push_val_left=10;
+ 212   1               
+ 213   1        //右电机前进
+ 214   1        Right_motor_go=1;     //右电机前进使能
+ 215   1        Right_motor_back=0;   //右电机后退禁止
+ 216   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 217   1        push_val_right=10;
+ 218   1        
+ 219   1        //延时
+ 220   1        delay(time * 100);
+ 221   1        return;
+ 222   1      }
+ 223          
+ 224          /**
+ 225          * Function       right
+ 226          * @author        Danny
+ 227          * @date          2017.08.16
+ 228          * @brief         小车右转 右转(左轮前进,右轮不动)
+ 229          * @param[in]     time
+ 230          * @param[out]    void
+ 231          * @retval        void
+ 232          * @par History   无
+ 233          */
+ 234          void right(unsigned int time)
+ 235          {
+ 236   1        //左电机前进
+ 237   1        Left_motor_go = 1;     //左电机前进使能
+ 238   1        Left_motor_back = 0;   //左电机后退禁止
+ 239   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 240   1        push_val_left=10;
+ 241   1               
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 5   
+
+ 242   1        //右电机停止
+ 243   1        Right_motor_go=0;     //右电机前进禁止
+ 244   1        Right_motor_back=0;   //右电机后退禁止
+ 245   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 246   1        push_val_right=10;
+ 247   1        
+ 248   1        //延时
+ 249   1        delay(time * 100);
+ 250   1        return;
+ 251   1      }
+ 252          
+ 253          /**
+ 254          * Function       spin_left
+ 255          * @author        Danny
+ 256          * @date          2017.08.16
+ 257          * @brief         小车原地左转 原地左转(左轮后退，右轮前进)
+ 258          * @param[in]     time
+ 259          * @param[out]    void
+ 260          * @retval        void
+ 261          * @par History   无
+ 262          */
+ 263          void spin_left(unsigned int time)
+ 264          {
+ 265   1        //左电机后退
+ 266   1        Left_motor_go = 0;     //左电机前进禁止
+ 267   1        Left_motor_back = 1;   //左电机后退使能
+ 268   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 269   1        push_val_left=10;
+ 270   1               
+ 271   1        //右电机前进
+ 272   1        Right_motor_go=1;     //右电机前进使能
+ 273   1        Right_motor_back=0;   //右电机后退禁止
+ 274   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 275   1        push_val_right=10;
+ 276   1        
+ 277   1        //延时
+ 278   1        delay(time * 100);
+ 279   1        return;
+ 280   1      }
+ 281          
+ 282          /**
+ 283          * Function       spin_right
+ 284          * @author        Danny
+ 285          * @date          2017.08.16
+ 286          * @brief         小车原地右转 原地右转(右轮后退，左轮前进)
+ 287          * @param[in]     time
+ 288          * @param[out]    void
+ 289          * @retval        void
+ 290          * @par History   无
+ 291          */
+ 292          void spin_right(unsigned int time)
+ 293          {
+ 294   1        //左电机前进
+ 295   1        Left_motor_go = 1;    //左电机前进使能
+ 296   1        Left_motor_back = 0;  //左电机后退禁止
+ 297   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 298   1        push_val_left=10;
+ 299   1               
+ 300   1        //右电机后退
+ 301   1        Right_motor_go=0;    //右电机前进禁止
+ 302   1        Right_motor_back=1;  //右电机后退使能
+ 303   1        //更新指定管脚的PWM值，更改可实现控速（0-20）
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 6   
+
+ 304   1        push_val_right=10;
+ 305   1        
+ 306   1        //延时
+ 307   1        delay(time * 100);
+ 308   1        return;
+ 309   1      }
+ 310          
+ 311          /**
+ 312          * Function       back
+ 313          * @author        Danny
+ 314          * @date          2017.08.16
+ 315          * @brief         小车后退 
+ 316          * @param[in]     time
+ 317          * @param[out]    void
+ 318          * @retval        void
+ 319          * @par History   无
+ 320          */
+ 321          void back(unsigned int time)
+ 322          {
+ 323   1              //左电机后退
+ 324   1              Left_motor_go = 0;   //左电机前进禁止
+ 325   1              Left_motor_back = 1; //左电机后退使能
+ 326   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 327   1              push_val_left=10;
+ 328   1               
+ 329   1              //右电机后退
+ 330   1              Right_motor_go=0;   //右电机前进禁止
+ 331   1              Right_motor_back=1; //右电机后退使能
+ 332   1              //更新指定管脚的PWM值，更改可实现控速（0-20）
+ 333   1              push_val_right=10;
+ 334   1        
+ 335   1              //延时
+ 336   1              delay(time * 100);
+ 337   1              return;
+ 338   1      }
+ 339          
+ 340          /**
+ 341          * Function       timer0
+ 342          * @author        Danny
+ 343          * @date          2017.08.16
+ 344          * @brief         TIMER0中断服务子函数产生PWM信号，
+ 345          * @param[in]     void
+ 346          * @param[out]    void
+ 347          * @retval        void
+ 348          * @par History   无
+ 349          */
+ 350          void timer0()interrupt 1 using 2
+ 351          {
+ 352   1           TH0=0XFC;        //1Ms定时
+ 353   1               TL0=0X66;
+ 354   1               pwm_val_left++;
+ 355   1               pwm_val_right++;
+ 356   1               pwm_out_left_motor();
+ 357   1               pwm_out_right_motor();
+ 358   1      }
+ 359          
+ 360          /**
+ 361          * Function       main
+ 362          * @author        Danny
+ 363          * @date          2017.08.16
+ 364          * @brief         先延时2，再前进1，后退1s,左转2s,右转2s,
+ 365          *                原地左转3s,原地右转3s,停止0.5s
+C51 COMPILER V9.00   MAIN                                                                  04/28/2018 16:21:19 PAGE 7   
+
+ 366          * @param[in]     void
+ 367          * @retval        void
+ 368          * @par History   无
+ 369          */
+ 370          void main()
+ 371          {
+ 372   1      
+ 373   1      //由于这三个引脚默认高电平会导致点亮探照灯，所以程序中将引脚置低电平
+ 374   1      
+ 375   1          //设置P4口作为普通的IO口使用
+ 376   1              P4SW |= (1<<4);
+ 377   1              P4SW |= (1<<5);
+ 378   1              P4SW |= (1<<6);
+ 379   1              
+ 380   1              //设置P4口为强推挽输出模式
+ 381   1              P4M1 &= ~(1<<4); 
+ 382   1              P4M1 &= ~(1<<5);
+ 383   1              P4M1 &= ~(1<<6);
+ 384   1      
+ 385   1              P4M0 |= (1<<4);
+ 386   1              P4M0 |= (1<<5);
+ 387   1              P4M0 |= (1<<6);
+ 388   1      
+ 389   1              LED_R=0;
+ 390   1              LED_G=0;   
+ 391   1              LED_B=0;
+ 392   1      
+ 393   1      
+ 394   1              P2=0XC0;    //关电机    
+ 395   1              TMOD=0X01;  //定时器工作方式1
+ 396   1          TH0=0XFC;   //1ms定时，装入初值
+ 397   1          TL0=0X66;
+ 398   1          TR0=1;              //启动T0工作
+ 399   1          ET0=1;              //允许T0中断
+ 400   1              EA =1;      //开总中断
+ 401   1      
+ 402   1              key_scan();         //调用按键扫描函数
+ 403   1          while(1)
+ 404   1          {
+ 405   2                      delay(2000);      //延时2s  
+ 406   2              run(10);          //前进1s(10 * 100ms)
+ 407   2              back(10);         //后退1s
+ 408   2              left(20);         //左转2s
+ 409   2              right(20);        //右转2s
+ 410   2              spin_left(30);    //原地左转3s
+ 411   2              spin_right(30);   //原地右转3s
+ 412   2              brake(5);         //停止0.5s
+ 413   2          }
+ 414   1              return;
+ 415   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    350    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      4    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,13 @@
+#include "untitled_restored_from_autosave_capi_host.h"
+static untitled_restored_from_autosave_host_DataMapInfo_T root;
+static int initialized = 0;
+__declspec( dllexport ) rtwCAPI_ModelMappingInfo *getRootMappingInfo()
+{
+    if (initialized == 0) {
+        initialized = 1;
+        untitled_restored_from_autosave_host_InitializeDataMapInfo(&(root), "untitled_restored_from_autosave");
+    }
+    return &root.mmi;
+}
+
+rtwCAPI_ModelMappingInfo *mexFunction(){return(getRootMappingInfo());}

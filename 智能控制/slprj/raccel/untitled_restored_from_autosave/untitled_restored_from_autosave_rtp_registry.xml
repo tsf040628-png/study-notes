@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/slsa_mm_rtp_registry/R2023a">
+  <slsa.mm.rtpregistry.ModelMetadata type="slsa.mm.rtpregistry.ModelMetadata" uuid="9e6a976b-539f-48af-ab98-9c4224b8045f">
+    <modelName>untitled_restored_from_autosave</modelName>
+  </slsa.mm.rtpregistry.ModelMetadata>
+  <slsa.mm.rtpregistry.Parameter type="slsa.mm.rtpregistry.Parameter" uuid="f2579d3b-10cd-41e6-91b5-58e2cf44b012">
+    <id type="slsa.mm.rtpregistry.BlockParameterId" uuid="a90cf09f-4dda-4f13-bf99-e30a354e3a5b"/>
+    <rtpLocation type="slsa.mm.rtpregistry.RtpLocation" uuid="c89cdb0b-24a9-4a77-8a82-9c4a5a255428"/>
+  </slsa.mm.rtpregistry.Parameter>
+  <slsa.mm.rtpregistry.BlockParameterId type="slsa.mm.rtpregistry.BlockParameterId" uuid="a90cf09f-4dda-4f13-bf99-e30a354e3a5b">
+    <blockPath>untitled_restored_from_autosave/Fuzzy Logic  Controller/Output Sample Points</blockPath>
+    <name>Value</name>
+    <parameter type="slsa.mm.rtpregistry.Parameter" uuid="f2579d3b-10cd-41e6-91b5-58e2cf44b012"/>
+  </slsa.mm.rtpregistry.BlockParameterId>
+  <slsa.mm.rtpregistry.RtpLocation type="slsa.mm.rtpregistry.RtpLocation" uuid="c89cdb0b-24a9-4a77-8a82-9c4a5a255428">
+    <parameter type="slsa.mm.rtpregistry.Parameter" uuid="f2579d3b-10cd-41e6-91b5-58e2cf44b012"/>
+    <valueIndices>6</valueIndices>
+    <valueIndices>308</valueIndices>
+  </slsa.mm.rtpregistry.RtpLocation>
+</MF0>

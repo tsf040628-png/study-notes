@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project name="水箱" description="" project_version="" system_version="1.2" creator="abc" projectid="E1133F01-7DEF-485F-97DF-E83C2FE78FA1">
+	<control>
+	</control>
+	<hmi>
+		<oparea name="OA0" description="子工程0" detaildesc="" uuidforhmi="DF02B50B-22E8-453B-8DD2-9EA31F575048" redundance="0" id="0">
+			<!--服务器类型枚举type 0：本地数据服务器 1：操作站 2：单机 3：远程IO服务器 4：VH实时历史服务器 5：VH历史服务器 6：应用服务器-->
+			<server name="服务器_1" type="0" ctrladdr="192.168.1.43" addr="192.168.1.43"/>
+			<!--可组态工程师-->
+				<user>abc</user>
+		</oparea>
+	</hmi>
+	<UserGroups>
+	</UserGroups><users>
+		<user name="abc" password="9614900C7A4C26A1DFF9AD6BB81F269DE22D7AA442C6938B48CD44FE1ECB6780" isadmin="true" desc=""/>
+	</users>
+		<config oncolor="255" offcolor="65280" decimaldigits="3" noalarmconfigpanellightcolor="14474460" noalarmpanellightcolor="32768" FullAddress="" SleepAlarmSet="32" ClassicalStyle="1" redundance="0">
+		</config>
+		<timesync>
+		</timesync>
+</project>

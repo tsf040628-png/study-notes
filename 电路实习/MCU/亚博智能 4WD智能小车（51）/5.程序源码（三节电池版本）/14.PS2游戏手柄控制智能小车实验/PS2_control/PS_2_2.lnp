@@ -1,0 +1,4 @@
+"main.obj",
+"ps2.obj" 
+TO "PS_2_2" 
+RAMSIZE(256) 

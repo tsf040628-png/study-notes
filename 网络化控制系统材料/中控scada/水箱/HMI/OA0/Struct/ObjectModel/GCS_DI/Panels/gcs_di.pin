@@ -1,0 +1,6 @@
+#StructPinHead#
+@THIS@.ALARM 报警状态
+@THIS@.FAULTVAL 故障预置值
+@THIS@.OUT 工程值
+@THIS@.SWAM 手自动：OFF=手动，ON=自动
+@THIS@.SWFAULT 故障预置值输出开关：OFF=保持，ON=输出故障预置值

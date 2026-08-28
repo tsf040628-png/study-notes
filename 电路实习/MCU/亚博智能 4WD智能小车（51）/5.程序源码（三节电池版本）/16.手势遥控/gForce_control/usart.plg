@@ -1,0 +1,16 @@
+<html>
+<body>
+<pre>
+<h1>礦ision Build Log</h1>
+<h2>Project:</h2>
+E:\亚博-产品资料\亚博 智能小车\BST_4WD_51\5.程序源码\16.手势遥控\gForce_control\usart.uvproj
+Project File Date:  06/21/2017
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling main.c...
+compiling gForceAdapter.c...
+linking...
+Program Size: data=77.4 xdata=0 code=1083
+creating hex file from "usart"...
+"usart" - 0 Error(s), 0 Warning(s).

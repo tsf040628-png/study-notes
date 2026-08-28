@@ -1,0 +1,5 @@
+#StructPinHead#
+@THIS@.ALARM 报警状态
+@THIS@.IN 工程值
+@THIS@.MANOUT 手动设定输出值
+@THIS@.SWAM 手自动：OFF=手动，ON=自动

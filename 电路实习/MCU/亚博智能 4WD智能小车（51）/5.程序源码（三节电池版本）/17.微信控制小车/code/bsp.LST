@@ -1,0 +1,62 @@
+C51 COMPILER V9.00   BSP                                                                   04/28/2018 19:58:48 PAGE 1   
+
+
+C51 COMPILER V9.00, COMPILATION OF MODULE BSP
+OBJECT MODULE PLACED IN bsp.OBJ
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE bsp.c COMPACT BROWSE DEBUG OBJECTEXTEND
+
+line level    source
+
+   1          /**
+   2          * @par Copyright (C): 2010-2019, Shenzhen Yahboom Tech
+   3          * @file         bsp.c
+   4          * @author       liusen
+   5          * @version      V1.0
+   6          * @date         2017.10.18
+   7          * @brief        硬件设备初始化源文件
+   8          * @details      
+   9          * @par History  见如下说明
+  10          *                 
+  11          * version:      liusen_20170717
+  12          */
+  13          #include "bsp.h"
+  14          #include "uart.h"
+  15          #include "STC12C5A60S2.H"
+  16          #include "colorled.h"
+  17          #include "timer.h"
+  18          
+  19          /**
+  20          * Function       bsp_init
+  21          * @author        liusen
+  22          * @date          2017.08.16
+  23          * @brief         对串口发送过来的数据解析，并执行相应的指令
+  24          * @param[in]     void
+  25          * @retval        void
+  26          * @par History   无
+  27          */
+  28          void bsp_init(void)
+  29          {
+  30   1          //用于电机控速，舵机控制角度，以及pwm控制led
+  31   1              timer0_init();
+  32   1              //用于超声波高电平计时
+  33   1          timer1_init();
+  34   1              //独立的波特率发生器
+  35   1          Serial_Init();
+  36   1              //RGB三色灯初始化
+  37   1              ColorLED_Init();
+  38   1      
+  39   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     12    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

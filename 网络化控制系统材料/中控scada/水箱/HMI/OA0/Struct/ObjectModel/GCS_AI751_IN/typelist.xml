@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typelist>
+<struct namespace="GCS::GCU" name="AI751_IN" desc="" arrayNum="1" elementType="">
+<elem name="AI_CH1_FLAG" desc="AI通道1质量码" type="BOOL"/>
+<elem name="AI_CH2_FLAG" desc="AI通道2质量码" type="BOOL"/>
+<elem name="AI_CH3_FLAG" desc="AI通道3质量码" type="BOOL"/>
+<elem name="AI_CH4_FLAG" desc="AI通道4质量码" type="BOOL"/>
+<elem name="AI_CH5_FLAG" desc="AI通道5质量码" type="BOOL"/>
+<elem name="AI_CH6_FLAG" desc="AI通道6质量码" type="BOOL"/>
+<elem name="AI_CH7_FLAG" desc="AI通道7质量码" type="BOOL"/>
+<elem name="AI_CH8_FLAG" desc="AI通道8质量码" type="BOOL"/>
+<elem name="AI_CH1" desc="AI通道1输入值" type="INT"/>
+<elem name="AI_CH2" desc="AI通道2输入值" type="INT"/>
+<elem name="AI_CH3" desc="AI通道3输入值" type="INT"/>
+<elem name="AI_CH4" desc="AI通道4输入值" type="INT"/>
+<elem name="AI_CH5" desc="AI通道5输入值" type="INT"/>
+<elem name="AI_CH6" desc="AI通道6输入值" type="INT"/>
+<elem name="AI_CH7" desc="AI通道7输入值" type="INT"/>
+<elem name="AI_CH8" desc="AI通道8输入值" type="INT"/>
+</struct>
+</typelist>

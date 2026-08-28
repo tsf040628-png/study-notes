@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<lib version="1.0">
+<elem name="GCS_AI" desc="AI位号功能块" type="_AI" class="1"/>
+<elem name="GCS_AO" desc="AO位号功能块" type="_AO" class="1"/>
+<elem name="GCS_DI" desc="DI位号功能块" type="_DI" class="1"/>
+<elem name="GCS_DO" desc="DO位号功能块" type="_DO" class="1"/>
+<elem name="GCS_PID" desc="单回路PID控制" type="_PID" class="1"/>
+<elem name="GCS_AI751_D" desc="" type="AI751_D" class="1"/>
+<elem name="GCS_AI751_IN" desc="" type="AI751_IN" class="1"/>
+<elem name="SYS_REAL" desc="实型" type="LREAL" class="1"/>
+<elem name="SYS_INTEGER" desc="整型" type="LINT" class="1"/>
+<elem name="SYS_STRING" desc="字符串" type="STRING" class="1"/>
+<elem name="SYS_BOOL" desc="开关量" type="BOOL" class="1"/>
+</lib>

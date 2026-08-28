@@ -1,0 +1,148 @@
+OUTBIT   equ 08002h  
+OUTSEG   equ 08004h  
+IN       equ 08001h
+
+LEDBuf equ   60h   
+
+       ljmp  Start
+
+LEDMAP:             
+       db    3fh, 06h, 5bh, 4fh, 66h, 6dh, 7dh, 07h
+       db    7fh, 6fh, 77h, 7ch, 39h, 5eh, 79h, 71h
+
+Delay:             
+       mov   r7, #0
+DelayLoop:
+       djnz  r7, DelayLoop
+       djnz  r6, DelayLoop
+       ret
+
+DisplayLED:
+       mov   r0, #LEDBuf
+       mov   r1, #6          
+       mov   r2, #00100000b  
+Loop:
+       mov   dptr, #OUTBIT
+       mov   a, #0
+       movx  @dptr, a        
+
+       mov   a, @r0
+       mov   dptr, #OUTSEG
+       movx  @dptr, a
+
+       mov   dptr, #OUTBIT
+       mov   a, r2
+       movx  @dptr, a   
+
+       mov   r6, #1
+       call  Delay
+
+       mov   a, r2          
+       rr    a
+       mov   r2, a
+
+       inc   r0
+
+       djnz  r1, Loop
+
+       ret
+
+TestKey:
+       mov   dptr, #OUTBIT
+       mov   a, #0
+       movx  @dptr, a      
+       mov   dptr, #IN
+       movx  a, @dptr       
+       cpl   a
+       anl   a, #0fh        
+
+       ret
+
+KeyTable:                  
+       db    16h, 15h, 14h, 0ffh
+       db    13h, 12h, 11h, 10h
+       db    0dh, 0ch, 0bh, 0ah
+       db    0eh, 03h, 06h, 09h
+       db    0fh, 02h, 05h, 08h
+       db    00h, 01h, 04h, 07h
+
+GetKey:
+       mov   dptr, #OUTBIT
+       mov   P2, dph
+       mov   r0, #Low(IN)
+       mov   r1, #00100000b
+       mov   r2, #6
+KLoop:
+       mov   a, r1          
+       cpl   a
+       movx  @dptr, a
+       cpl   a
+       rr    a
+       mov   r1, a        
+
+       movx  a, @r0
+       cpl   a
+       anl   a, #0fh
+       jnz   Goon1        
+
+       djnz  r2, KLoop
+
+       mov   r2, #0ffh       
+       sjmp  Exit
+Goon1:
+       mov   r1, a           
+
+       mov   a, r2
+       dec   a
+       rl    a
+       rl    a
+       mov   r2, a           
+
+       mov   a, r1        
+       mov   r1, #4
+LoopC:
+       rrc   a             
+       jc    Exit
+       inc   r2             
+       djnz  r1, LoopC
+Exit:
+       mov   a, r2          
+       mov   dptr, #KeyTable
+       movc  a, @a+dptr
+       mov   r2, a
+
+WaitRelease:
+       mov   dptr, #OUTBIT 
+       clr   a
+       movx  @dptr, a
+
+       mov   r6, #10
+       call  Delay
+       call  TestKey
+       jnz   WaitRelease
+
+       mov   a, r2
+       ret
+
+Start:
+       mov   sp, #40h
+       mov   LEDBuf+0, #0ffh    
+       mov   LEDBuf+1, #0ffh
+       mov   LEDBuf+2, #0ffh
+       mov   LEDBuf+3, #0ffh
+       mov   LEDBuf+4, #0
+       mov   LEDBuf+5, #0
+MLoop:
+       call  DisplayLED      
+       call  TestKey        
+       jz    MLoop            
+       call  GetKey         
+       anl   a, #0fh         
+       mov   dptr, #LEDMap
+       movc  a, @a+dptr
+       mov   LEDBuf+5, a
+       ljmp  MLoop
+
+       end
+
+

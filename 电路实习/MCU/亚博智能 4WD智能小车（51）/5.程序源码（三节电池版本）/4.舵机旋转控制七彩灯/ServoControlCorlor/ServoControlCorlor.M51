@@ -1,0 +1,272 @@
+BL51 BANKED LINKER/LOCATER V6.05                                                        11/21/2017  15:38:29  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.05, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE main.obj TO ServoControlCorlor RAMSIZE (256)
+
+
+MEMORY MODEL: COMPACT
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  C:\KEIL\C51\LIB\C51C.LIB (?C_STARTUP)
+  C:\KEIL\C51\LIB\C51C.LIB (?C?UIDIV)
+  C:\KEIL\C51\LIB\C51C.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  ServoControlCorlor (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+            XDATA   0000H     0003H     INPAGE       ?PD?MAIN
+            XDATA   0003H     0006H     INPAGE       _PDATA_GROUP_
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0008H     UNIT         ?C_INITSEG
+                    000BH     0010H                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+            CODE    001EH     00B6H     UNIT         ?PR?_COLOR_LIGHT?MAIN
+            CODE    00D4H     0097H     UNIT         ?PR?SERVO_CONTROL_COLOR?MAIN
+            CODE    016BH     008CH     UNIT         ?C_C51STARTUP
+            CODE    01F7H     0068H     UNIT         ?PR?TIMER1?MAIN
+            CODE    025FH     0055H     UNIT         ?C?LIB_CODE
+            CODE    02B4H     0044H     UNIT         ?PR?MAIN?MAIN
+            CODE    02F8H     0029H     UNIT         ?PR?_DELAY?MAIN
+            CODE    0321H     0024H     UNIT         ?PR?_COLOR_LED?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   ServoControlCorlor (MAIN)
+
+
+SEGMENT                                PDATA_GROUP
+  +--> CALLED SEGMENT                START    LENGTH
+----------------------------------------------------
+?C_C51STARTUP                        -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                        -----    -----
+  +--> ?PR?_DELAY?MAIN
+  +--> ?PR?SERVO_CONTROL_COLOR?MAIN
+
+BL51 BANKED LINKER/LOCATER V6.05                                                      11/21/2017  15:38:29  PAGE 2
+
+
+?PR?SERVO_CONTROL_COLOR?MAIN         0003H    0004H
+  +--> ?PR?_DELAY?MAIN
+  +--> ?PR?_COLOR_LIGHT?MAIN
+
+?PR?_COLOR_LIGHT?MAIN                0007H    0002H
+  +--> ?PR?_COLOR_LED?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  ServoControlCorlor (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:00B4H         PUBLIC        P4M0
+  D:00B3H         PUBLIC        P4M1
+  D:00C0H         PUBLIC        P4
+  B:00A8H.7       PUBLIC        EA
+  B:00C0H.6       PUBLIC        LED_R
+  D:00A8H         PUBLIC        IE
+  C:0303H         PUBLIC        _delay
+  D:00B8H         PUBLIC        IP
+  C:00D4H         PUBLIC        servo_control_color
+  C:0025H         PUBLIC        _color_light
+  D:00D8H         PUBLIC        CCON
+  C:02B4H         PUBLIC        main
+  X:0000H         PUBLIC        count
+  D:00BBH         PUBLIC        P4SW
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:0321H         PUBLIC        _color_led
+  B:0080H.5       PUBLIC        ServoPin
+  B:00A8H.3       PUBLIC        ET1
+  D:008DH         PUBLIC        TH1
+  D:008BH         PUBLIC        TL1
+  C:01F7H         PUBLIC        timer1
+  B:0088H.6       PUBLIC        TR1
+  X:0002H         PUBLIC        myangle
+  B:00C0H.4       PUBLIC        LED_B
+  D:00D0H         PUBLIC        PSW
+  B:00C0H.5       PUBLIC        LED_G
+  -------         PROC          L?0062
+  -------         ENDPROC       L?0062
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0006H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:0303H         LINE#         43
+  C:0303H         LINE#         44
+  C:0303H         LINE#         46
+  C:030CH         LINE#         47
+BL51 BANKED LINKER/LOCATER V6.05                                                      11/21/2017  15:38:29  PAGE 3
+
+
+  C:0320H         LINE#         48
+  -------         ENDPROC       _DELAY
+  -------         PROC          SERVO_CONTROL_COLOR
+  -------         DO            
+  X:0003H         SYMBOL        pos
+  X:0005H         SYMBOL        i
+  -------         ENDDO         
+  C:00D4H         LINE#         61
+  C:00D4H         LINE#         62
+  C:00D4H         LINE#         64
+  C:00DAH         LINE#         65
+  C:00DEH         LINE#         66
+  C:00F2H         LINE#         67
+  C:00F2H         LINE#         69
+  C:00F8H         LINE#         70
+  C:00F8H         LINE#         71
+  C:00F8H         LINE#         72
+  C:00FBH         LINE#         73
+  C:0113H         LINE#         75
+  C:0116H         LINE#         76
+  C:0123H         LINE#         77
+  C:0139H         LINE#         78
+  C:0139H         LINE#         80
+  C:013FH         LINE#         81
+  C:013FH         LINE#         82
+  C:013FH         LINE#         83
+  C:0142H         LINE#         84
+  C:015AH         LINE#         86
+  C:015DH         LINE#         87
+  C:016AH         LINE#         89
+  -------         ENDPROC       SERVO_CONTROL_COLOR
+  -------         PROC          L?0063
+  -------         ENDPROC       L?0063
+  -------         PROC          _COLOR_LIGHT
+  X:0007H         SYMBOL        pos
+  C:0025H         LINE#         101
+  C:002CH         LINE#         102
+  C:002CH         LINE#         104
+  C:0036H         LINE#         105
+  C:0036H         LINE#         106
+  C:0039H         LINE#         107
+  C:003BH         LINE#         109
+  C:0049H         LINE#         110
+  C:0049H         LINE#         111
+  C:004EH         LINE#         112
+  C:0050H         LINE#         114
+  C:005EH         LINE#         115
+  C:005EH         LINE#         116
+  C:0064H         LINE#         117
+  C:0066H         LINE#         119
+  C:0074H         LINE#         120
+  C:0074H         LINE#         121
+  C:007DH         LINE#         122
+  C:007FH         LINE#         124
+  C:008DH         LINE#         125
+  C:008DH         LINE#         126
+  C:0092H         LINE#         127
+BL51 BANKED LINKER/LOCATER V6.05                                                      11/21/2017  15:38:29  PAGE 4
+
+
+  C:0094H         LINE#         129
+  C:00A2H         LINE#         130
+  C:00A2H         LINE#         131
+  C:00ABH         LINE#         132
+  C:00ADH         LINE#         134
+  C:00BBH         LINE#         135
+  C:00BBH         LINE#         136
+  C:00C7H         LINE#         137
+  C:00C9H         LINE#         139
+  C:00C9H         LINE#         140
+  C:00D3H         LINE#         141
+  C:00D3H         LINE#         142
+  -------         ENDPROC       _COLOR_LIGHT
+  -------         PROC          _COLOR_LED
+  D:0006H         SYMBOL        v_iRed
+  D:0004H         SYMBOL        v_iGreen
+  D:0002H         SYMBOL        v_iBlue
+  C:0321H         LINE#         155
+  C:0321H         LINE#         156
+  C:0321H         LINE#         158
+  C:032DH         LINE#         161
+  C:0339H         LINE#         164
+  C:0344H         LINE#         166
+  -------         ENDPROC       _COLOR_LED
+  -------         PROC          TIMER1
+  -------         DO            
+  D:0006H         SYMBOL        PulseWidth
+  -------         ENDDO         
+  C:01F7H         LINE#         178
+  C:020AH         LINE#         181
+  C:020DH         LINE#         182
+  C:0210H         LINE#         183
+  C:021BH         LINE#         185
+  C:0231H         LINE#         186
+  C:023FH         LINE#         187
+  C:023FH         LINE#         188
+  C:0241H         LINE#         189
+  C:0241H         LINE#         190
+  C:0247H         LINE#         191
+  C:0247H         LINE#         192
+  C:024CH         LINE#         193
+  C:024EH         LINE#         194
+  C:024EH         LINE#         195
+  -------         ENDPROC       TIMER1
+  -------         PROC          MAIN
+  -------         DO            
+  D:0003H         SYMBOL        i
+  -------         ENDDO         
+  C:02B4H         LINE#         206
+  C:02B4H         LINE#         207
+  C:02B4H         LINE#         208
+  C:02B6H         LINE#         209
+  C:02B9H         LINE#         210
+  C:02BCH         LINE#         211
+  C:02BFH         LINE#         212
+  C:02C1H         LINE#         213
+  C:02C3H         LINE#         214
+BL51 BANKED LINKER/LOCATER V6.05                                                      11/21/2017  15:38:29  PAGE 5
+
+
+  C:02C5H         LINE#         217
+  C:02C8H         LINE#         218
+  C:02CBH         LINE#         219
+  C:02CEH         LINE#         222
+  C:02D1H         LINE#         223
+  C:02D4H         LINE#         224
+  C:02D7H         LINE#         226
+  C:02DAH         LINE#         227
+  C:02DDH         LINE#         228
+  C:02E0H         LINE#         231
+  C:02E2H         LINE#         234
+  C:02E2H         LINE#         235
+  C:02E2H         LINE#         236
+  C:02E7H         LINE#         237
+  C:02EEH         LINE#         238
+  C:02F3H         LINE#         240
+  C:02F3H         LINE#         241
+  C:02F3H         LINE#         243
+  C:02F6H         LINE#         244
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        ?C?UIDIV
+  C:025FH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+Program Size: data=9.0 xdata=9 code=821
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

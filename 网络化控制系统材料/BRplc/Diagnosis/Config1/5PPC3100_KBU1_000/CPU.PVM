@@ -1,0 +1,12 @@
+WATCH Ver=2.00 PLCName=PLC1 CPUName=CPU TaskName= 
+Position X=0 Y=0 Width=0 Height=0 TabWidth Name=200 Type=100 Scope=60 Force=60 Index=5 ASCIIString=0
+                                    name                                     type force                                                            value level type len format place expand specs
+                                     ai2                                      INT    1 "                                                               2"    0    3    1   10    0    0         
+                                     ai3                                      INT    1 "                                                           16150"    0    3    1   10    0    0         
+                                     ai4                                      INT    1 "                                                            5457"    0    3    1   10    0    0         
+                                     ai5                                      INT    1 "                                                           18955"    0    3    1   10    0    0         
+                                     ai6                                      INT    1 "                                                             891"    0    3    1   10    0    0         
+                                     ao1                                      INT    3 "                                                               0"    0    3    1   10    0    0         
+                                     ao2                                      INT    3 "                                                           17123"    0    3    1   10    0    0         
+                                     do1                                     BOOL    4 "                                                            TRUE"    0    1    1    2    0    0         
+                                     ai7                                      INT    1 "                                                            6264"    0    3    1   10    0    0         

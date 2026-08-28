@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="content_Nav" height="600" width="100" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.NavigationButton" id="NavButtonA" top="40" left="0" zIndex="0" pageId="pageA" text="NavButtonA" />
+    <Widget xsi:type="widgets.brease.NavigationButton" id="NavButtonB" top="100" left="0" zIndex="1" pageId="page_B" text="NavButtonB" />
+  </Widgets>
+</Content>

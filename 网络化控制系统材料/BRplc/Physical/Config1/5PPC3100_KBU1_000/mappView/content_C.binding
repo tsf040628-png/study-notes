@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BindingsSet id="content_C_binding" xmlns="http://www.br-automation.com/iat2015/binding/engineering/v2" xmlns:bt="http://www.br-automation.com/iat2015/bindingListTypes/engineering/v2" xmlns:be="http://www.br-automation.com/iat2015/bindingListEmbedded/engineering/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Bindings>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterP" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA1" attribute="graph[graph4].node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterC" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA1" attribute="graph[graph3].node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA1" attribute="graph[graph2].node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA1" attribute="graph[graph1].node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA2" attribute="graph[graph2].node" />
+</Binding>
+<Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="node" />
+<Target xsi:type="brease" contentRefId="content_C" widgetRefId="OnlineChartHDA2" attribute="graph[graph1].node" />
+</Binding>
+</Bindings>
+</BindingsSet>

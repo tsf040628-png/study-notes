@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BindingDefinition xmlns="http://www.br-automation.com/iat2014/binding/runtime/v1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:br="http://www.br-automation.com/iat2015/bindingList/runtime/v2">
+  
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLevelSettingC" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericInput1" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rLevelSettingC" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput1" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericOutput1" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericOutput4" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericInput3" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rSetConverter" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput3" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterC" attribute="value" />
+<Target xsi:type="brease" refId="content_F_ProgressBar1" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_F_ProgressBar2" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rLiquidmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericOutput3" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericInput2" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:rSetValve" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput2" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:rFlowmeterP" attribute="value" />
+<Target xsi:type="brease" refId="content_F_NumericOutput2" attribute="value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:cascade" attribute="value" />
+<Target xsi:type="brease" refId="content_F_ToggleButton2" attribute="value" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:cascade" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_ToggleButton2" attribute="editable::value" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.IntegrationTime" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput8" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.IntegrationTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput8" attribute="editable::node" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.Gain" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput7" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.Gain" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput7" attribute="editable::node" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.DerivativeTime" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput9" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID3.DerivativeTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput9" attribute="editable::node" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.Gain" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput4" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.Gain" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput4" attribute="editable::node" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.DerivativeTime" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput6" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.DerivativeTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput6" attribute="editable::node" />
+</Binding></Content>
+
+
+
+<Content id="content_F"><Binding mode="twoWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.IntegrationTime" attribute="node" />
+<Target xsi:type="brease" refId="content_F_NumericInput5" attribute="node" />
+</Binding><Binding mode="oneWay">
+<Source xsi:type="opcUa" refId="::Program:ParaPID2.IntegrationTime" attribute="editable" />
+<Target xsi:type="brease" refId="content_F_NumericInput5" attribute="editable::node" />
+</Binding></Content>
+
+
+
+
+</BindingDefinition>

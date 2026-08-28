@@ -1,0 +1,7 @@
+VAR
+	PIDpara : MTPIDParametersType;
+	MTBasicsPID_0 : MTBasicsPID;
+	bb : BOOL;
+	x : REAL;
+	MTBasicsPID_1 : MTBasicsPID;
+END_VAR

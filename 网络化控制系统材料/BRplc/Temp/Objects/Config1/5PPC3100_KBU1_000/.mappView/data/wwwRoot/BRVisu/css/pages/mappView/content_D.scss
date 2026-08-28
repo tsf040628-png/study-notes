@@ -1,0 +1,381 @@
+@import "mixins.scss";
+#content_D_Image1 {	@include elemTop(80);
+}
+#content_D_Image1 {	@include elemLeft(500);
+}
+#content_D_Image1 {	@include elemAutoWidth(560);
+}
+#content_D_Image1 {	@include elemAutoHeight(760);
+}
+#content_D_Image1 {	z-index: 0;
+}
+#content_D_Label1 {	@include elemAutoHeight(30);
+}
+#content_D_Label1 {	@include elemTop(200);
+}
+#content_D_Label1 {	@include elemLeft(480);
+}
+#content_D_Label1 {	@include elemAutoWidth(120);
+}
+#content_D_Label1 {	z-index: 1;
+}
+#content_D_Label1 {	font-size: 14px;
+}
+#content_D_Label1 {	@include font-weight-bold(true);
+}
+#content_D_Label2 {	@include elemAutoWidth(80);
+}
+#content_D_Label2 {	@include elemAutoHeight(30);
+}
+#content_D_Label2 {	@include elemTop(280);
+}
+#content_D_Label2 {	@include elemLeft(500);
+}
+#content_D_Label2 {	z-index: 2;
+}
+#content_D_Label2 {	font-size: 14px;
+}
+#content_D_Label2 {	@include font-weight-bold(true);
+}
+#content_D_Label3 {	@include elemAutoHeight(30);
+}
+#content_D_Label3 {	@include elemTop(500);
+}
+#content_D_Label3 {	@include elemLeft(460);
+}
+#content_D_Label3 {	@include elemAutoWidth(100);
+}
+#content_D_Label3 {	z-index: 3;
+}
+#content_D_Label3 {	font-size: 14px;
+}
+#content_D_Label3 {	@include font-weight-bold(true);
+}
+#content_D_Label4 {	@include elemAutoHeight(30);
+}
+#content_D_Label4 {	@include elemTop(740);
+}
+#content_D_Label4 {	@include elemLeft(380);
+}
+#content_D_Label4 {	@include elemAutoWidth(120);
+}
+#content_D_Label4 {	z-index: 4;
+}
+#content_D_Label4 {	font-size: 14px;
+}
+#content_D_Label4 {	@include font-weight-bold(true);
+}
+#content_D_Label7 {	@include elemAutoHeight(30);
+}
+#content_D_Label7 {	@include elemTop(380);
+}
+#content_D_Label7 {	@include elemLeft(920);
+}
+#content_D_Label7 {	@include elemAutoWidth(100);
+}
+#content_D_Label7 {	z-index: 5;
+}
+#content_D_Label7 {	span {
+		font-family: Arial;
+	}
+}
+#content_D_Label7 {	font-size: 14px;
+}
+#content_D_Label7 {	@include font-weight-bold(true);
+}
+#content_D_Label8 {	@include elemAutoHeight(30);
+}
+#content_D_Label8 {	@include elemTop(480);
+}
+#content_D_Label8 {	@include elemLeft(940);
+}
+#content_D_Label8 {	@include elemAutoWidth(100);
+}
+#content_D_Label8 {	z-index: 6;
+}
+#content_D_Label8 {	font-size: 14px;
+}
+#content_D_Label8 {	@include font-weight-bold(true);
+}
+#content_D_Label9 {	@include elemAutoWidth(80);
+}
+#content_D_Label9 {	@include elemAutoHeight(30);
+}
+#content_D_Label9 {	@include elemTop(240);
+}
+#content_D_Label9 {	@include elemLeft(920);
+}
+#content_D_Label9 {	z-index: 7;
+}
+#content_D_Label9 {	font-size: 14px;
+}
+#content_D_Label9 {	@include font-weight-bold(true);
+}
+#content_D_ProgressBar1 {	@include elemTop(160);
+}
+#content_D_ProgressBar1 {	@include elemLeft(660);
+}
+#content_D_ProgressBar1 {	@include elemWidth(120);
+}
+#content_D_ProgressBar1 {	@include elemHeight(280);
+}
+#content_D_ProgressBar1 {	z-index: 8;
+}
+#content_D_ProgressBar1 {	.pb-progress {
+		background-color: rgba(0, 255, 255, 1);
+	}
+}
+#content_D_ProgressBar2 {	@include elemTop(160);
+}
+#content_D_ProgressBar2 {	@include elemLeft(780);
+}
+#content_D_ProgressBar2 {	@include elemWidth(100);
+}
+#content_D_ProgressBar2 {	@include elemHeight(140);
+}
+#content_D_ProgressBar2 {	z-index: 9;
+}
+#content_D_ProgressBar2 {	.pb-progress {
+		background-color: rgba(0, 255, 255, 1);
+	}
+}
+#content_D_NumericOutput1 {	@include elemAutoWidth(100);
+}
+#content_D_NumericOutput1 {	@include elemAutoHeight(30);
+}
+#content_D_NumericOutput1 {	@include elemTop(320);
+}
+#content_D_NumericOutput1 {	@include elemLeft(500);
+}
+#content_D_NumericOutput1 {	z-index: 10;
+}
+#content_D_NumericOutput1 {	background-color: rgba(0, 255, 255, 1);
+}
+#content_D_NumericOutput2 {	@include elemAutoWidth(100);
+}
+#content_D_NumericOutput2 {	@include elemAutoHeight(30);
+}
+#content_D_NumericOutput2 {	@include elemTop(520);
+}
+#content_D_NumericOutput2 {	@include elemLeft(940);
+}
+#content_D_NumericOutput2 {	z-index: 11;
+}
+#content_D_NumericOutput2 {	background-color: rgba(192, 0, 192, 1);
+}
+#content_D_NumericOutput3 {	@include elemAutoWidth(100);
+}
+#content_D_NumericOutput3 {	@include elemAutoHeight(30);
+}
+#content_D_NumericOutput3 {	@include elemTop(280);
+}
+#content_D_NumericOutput3 {	@include elemLeft(920);
+}
+#content_D_NumericOutput3 {	z-index: 12;
+}
+#content_D_NumericOutput3 {	background-color: rgba(0, 255, 255, 1);
+}
+#content_D_NumericOutput4 {	@include elemAutoWidth(100);
+}
+#content_D_NumericOutput4 {	@include elemAutoHeight(30);
+}
+#content_D_NumericOutput4 {	@include elemTop(540);
+}
+#content_D_NumericOutput4 {	@include elemLeft(460);
+}
+#content_D_NumericOutput4 {	z-index: 13;
+}
+#content_D_NumericOutput4 {	background-color: rgba(192, 0, 192, 1);
+}
+#content_D_NumericInput1 {	@include elemAutoWidth(100);
+}
+#content_D_NumericInput1 {	@include elemAutoHeight(30);
+}
+#content_D_NumericInput1 {	@include elemTop(240);
+}
+#content_D_NumericInput1 {	@include elemLeft(500);
+}
+#content_D_NumericInput1 {	z-index: 14;
+}
+#content_D_NumericInput1 {	&:not(.disabled):not(.active) {
+		background-color: rgba(220, 20, 60, 1);
+	}
+}
+#content_D_NumericInput2 {	@include elemAutoWidth(100);
+}
+#content_D_NumericInput2 {	@include elemAutoHeight(30);
+}
+#content_D_NumericInput2 {	@include elemTop(420);
+}
+#content_D_NumericInput2 {	@include elemLeft(920);
+}
+#content_D_NumericInput2 {	z-index: 15;
+}
+#content_D_NumericInput2 {	&:not(.disabled):not(.active) {
+		background-color: rgba(0, 128, 0, 1);
+	}
+}
+#content_D_NumericInput3 {	@include elemAutoWidth(100);
+}
+#content_D_NumericInput3 {	@include elemAutoHeight(30);
+}
+#content_D_NumericInput3 {	@include elemTop(740);
+}
+#content_D_NumericInput3 {	@include elemLeft(500);
+}
+#content_D_NumericInput3 {	z-index: 16;
+}
+#content_D_NumericInput3 {	&:not(.disabled):not(.active) {
+		background-color: rgba(0, 128, 0, 1);
+	}
+}
+#content_D_Label6 {	@include elemTop(140);
+}
+#content_D_Label6 {	@include elemLeft(60);
+}
+#content_D_Label6 {	@include elemAutoWidth(420);
+}
+#content_D_Label6 {	@include elemAutoHeight(91);
+}
+#content_D_Label6 {	z-index: 17;
+}
+#content_D_Label6 {	font-size: 50px;
+}
+#content_D_Label6 {	@include font-weight-bold(true);
+}
+#content_D_Label10 {	@include elemAutoWidth(80);
+}
+#content_D_Label10 {	@include elemAutoHeight(30);
+}
+#content_D_Label10 {	@include elemTop(300);
+}
+#content_D_Label10 {	@include elemLeft(60);
+}
+#content_D_Label10 {	z-index: 18;
+}
+#content_D_Label10 {	@include text-alignment-all('center');
+}
+#content_D_Label10 {	font-size: 30px;
+}
+#content_D_Label10 {	@include font-weight-bold(true);
+}
+#content_D_Label11 {	@include elemAutoWidth(80);
+}
+#content_D_Label11 {	@include elemAutoHeight(30);
+}
+#content_D_Label11 {	@include elemTop(360);
+}
+#content_D_Label11 {	@include elemLeft(60);
+}
+#content_D_Label11 {	z-index: 19;
+}
+#content_D_Label11 {	@include text-alignment-all('center');
+}
+#content_D_Label11 {	font-size: 30px;
+}
+#content_D_Label11 {	@include font-weight-bold(true);
+}
+#content_D_Label12 {	@include elemAutoWidth(80);
+}
+#content_D_Label12 {	@include elemAutoHeight(30);
+}
+#content_D_Label12 {	@include elemTop(420);
+}
+#content_D_Label12 {	@include elemLeft(60);
+}
+#content_D_Label12 {	z-index: 20;
+}
+#content_D_Label12 {	@include text-alignment-all('center');
+}
+#content_D_Label12 {	font-size: 30px;
+}
+#content_D_Label12 {	@include font-weight-bold(true);
+}
+#content_D_Label13 {	@include elemTop(220);
+}
+#content_D_Label13 {	@include elemLeft(140);
+}
+#content_D_Label13 {	@include elemAutoWidth(300);
+}
+#content_D_Label13 {	@include elemAutoHeight(71);
+}
+#content_D_Label13 {	z-index: 21;
+}
+#content_D_Label13 {	font-size: 40px;
+}
+#content_D_Label13 {	@include font-weight-bold(true);
+}
+#content_D_NumericInput4 {	@include elemTop(300);
+}
+#content_D_NumericInput4 {	@include elemLeft(160);
+}
+#content_D_NumericInput4 {	@include elemAutoWidth(160);
+}
+#content_D_NumericInput4 {	@include elemAutoHeight(40);
+}
+#content_D_NumericInput4 {	z-index: 22;
+}
+#content_D_NumericInput4 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_D_NumericInput5 {	@include elemTop(360);
+}
+#content_D_NumericInput5 {	@include elemLeft(160);
+}
+#content_D_NumericInput5 {	@include elemAutoWidth(160);
+}
+#content_D_NumericInput5 {	@include elemAutoHeight(40);
+}
+#content_D_NumericInput5 {	z-index: 23;
+}
+#content_D_NumericInput5 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_D_NumericInput6 {	@include elemTop(420);
+}
+#content_D_NumericInput6 {	@include elemLeft(160);
+}
+#content_D_NumericInput6 {	@include elemAutoWidth(160);
+}
+#content_D_NumericInput6 {	@include elemAutoHeight(40);
+}
+#content_D_NumericInput6 {	z-index: 24;
+}
+#content_D_NumericInput6 {	&:not(.disabled):not(.active) {
+		background-color: rgba(255, 255, 0, 1);
+	}
+}
+#content_D_ToggleButton2 {	@include elemTop(560);
+}
+#content_D_ToggleButton2 {	@include elemLeft(120);
+}
+#content_D_ToggleButton2 {	@include elemAutoWidth(180);
+}
+#content_D_ToggleButton2 {	@include elemAutoHeight(180);
+}
+#content_D_ToggleButton2 {	z-index: 25;
+}
+#content_D_ToggleButton2 {	@include border-radius(100px);
+}
+#content_D_ToggleButton2 {	&:not(.disabled):not(.active):not(.checked) {
+		background-color: rgba(192, 192, 192, 1);
+	}
+}
+#content_D_ToggleButton2 {	&.disabled:not(.checked) {
+		background-color: rgba(0, 255, 255, 1);
+	}
+}
+#content_D_ToggleButton2 {	span {
+		font-size: 40px;
+	}
+}
+#content_D_ToggleButton2 {	span {
+		@include font-weight-bold(true);
+	}
+}
+#content_D_ToggleButton2 {	&.checked:not(.active):not(.disabled) {
+		background-color: rgba(255, 128, 0, 1);
+	}
+}

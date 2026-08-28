@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="content_B" height="900" width="1050" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.AlarmHistory" id="AlarmHistory1" top="100" left="160" zIndex="0" backColor="rgba(255, 245, 238, 1)" backColorEvenRow="rgba(0, 255, 0, 1)" backColorOddRow="rgba(255, 255, 0, 1)" disabledBackColorOddRow="rgba(255, 255, 0, 1)" disabledHeaderBackColor="rgba(255, 255, 0, 1)">
+      <Widgets>
+        <Widget xsi:type="widgets.brease.AlarmHistoryItem" id="AlarmHistoryItem1" width="160" zIndex="0" text="AlarmHistoryItem1" />
+      </Widgets>
+    </Widget>
+    <Widget xsi:type="widgets.brease.AlarmLine" id="AlarmLine1" top="100" left="180" zIndex="1">
+      <Widgets />
+    </Widget>
+    <Widget xsi:type="widgets.brease.AlarmList" id="AlarmList1" top="40" left="160" zIndex="2">
+      <Widgets />
+    </Widget>
+  </Widgets>
+</Content>

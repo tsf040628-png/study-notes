@@ -1,0 +1,138 @@
+{
+    "german": [
+        {
+            "title": "Automation Studio 4",
+            "description": "Durchg&auml;ngige Programmierung. Durch Skalierbarkeit, Plattformunabh&auml;ngigkeit und Flexibilit&auml;t wird Automation Studio allen Programmieranforderungen gerecht.",
+            "image": "images\\AS_Setup.png",
+            "pdfs": [
+                {
+                    "text": "Installationsanleitung",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Ger\\install.pdf"
+                },
+                {
+                    "text": "Versionsinformation",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Ger\\AS_4.12.2_RevInfoD.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Automation Studio installieren",
+                    "params": "-L=1031",
+                    "path": "..\\..\\..\\Setups\\Automation Studio.exe"
+                }
+            ]
+        },
+        {
+            "title": "Automation Net",
+            "description": "Durch Automation NET wird jedes Netzwerk &uuml;ber die gleiche Schnittstelle angekoppelt. Bestehende Applikationen k&ouml;nnen einfach auf neue Bus-Systeme oder Netzwerke migriert werden.",
+            "pdfs": [
+                {
+                    "text": "Versionsinformation",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Ger\\PVI_4.12.6_RevInfoD.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "PVI installieren",
+                    "params": "-L=1031",
+                    "path": "..\\..\\..\\Setups\\AddOn\\Automation Net PVI V4.12.exe"
+                }
+            ]
+        },
+        {
+            "title": "SERVOsoft",
+            "image": "images\\SERVOsoft-Logo.png",
+            "pdfs": [
+                {
+                    "text": "Informationen zur Installation und Lizenzierung",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Ger\\ServoSoft_Doku_de.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Installation starten",
+                    "params": "",
+                    "path": "..\\..\\..\\Setups\\AddOn\\SERVOsoftSetup.exe"
+                }
+            ]
+        },
+        {
+            "title": "VC Windows Terminal",
+            "downloads": [
+                {
+                    "defaultName": "VC WindowsTerminal.exe",
+                    "text": "Speichern unter...",
+                    "path": "..\\Setups\\AddOn\\VC WindowsTerminal.exe"
+                }
+            ]
+        }
+    ],
+    "english": [
+        {
+            "title": "Automation Studio 4",
+            "description": "Complete Programming. B&R Automation Studio provides scalability, multi-platform capability and flexibility to meet all programming requirements.",
+            "image": "images\\AS_Setup.png",
+            "pdfs": [
+                {
+                    "text": "Installation guidelines",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Eng\\install.pdf"
+                },
+                {
+                    "text": "Version information",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Eng\\AS_4.12.2_RevInfoE.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Install Automation Studio",
+                    "params": "-L=1033",
+                    "path": "..\\..\\..\\Setups\\Automation Studio.exe"
+                }
+            ]
+        },
+        {
+            "title": "Automation Net",
+            "description": "Automation NET uses the same interface to connect to any network, making it easy to migrate existing applications to new bus systems or networks.",
+            "pdfs": [
+                {
+                    "text": "Version information",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Eng\\PVI_4.12.6_RevInfoE.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Install PVI",
+                    "params": "-L=1033",
+                    "path": "..\\..\\..\\Setups\\AddOn\\Automation Net PVI V4.12.exe"
+                }
+            ]
+        },
+        {
+            "title": "SERVOsoft",
+            "image": "images\\SERVOsoft-Logo.png",
+            "pdfs": [
+                {
+                    "text": "Installation and Licencing information",
+                    "path": "..\\..\\..\\Setups\\RevInfo\\Eng\\ServoSoft_Doku_en.pdf"
+                }
+            ],
+            "buttons": [
+                {
+                    "text": "Install now",
+                    "params": "",
+                    "path": "..\\..\\..\\Setups\\AddOn\\SERVOsoftSetup.exe"
+                }
+            ]
+        },
+        {
+            "title": "VC Windows Terminal",
+            "downloads": [
+                {
+                    "defaultName": "VC WindowsTerminal.exe",
+                    "text": "Save as...",
+                    "path": "..\\Setups\\AddOn\\VC WindowsTerminal.exe"
+                }
+            ]
+        }
+    ]
+}

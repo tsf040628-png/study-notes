@@ -1,0 +1,5 @@
+VAR
+	ai6 : INT;
+	ai3 : INT;
+	ai2 : INT;
+END_VAR
